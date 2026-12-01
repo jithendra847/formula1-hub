@@ -21,3 +21,26 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+
+# Python testing and coverage
+.coverage
+.coverage.*
+htmlcov/
+
+# Python packaging
+build/
+*.egg-info/
+
+# Logs
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Temporary files
+*.tmp
+*.bak
+
+# OS
+desktop.ini
