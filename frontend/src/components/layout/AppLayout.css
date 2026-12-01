@@ -1,0 +1,11 @@
+﻿/* Global shell ensures consistent background and page sizing. */
+.application-layout {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+.application-layout__content {
+  min-height: calc(100vh - 82px);
+}

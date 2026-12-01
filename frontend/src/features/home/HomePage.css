@@ -1,0 +1,578 @@
+﻿/* =========================================
+   HOMEPAGE — PAGE FOUNDATION
+========================================= */
+
+.home-page {
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-background);
+}
+
+/* =========================================
+   HERO — INTRODUCTION TO F1 HUB
+========================================= */
+
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border);
+  background:
+    radial-gradient(
+      ellipse at 78% 38%,
+      rgba(255, 107, 91, 0.17),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 15% 90%,
+      rgba(244, 237, 224, 0.07),
+      transparent 35%
+    ),
+    var(--color-navy);
+}
+
+.home-hero__texture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.12;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 5px,
+    rgba(244, 237, 224, 0.16) 6px,
+    transparent 7px
+  );
+}
+
+.home-hero__container {
+  max-width: 1500px;
+  min-height: 680px;
+  margin: 0 auto;
+  padding: 96px 48px;
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  align-items: center;
+  gap: 56px;
+}
+
+.home-hero__content {
+  max-width: 760px;
+}
+
+.home-hero__eyebrow,
+.feature-exploration__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.home-hero__eyebrow {
+  margin-bottom: 32px;
+}
+
+.home-hero__eyebrow-line,
+.feature-exploration__eyebrow span {
+  width: 40px;
+  height: 1px;
+  background: var(--color-coral);
+}
+
+.home-hero__headline {
+  margin: 0;
+  color: var(--color-cream);
+  font-family: var(--font-display);
+  font-size: clamp(64px, 8vw, 108px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.home-hero__headline span {
+  color: var(--color-coral);
+}
+
+.home-hero__description {
+  max-width: 560px;
+  margin: 34px 0 0;
+  color: var(--color-text-muted);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.home-hero__actions {
+  margin-top: 38px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.home-hero__primary-action,
+.home-hero__secondary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 13px;
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.home-hero__primary-action {
+  padding: 16px 25px;
+  border-radius: var(--radius-pill);
+  color: var(--color-navy);
+  background: var(--color-coral);
+  font-weight: 700;
+}
+
+.home-hero__primary-action:hover {
+  transform: translateY(-3px);
+  background: var(--color-cream);
+}
+
+.home-hero__secondary-action {
+  color: var(--color-text-muted);
+}
+
+.home-hero__secondary-action:hover {
+  color: var(--color-coral);
+}
+
+/* =========================================
+   CHAMPIONSHIP OVERVIEW PANEL
+========================================= */
+
+.championship-overview-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 34px;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: rgba(244, 237, 224, 0.06);
+  backdrop-filter: blur(18px);
+}
+
+.championship-overview-panel::before {
+  position: absolute;
+  inset: -20px;
+  z-index: -1;
+  background: rgba(255, 107, 91, 0.08);
+  filter: blur(45px);
+  content: '';
+}
+
+.championship-overview-panel__header,
+.championship-overview-panel__footer,
+.championship-overview-panel__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.championship-overview-panel__header {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.championship-overview-panel__season-tag {
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 107, 91, 0.4);
+  border-radius: var(--radius-pill);
+  color: var(--color-coral);
+}
+
+.championship-overview-panel__title {
+  margin: 54px 0;
+}
+
+.championship-overview-panel__title p {
+  margin-bottom: 18px;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.championship-overview-panel__title h2 {
+  margin: 0;
+  color: var(--color-cream);
+  font-family: var(--font-display);
+  font-size: clamp(52px, 5vw, 70px);
+  font-weight: 400;
+  line-height: 0.95;
+}
+
+.championship-overview-panel__title h2 span {
+  color: var(--color-coral);
+}
+
+.championship-overview-panel__footer {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+.championship-overview-panel__footer > p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.championship-overview-panel__link {
+  margin-top: 24px;
+  padding: 17px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  font-size: 13px;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.championship-overview-panel__link svg {
+  color: var(--color-coral);
+}
+
+.championship-overview-panel__link:hover {
+  border-color: rgba(255, 107, 91, 0.6);
+  background: rgba(255, 107, 91, 0.05);
+}
+
+.championship-overview-panel__watermark {
+  position: absolute;
+  right: 8px;
+  bottom: -30px;
+  z-index: -1;
+  color: rgba(244, 237, 224, 0.025);
+  font-family: var(--font-mono);
+  font-size: 150px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.home-hero__bottom-caption {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 48px 26px;
+  display: flex;
+  justify-content: space-between;
+  color: rgba(244, 237, 224, 0.35);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   PLATFORM HIGHLIGHTS STRIP
+========================================= */
+
+.platform-highlights {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.platform-highlights__container {
+  max-width: 1500px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.platform-highlights__item {
+  min-height: 90px;
+  padding: 20px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  border-right: 1px solid var(--color-border);
+  color: rgba(244, 237, 224, 0.8);
+  font-size: 13px;
+}
+
+.platform-highlights__item:last-child {
+  border-right: 0;
+}
+
+.platform-highlights__number {
+  color: var(--color-coral);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+/* =========================================
+   FEATURE EXPLORATION SECTION
+========================================= */
+
+.feature-exploration {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 100px 48px;
+}
+
+.feature-exploration__heading {
+  margin-bottom: 48px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.feature-exploration__eyebrow {
+  margin-bottom: 20px;
+  color: var(--color-coral);
+}
+
+.feature-exploration__eyebrow span {
+  width: 32px;
+}
+
+.feature-exploration__heading h2 {
+  margin: 0;
+  color: var(--color-cream);
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4vw, 50px);
+  font-weight: 400;
+  letter-spacing: -1.5px;
+}
+
+.feature-exploration__heading > p {
+  max-width: 390px;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.feature-exploration__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Each card links to a distinct F1 Hub product feature. */
+.feature-exploration-card {
+  min-width: 0;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    background 220ms ease;
+}
+
+.feature-exploration-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 107, 91, 0.5);
+  background: var(--color-surface-hover);
+}
+
+.feature-exploration-card__header,
+.feature-exploration-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.feature-exploration-card__header {
+  color: var(--color-coral);
+}
+
+.feature-exploration-card__header span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.feature-exploration-card__header svg {
+  color: rgba(244, 237, 224, 0.55);
+  transition: color 180ms ease;
+}
+
+.feature-exploration-card:hover .feature-exploration-card__header svg {
+  color: var(--color-coral);
+}
+
+.feature-exploration-card h3 {
+  margin: 42px 0 12px;
+  color: var(--color-cream);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.feature-exploration-card > p {
+  min-height: 72px;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.feature-exploration-card__footer {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.feature-exploration-card__footer svg {
+  color: var(--color-coral);
+  transition: transform 180ms ease;
+}
+
+.feature-exploration-card:hover .feature-exploration-card__footer svg {
+  transform: translate(3px, -3px);
+}
+
+/* =========================================
+   HOMEPAGE FOOTER
+========================================= */
+
+.home-footer {
+  border-top: 1px solid var(--color-border);
+}
+
+.home-footer__container {
+  max-width: 1500px;
+  min-height: 90px;
+  margin: 0 auto;
+  padding: 24px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.home-footer__brand {
+  font-family: var(--font-display);
+  font-size: 23px;
+}
+
+.home-footer__brand span {
+  color: var(--color-coral);
+}
+
+.home-footer__container p {
+  margin: 0;
+  color: rgba(244, 237, 224, 0.4);
+  font-size: 11px;
+}
+
+.home-footer__caption {
+  color: rgba(244, 237, 224, 0.35);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 1000px) {
+  .home-hero__container {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .championship-overview-panel {
+    max-width: 600px;
+  }
+
+  .platform-highlights__container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .platform-highlights__item:nth-child(3) {
+    border-right: 0;
+  }
+
+  .feature-exploration__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .home-hero__container {
+    min-height: auto;
+    padding: 72px 22px;
+  }
+
+  .home-hero__headline {
+    font-size: clamp(58px, 15vw, 82px);
+  }
+
+  .home-hero__description {
+    font-size: 14px;
+  }
+
+  .home-hero__actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .championship-overview-panel {
+    padding: 24px;
+  }
+
+  .home-hero__bottom-caption {
+    padding: 0 22px 22px;
+    font-size: 8px;
+  }
+
+  .platform-highlights__container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .platform-highlights__item:nth-child(3) {
+    border-right: 1px solid var(--color-border);
+  }
+
+  .platform-highlights__item:nth-child(even) {
+    border-right: 0;
+  }
+
+  .feature-exploration {
+    padding: 72px 22px;
+  }
+
+  .feature-exploration__heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .feature-exploration__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-exploration-card > p {
+    min-height: auto;
+  }
+
+  .home-footer__container {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 26px 22px;
+  }
+}

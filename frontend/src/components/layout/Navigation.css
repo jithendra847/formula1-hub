@@ -1,0 +1,111 @@
+﻿/* Persistent navigation shared by every F1 Hub section. */
+.primary-navigation {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--color-border);
+  background: rgba(20, 33, 61, 0.92);
+  backdrop-filter: blur(18px);
+}
+
+.primary-navigation__container {
+  max-width: 1600px;
+  min-height: 82px;
+  margin: 0 auto;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.primary-navigation__brand {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 25px;
+  letter-spacing: -1px;
+}
+
+.primary-navigation__brand-accent {
+  color: var(--color-coral);
+}
+
+.primary-navigation__links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.primary-navigation__links::-webkit-scrollbar {
+  display: none;
+}
+
+.primary-navigation__link {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-size: 13px;
+  transition: color 180ms ease, background 180ms ease;
+}
+
+.primary-navigation__link:hover {
+  color: var(--color-cream);
+  background: var(--color-surface-hover);
+}
+
+.primary-navigation__link--active {
+  color: var(--color-coral);
+  background: rgba(255, 107, 91, 0.1);
+}
+
+.primary-navigation__season-indicator {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.primary-navigation__status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-coral);
+}
+
+@media (max-width: 1100px) {
+  .primary-navigation__container {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .primary-navigation__links {
+    order: 3;
+    width: 100%;
+    padding-bottom: 4px;
+  }
+}
+
+@media (max-width: 600px) {
+  .primary-navigation__container {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .primary-navigation__season-indicator {
+    display: none;
+  }
+
+  .primary-navigation__links {
+    justify-content: flex-start;
+  }
+}
