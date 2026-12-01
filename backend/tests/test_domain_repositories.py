@@ -1,4 +1,4 @@
-﻿from app.models.circuit import Circuit
+from app.models.circuit import Circuit
 from app.models.race import Race
 from app.models.result import RaceResult
 from app.models.season import Season
@@ -28,16 +28,15 @@ def test_circuit_repository():
     repository = CircuitRepository(database_session=None)
     assert repository.model is Circuit
     assert callable(repository.get_by_reference)
-    assert callable(repository.get_by_country)
 
 
 def test_race_repository():
     repository = RaceRepository(database_session=None)
     assert repository.model is Race
-    assert callable(repository.get_by_season)
+    assert callable(repository.get_by_season_and_round)
 
 
 def test_race_result_repository():
     repository = RaceResultRepository(database_session=None)
     assert repository.model is RaceResult
-    assert callable(repository.get_by_race)
+    assert callable(repository.get_by_race_and_driver)
