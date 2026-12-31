@@ -1,4 +1,4 @@
-﻿from datetime import date
+from datetime import date
 
 from app.schemas.common.base import SchemaBase
 
@@ -9,7 +9,7 @@ class DriverBase(SchemaBase):
     code: str | None = None
     forename: str
     surname: str
-    date_of_birth: str | None = None
+    date_of_birth: date | None = None
     nationality: str | None = None
     profile_url: str | None = None
 
@@ -20,3 +20,12 @@ class DriverCreate(DriverBase):
 
 class DriverRead(DriverBase):
     id: int
+
+
+class DriverSummary(SchemaBase):
+    """The driver details shown inside a race result."""
+
+    driver_ref: str
+    code: str | None = None
+    forename: str
+    surname: str

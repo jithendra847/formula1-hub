@@ -1,5 +1,6 @@
-﻿from datetime import date, time
+from datetime import date, time
 
+from app.schemas.circuits.circuit import CircuitSummary
 from app.schemas.common.base import SchemaBase
 
 
@@ -19,3 +20,15 @@ class RaceCreate(RaceBase):
 
 class RaceRead(RaceBase):
     id: int
+    year: int
+    circuit: CircuitSummary
+
+
+class RaceSummary(SchemaBase):
+    """The race details shown inside a race result."""
+
+    id: int
+    year: int
+    round: int
+    name: str
+    race_date: date

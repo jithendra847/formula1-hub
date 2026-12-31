@@ -1,14 +1,22 @@
-﻿from collections.abc import Generator
+from collections.abc import Generator
+from typing import Annotated
+
+from fastapi import Depends
+from sqlalchemy.orm import Session
 
 from app.core.database import DatabaseSessionFactory
 
 
-def get_database_session() -> Generator:
-    """Provide one database session per API request."""
+def get_database_session() -> Generator[Session, None, None]:
+    """Provide one database session per API request.
 
-    database_session = DatabaseSessionFactory()
+    Closing the session also rolls back anything that was not committed,
+    so a failed request never leaves half-saved data behind.
+    """
 
-    try:
+    with DatabaseSessionFactory() as database_session:
         yield database_session
-    finally:
-        database_session.close()
+
+
+# Routes declare `database_session: DatabaseSession` to receive a session.
+DatabaseSession = Annotated[Session, Depends(get_database_session)]

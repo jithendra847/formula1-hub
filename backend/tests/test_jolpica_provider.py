@@ -32,60 +32,59 @@ def test_get_race_calendar():
     assert races[0]["raceName"] == "Australian Grand Prix"
 
 
-def test_get_driver_standings():
-    client = create_client({
+def standings_page(rows_key, *rows):
+    return {
         "MRData": {
+            "total": str(len(rows)),
+            "limit": "100",
             "StandingsTable": {
-                "StandingsLists": [
-                    {
-                        "DriverStandings": [
-                            {"position": "1", "points": "100"}
-                        ]
-                    }
-                ]
-            }
+                "StandingsLists": [{"round": "23", rows_key: list(rows)}]
+            },
         }
-    })
+    }
 
-    standings = asyncio.run(client.get_driver_standings())
 
-    assert len(standings) == 1
-    assert standings[0]["position"] == "1"
+def test_get_driver_standings():
+    client = create_client(
+        standings_page("DriverStandings", {"position": "1", "points": "100"})
+    )
+
+    standings = asyncio.run(client.get_driver_standings(2026))
+
+    assert standings == [(23, {"position": "1", "points": "100"})]
 
 
 def test_get_constructor_standings():
+    client = create_client(
+        standings_page("ConstructorStandings", {"position": "1", "points": "200"})
+    )
+
+    standings = asyncio.run(client.get_constructor_standings(2026))
+
+    assert standings == [(23, {"position": "1", "points": "200"})]
+
+
+def test_season_without_standings_returns_empty_list():
     client = create_client({
-        "MRData": {
-            "StandingsTable": {
-                "StandingsLists": [
-                    {
-                        "ConstructorStandings": [
-                            {"position": "1", "points": "200"}
-                        ]
-                    }
-                ]
-            }
-        }
+        "MRData": {"total": "0", "limit": "100", "StandingsTable": {"StandingsLists": []}}
     })
 
-    standings = asyncio.run(client.get_constructor_standings())
-
-    assert len(standings) == 1
-    assert standings[0]["points"] == "200"
+    assert asyncio.run(client.get_constructor_standings(1957)) == []
 
 
-def test_empty_standings_returns_empty_list():
-    client = create_client({
-        "MRData": {
-            "StandingsTable": {
-                "StandingsLists": []
-            }
-        }
-    })
+def test_standings_longer_than_one_page_are_complete():
+    """The 1953 season has 108 drivers, more than one page can hold."""
 
-    standings = asyncio.run(client.get_driver_standings())
+    def handle_request(request):
+        offset = int(request.url.params["offset"])
+        drivers = [{"position": str(n)} for n in range(1, 109)][offset:offset + 100]
+        page = standings_page("DriverStandings", *drivers)
+        page["MRData"]["total"] = "108"
+        return httpx.Response(200, json=page)
 
-    assert standings == []
+    client = JolpicaClient(transport=httpx.MockTransport(handle_request))
+
+    assert len(asyncio.run(client.get_driver_standings(1953))) == 108
 
 
 def test_api_error_is_not_silently_ignored():

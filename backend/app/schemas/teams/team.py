@@ -1,4 +1,4 @@
-﻿from app.schemas.common.base import SchemaBase
+from app.schemas.common.base import SchemaBase
 
 
 class ConstructorBase(SchemaBase):
@@ -14,3 +14,10 @@ class ConstructorCreate(ConstructorBase):
 
 class ConstructorRead(ConstructorBase):
     id: int
+
+
+class ConstructorSummary(SchemaBase):
+    """The constructor details shown inside a race result."""
+
+    constructor_ref: str
+    name: str

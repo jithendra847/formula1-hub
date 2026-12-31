@@ -10,12 +10,6 @@ class FakeJolpicaClient:
     async def get_race_calendar(self, season="current"):
         return [{"season": season, "raceName": "Australian Grand Prix"}]
 
-    async def get_driver_standings(self, season="current"):
-        return [{"position": "1", "points": "100"}]
-
-    async def get_constructor_standings(self, season="current"):
-        return [{"position": "1", "points": "200"}]
-
 
 @pytest.fixture
 def client():
@@ -39,20 +33,6 @@ def test_historical_season_calendar(client):
 
     assert response.status_code == 200
     assert response.json()["data"][0]["season"] == "2025"
-
-
-def test_driver_standings(client):
-    response = client.get("/api/v1/standings/current/drivers")
-
-    assert response.status_code == 200
-    assert response.json()["data"][0]["position"] == "1"
-
-
-def test_constructor_standings(client):
-    response = client.get("/api/v1/standings/current/constructors")
-
-    assert response.status_code == 200
-    assert response.json()["data"][0]["points"] == "200"
 
 
 def test_provider_error_returns_502(client):

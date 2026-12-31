@@ -1,4 +1,4 @@
-﻿from app.schemas.common.base import SchemaBase
+from app.schemas.common.base import SchemaBase
 
 
 class CircuitBase(SchemaBase):
@@ -18,3 +18,12 @@ class CircuitCreate(CircuitBase):
 
 class CircuitRead(CircuitBase):
     id: int
+
+
+class CircuitSummary(SchemaBase):
+    """The circuit details shown inside a race."""
+
+    circuit_ref: str
+    name: str
+    location: str | None = None
+    country: str | None = None

@@ -18,6 +18,11 @@ class OpenF1Client:
             transport=self.transport,
         ) as client:
             response = await client.get(endpoint, params=params or {})
+
+            # OpenF1 answers 404 when a valid request simply matches no data.
+            if response.status_code == 404 and "No results found" in response.text:
+                return []
+
             response.raise_for_status()
             return response.json()
 
