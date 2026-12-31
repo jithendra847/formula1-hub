@@ -35,7 +35,7 @@ def replace_rows(database_session, model, condition, rows):
     already_saved = database_session.scalar(select(model.id).where(condition).limit(1))
     if already_saved and not rows:
         raise SuspiciousDataError(
-            f"Jolpica sent no {model.__tablename__}, but some are saved already."
+            f"The provider sent no {model.__tablename__}, but some are saved already."
         )
 
     database_session.execute(delete(model).where(condition))

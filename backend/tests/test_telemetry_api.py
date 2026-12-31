@@ -8,22 +8,22 @@ from app.providers.openf1_dependencies import get_openf1_client
 
 class FakeOpenF1Client:
     async def get_positions(self, session_key):
-        return [{"driver_number": 1, "position": 1}]
+        return [{"date": "2026-03-06T01:40:00+00:00", "driver_number": 1, "position": 1}]
 
     async def get_intervals(self, session_key):
-        return [{"driver_number": 1, "gap_to_leader": None}]
+        return [{"date": "2026-03-06T01:40:00+00:00", "driver_number": 1, "gap_to_leader": None}]
 
     async def get_laps(self, session_key, driver_number=None):
         return [{"driver_number": driver_number or 1, "lap_number": 10}]
 
     async def get_car_data(self, session_key, driver_number=None):
-        return [{"driver_number": driver_number or 1, "speed": 315}]
+        return [{"date": "2026-03-06T01:40:00+00:00", "driver_number": driver_number or 1, "speed": 315}]
 
     async def get_pit_stops(self, session_key):
-        return [{"driver_number": 1, "stop_duration": 2.4}]
+        return [{"date": "2026-03-06T01:40:00+00:00", "driver_number": 1, "lap_number": 9, "stop_duration": 2.4}]
 
     async def get_stints(self, session_key):
-        return [{"driver_number": 1, "compound": "SOFT"}]
+        return [{"driver_number": 1, "stint_number": 1, "compound": "SOFT"}]
 
 
 @pytest.fixture

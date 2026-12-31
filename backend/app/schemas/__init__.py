@@ -1,6 +1,7 @@
+from app.schemas.common.filters import FiltersRead
 from app.schemas.drivers.driver import DriverCreate, DriverRead
 from app.schemas.teams.team import ConstructorCreate, ConstructorRead
-from app.schemas.seasons.season import SeasonCreate, SeasonRead
+from app.schemas.seasons.season import SeasonRead
 from app.schemas.circuits.circuit import CircuitCreate, CircuitRead
 from app.schemas.races.pit_stop import PitStopCreate, PitStopRead
 from app.schemas.races.qualifying import (
@@ -9,6 +10,13 @@ from app.schemas.races.qualifying import (
 )
 from app.schemas.races.race import RaceCreate, RaceRead
 from app.schemas.races.result import RaceResultCreate, RaceResultRead
+from app.schemas.races.scheduled_session import (
+    ScheduledSessionCreate,
+    ScheduledSessionRead,
+)
+from app.schemas.seasons.analytics import SeasonAnalyticsRead
+from app.schemas.seasons.career import CareerRead
+from app.schemas.seasons.history import ChampionsRead, RecordsRead
 from app.schemas.seasons.standing import (
     ConstructorStandingCreate,
     ConstructorStandingRead,
@@ -21,7 +29,6 @@ __all__ = [
     "DriverRead",
     "ConstructorCreate",
     "ConstructorRead",
-    "SeasonCreate",
     "SeasonRead",
     "CircuitCreate",
     "CircuitRead",
@@ -33,8 +40,15 @@ __all__ = [
     "PitStopRead",
     "QualifyingResultCreate",
     "QualifyingResultRead",
+    "ScheduledSessionCreate",
+    "ScheduledSessionRead",
     "ConstructorStandingCreate",
     "ConstructorStandingRead",
     "DriverStandingCreate",
     "DriverStandingRead",
+    "CareerRead",
+    "SeasonAnalyticsRead",
+    "ChampionsRead",
+    "RecordsRead",
+    "FiltersRead",
 ]

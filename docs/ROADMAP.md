@@ -9,8 +9,8 @@ A stage is done only when its acceptance criteria have been checked.
 | 2. Backend API | Done, with some work moved to later stages |
 | 3. F1 data import | Done |
 | 4. Frontend and backend integration | Done |
-| 5. Core pages | **Next.** Home, seasons and race results done |
-| 6. Current race experience | Not started |
+| 5. Core pages | Done |
+| 6. Current race experience | **In progress.** Countdown and session times done |
 | 7. Analytics | Not started |
 | 8. Search and filtering | Not started |
 | 9. User accounts | Not started (planned for after the core product) |
@@ -65,51 +65,82 @@ read reliably, and every season shows when it was last updated.
 
 **Accepted when** pages show real data from FastAPI.
 
-## Stage 5: core pages (next)
+## Stage 5: core pages (done)
 
 Home, drivers, constructors, seasons, races and circuits.
 
 - [x] Home
 - [x] Seasons
 - [x] Race results
-- [ ] Qualifying, sprint and pit stops on the race page
-- [ ] Drivers, constructors and circuits
+- [x] Drivers: list with search, and a profile for each driver
+- [x] Qualifying, sprint and pit stops on the race page
+- [x] Teams (constructors): list with search, and a profile for each team
+- [x] Circuits: list with search, and the races and winners at each circuit
 
 **Accepted when** all are responsive and use real data.
 
-## Stage 6: current race experience
+## Stage 6: current race experience (done)
 
-Countdown, session schedule, and results of completed sessions, with typed
-responses for the OpenF1 endpoints.
+- [x] Countdown and session times of the next race
+- [x] Results and race control messages of completed sessions, since 2023
+- [x] Typed responses for the OpenF1 endpoints
+
 **Accepted when** the data is accurate and its age is shown. Nothing is called
 "live" unless a real-time source is added.
 
-## Stage 7: analytics
+## Stage 7: analytics (done)
 
-Driver, constructor and historical analysis with ECharts, including the statistics
-and analytics endpoints.
+- [x] Season charts for drivers and teams: points, podiums and places gained
+- [x] History page: champions and records since 1950
+- [x] Telemetry page: lap times and tyres of a session. Speed is left out for now, see
+      decision 38
+
 **Accepted when** calculations are checked against source records.
 
-## Stage 8: search and filtering
+## Stage 8: search and filtering (done)
+
+- [x] Search box in the menu for drivers, teams, circuits and seasons
+- [x] Filters and sorting on the driver, team and circuit lists
+- [x] Links between a race, its lap times, its race control messages and the season charts
 
 **Accepted when** search, filters, sorting and links between pages behave the
 same way everywhere.
 
-## Stage 9: user accounts
+## Stage 9: user accounts (skipped)
 
-Registration, login, favourites and saved comparisons.
-**Accepted when** passwords are hashed, access is checked and no secret is exposed.
+The website works without them, see decision 42.
 
-## Stage 10: quality, security, performance
+## Stage 10: quality, security, performance (done)
+
+- [x] Packages, Git history and settings checked for security problems
+- [x] OpenF1 answers remembered, large answers compressed
+- [x] A page for unknown addresses and for broken pages
 
 **Accepted when** all tests pass and no critical security or data problem is known.
 
-## Stage 11: design review
+## Stage 11: design review (done)
+
+- [x] 28 addresses measured at 375, 768, 1280 and 1440 pixels wide
+- [x] Contrast, text size, headings, page titles and names of buttons and links
+- [x] Keyboard: visible focus, order, and a link that jumps over the menu
 
 **Accepted when** desktop, tablet and mobile layouts, contrast and keyboard
 navigation have been checked on every page.
 
 ## Stage 12: deployment
+
+The code is ready:
+
+- [x] Security headers for the API, and a tested list for the website
+- [x] A limit on requests per visitor
+- [x] A script for a PostgreSQL user that can only read
+
+Before the site goes online, see [Deployment](DEPLOYMENT.md):
+
+- [ ] A host for the website, the backend and the database
+- [ ] The read-only user, and long, random passwords for both users
+- [ ] HTTPS, and the security headers on the website's own pages
+- [ ] The data in the online database, and a weekly import
 
 **Accepted when** the deployed site, API and database work together and the
 steps are documented.

@@ -1,65 +1,34 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { Link, useNavigate } from 'react-router-dom'
+import type { ReactNode } from 'react'
 import PageHeader from '../../components/PageHeader'
+import RelatedLinks from '../../components/RelatedLinks'
+import YearPicker from '../../components/YearPicker'
 import { useSeasonFacts } from './useSeasonFacts'
 
 type SeasonHeaderProps = {
+  label: string
+  path: string
   year: number
   years: number[]
   view: string
+  // A link to the other page about this season.
+  children: ReactNode
 }
 
-function SeasonHeader({ year, years, view }: SeasonHeaderProps) {
-  const navigate = useNavigate()
+// The year with its champions. Shared by the season page and the analytics page.
+function SeasonHeader({
+  label,
+  path,
+  year,
+  years,
+  view,
+  children,
+}: SeasonHeaderProps) {
   const facts = useSeasonFacts(year)
 
-  // The years run from newest to oldest.
-  const index = years.indexOf(year)
-  const nextYear = years[index - 1]
-  const previousYear = years[index + 1]
-
   return (
-    <PageHeader
-      label="Formula 1 World Championship"
-      title={String(year)}
-      facts={facts}
-    >
-      <div className="year-picker">
-        {previousYear && (
-          <Link
-            to={`/seasons/${previousYear}?view=${view}`}
-            className="year-picker__arrow"
-            aria-label={`Go to ${previousYear}`}
-          >
-            <ChevronLeft size={18} />
-          </Link>
-        )}
-
-        <select
-          className="year-picker__select"
-          aria-label="Choose a season"
-          value={year}
-          onChange={(event) =>
-            navigate(`/seasons/${event.target.value}?view=${view}`)
-          }
-        >
-          {years.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </select>
-
-        {nextYear && (
-          <Link
-            to={`/seasons/${nextYear}?view=${view}`}
-            className="year-picker__arrow"
-            aria-label={`Go to ${nextYear}`}
-          >
-            <ChevronRight size={18} />
-          </Link>
-        )}
-      </div>
+    <PageHeader label={label} title={String(year)} facts={facts}>
+      <YearPicker path={path} year={year} years={years} view={view} />
+      <RelatedLinks>{children}</RelatedLinks>
     </PageHeader>
   )
 }

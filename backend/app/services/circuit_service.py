@@ -4,6 +4,12 @@ from sqlalchemy.orm import Session
 from app.core.errors import NotFoundError
 from app.models import Circuit
 from app.services.pagination import Page, Pagination, paginate
+from app.services.search import contains_text, in_order
+
+SORT_COLUMNS = {
+    "name": Circuit.name,
+    "country": Circuit.country,
+}
 
 
 def list_circuits(
@@ -11,15 +17,17 @@ def list_circuits(
     pagination: Pagination,
     search: str | None = None,
     country: str | None = None,
+    sort_by: str = "name",
+    order: str = "asc",
 ) -> Page:
     statement = select(Circuit)
 
     if search:
-        term = search.strip()
         statement = statement.where(
             or_(
-                Circuit.name.icontains(term, autoescape=True),
-                Circuit.location.icontains(term, autoescape=True),
+                contains_text(Circuit.name, search),
+                contains_text(Circuit.location, search),
+                contains_text(Circuit.country, search),
             )
         )
     if country:
@@ -27,7 +35,9 @@ def list_circuits(
             func.lower(Circuit.country) == country.strip().lower()
         )
 
-    statement = statement.order_by(Circuit.name, Circuit.id)
+    statement = statement.order_by(
+        in_order(SORT_COLUMNS[sort_by], order), Circuit.name, Circuit.id
+    )
     return paginate(database_session, statement, pagination)
 
 

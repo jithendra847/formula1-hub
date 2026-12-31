@@ -10,7 +10,6 @@ class Settings(BaseSettings):
     """Central configuration loaded from environment variables."""
 
     APP_NAME: str = "F1 Hub API"
-    APP_ENV: str = "development"
     API_V1_PREFIX: str = "/api/v1"
     LOG_LEVEL: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
 

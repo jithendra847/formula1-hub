@@ -4,8 +4,11 @@ A Formula 1 platform for exploring seasons, races, drivers, constructors and
 circuits, with analytics built on real data.
 
 **Status: in development.** The backend serves results and standings for every
-season from 1950 to 2026. The homepage, the Seasons
-page and the race pages show this data. The other pages are still placeholders. See
+season from 1950 to 2026. The homepage and the Seasons, race, Drivers, Teams and
+Circuits pages show this data. The Race Control page shows every finished session
+since 2023, the Analytics page has charts of every championship, and the History page
+lists all champions and records. The Telemetry page compares lap times and tyres, and a
+search box in the menu finds drivers, teams, circuits and seasons. See
 [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
 
 ## Technology
@@ -53,7 +56,7 @@ because the provider limits how fast it can be read:
 .venv\Scripts\python.exe -m app.importer --from 1950 --to 2026
 ```
 
-Update only the newest season, for example after a race:
+Update only the newest season and the schedule, for example after a race:
 
 ```powershell
 .venv\Scripts\python.exe -m app.importer
@@ -66,7 +69,13 @@ with the kind of data and the season that failed, for example:
 .venv\Scripts\python.exe -m app.importer --from 2015 --to 2026 --only pit-stops
 ```
 
-The kinds are `results`, `sprints`, `qualifying`, `standings` and `pit-stops`.
+The kinds are `results`, `sprints`, `qualifying`, `standings`, `pit-stops` and
+`schedule`. The schedule has the session times of this year and the next one. It
+comes from OpenF1 and takes a few seconds:
+
+```powershell
+.venv\Scripts\python.exe -m app.importer --only schedule
+```
 
 ### Update automatically (optional)
 
@@ -128,6 +137,7 @@ npm run build
 - [Architecture](docs/ARCHITECTURE.md): how the parts fit together
 - [Database](docs/DATABASE.md): tables, rules and migrations
 - [API](docs/API.md): endpoints
+- [Deployment](docs/DEPLOYMENT.md): how to put it online
 - [Decisions](docs/DECISIONS.md): why things are built this way
 
 ## Data and licence

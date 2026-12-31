@@ -41,6 +41,8 @@ SeasonPath = Annotated[
     ),
 ]
 
+CarNumberFilter = Annotated[int | None, Query(ge=1, le=99)]
+
 # OpenF1 has no data before 2023.
 OpenF1YearPath = Annotated[int, Path(ge=2023, le=2100)]
 SessionKeyPath = Annotated[

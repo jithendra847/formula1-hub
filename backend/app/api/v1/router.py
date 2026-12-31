@@ -1,19 +1,23 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
 from app.api.v1.routes import (
+    analytics,
     circuits,
     constructors,
     drivers,
-    f1_data,
+    filters,
     health,
+    history,
     openf1_data,
     races,
+    schedule,
     seasons,
     standings,
     telemetry,
 )
+from app.core.limits import openf1_limit, request_limit
 
-api_router = APIRouter()
+api_router = APIRouter(dependencies=[Depends(request_limit.check)])
 
 api_router.include_router(health.router)
 
@@ -23,9 +27,13 @@ api_router.include_router(constructors.router)
 api_router.include_router(seasons.router)
 api_router.include_router(races.router)
 api_router.include_router(circuits.router)
+api_router.include_router(filters.router)
 api_router.include_router(standings.router)
+api_router.include_router(schedule.router)
+api_router.include_router(analytics.router)
+api_router.include_router(history.router)
 
-# Forwarded to external providers
-api_router.include_router(f1_data.router)
-api_router.include_router(openf1_data.router)
-api_router.include_router(telemetry.router, prefix="/telemetry", tags=["Telemetry"])
+# Forwarded to OpenF1
+openf1_only = [Depends(openf1_limit.check)]
+api_router.include_router(openf1_data.router, dependencies=openf1_only)
+api_router.include_router(telemetry.router, dependencies=openf1_only)

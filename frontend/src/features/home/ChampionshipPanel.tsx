@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import FactList from '../../components/FactList'
-import { useLatestPodium } from '../races/raceQueries'
+import { useLatestYear } from '../races/raceQueries'
 import { useSeasonFacts } from '../seasons/useSeasonFacts'
 
 function SeasonFacts({ year }: { year: number }) {
@@ -10,8 +10,7 @@ function SeasonFacts({ year }: { year: number }) {
 
 // Shows the season of the latest race. Without data, the general text stays.
 function ChampionshipPanel() {
-  const podium = useLatestPodium()
-  const year = podium.data?.[0]?.race.year
+  const year = useLatestYear()
 
   return (
     <aside className="championship-overview-panel">

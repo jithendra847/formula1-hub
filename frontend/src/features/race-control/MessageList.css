@@ -1,0 +1,10 @@
+.messages-note {
+  margin: 20px 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.messages__important {
+  color: var(--color-coral);
+  font-weight: 600;
+}

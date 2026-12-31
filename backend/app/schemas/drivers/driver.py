@@ -3,7 +3,7 @@ from datetime import date
 from app.schemas.common.base import SchemaBase
 
 
-class DriverBase(SchemaBase):
+class DriverCreate(SchemaBase):
     driver_ref: str
     permanent_number: int | None = None
     code: str | None = None
@@ -14,11 +14,7 @@ class DriverBase(SchemaBase):
     profile_url: str | None = None
 
 
-class DriverCreate(DriverBase):
-    pass
-
-
-class DriverRead(DriverBase):
+class DriverRead(DriverCreate):
     id: int
 
 

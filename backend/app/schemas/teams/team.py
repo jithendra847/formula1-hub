@@ -1,18 +1,14 @@
 from app.schemas.common.base import SchemaBase
 
 
-class ConstructorBase(SchemaBase):
+class ConstructorCreate(SchemaBase):
     constructor_ref: str
     name: str
     nationality: str | None = None
     profile_url: str | None = None
 
 
-class ConstructorCreate(ConstructorBase):
-    pass
-
-
-class ConstructorRead(ConstructorBase):
+class ConstructorRead(ConstructorCreate):
     id: int
 
 

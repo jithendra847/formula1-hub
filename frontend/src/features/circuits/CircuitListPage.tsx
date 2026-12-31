@@ -1,0 +1,61 @@
+import { useSearchParams } from 'react-router-dom'
+import ListFilters from '../../components/ListFilters'
+import { LoadError, Message } from '../../components/Message'
+import NameList from '../../components/NameList'
+import Page from '../../components/Page'
+import PageLinks from '../../components/PageLinks'
+import SearchHeader from '../../components/SearchHeader'
+import { useFilters } from '../../services/filterQueries'
+import LatestSeasonCircuits from './LatestSeasonCircuits'
+import { useCircuits } from './circuitQueries'
+
+const sortOptions = [
+  { value: '', label: 'Sorted by name' },
+  { value: 'country', label: 'Sorted by country' },
+]
+
+function CircuitListPage() {
+  const [searchParams] = useSearchParams()
+  const search = searchParams.get('search')
+  const country = searchParams.get('country')
+  // The address of this page has the same options as the API.
+  const options = searchParams.toString()
+  const circuits = useCircuits(options)
+  const filters = useFilters()
+
+  if (circuits.isPending) return <Message title="Loading circuits…" />
+  if (circuits.isError) return <LoadError />
+
+  const { total_items, total_pages } = circuits.data.pagination
+
+  let title = 'All circuits since 1950'
+  if (country) title = `Circuits in ${country}`
+  if (search) title = `Results for “${search}”`
+
+  return (
+    <Page>
+      <SearchHeader title="Circuits" hint="Name or place" />
+      <ListFilters
+        filterBy="country"
+        allLabel="All countries"
+        values={filters.data?.circuit_countries ?? []}
+        sortOptions={sortOptions}
+      />
+
+      {options === '' && <LatestSeasonCircuits />}
+
+      <NameList
+        title={title}
+        count={total_items}
+        items={circuits.data.data.map((circuit) => ({
+          address: `/circuits/${circuit.circuit_ref}`,
+          name: circuit.name,
+          detail: `${circuit.location}, ${circuit.country}`,
+        }))}
+      />
+      <PageLinks totalPages={total_pages} />
+    </Page>
+  )
+}
+
+export default CircuitListPage

@@ -4,13 +4,12 @@ Last updated: 31 December 2026
 
 ## Where we are
 
-- **Finished:** Stage 0 (audit), Stage 1 (database and backend foundation),
-  Stage 2 (backend API), Stage 3 (F1 data import) and Stage 4 (frontend connected
-  to the backend)
-- **Next:** Stage 5 (core pages: drivers, constructors, circuits, race details)
+- **Finished:** Stages 0 to 8, 10 and 11. Stage 9 (user accounts) is skipped
+- **Now:** Stage 12 (deployment). The code is ready
+- **Next:** choose a host, see [Deployment](DEPLOYMENT.md)
 - **Blocked by:** nothing
 
-The homepage, the Seasons page and the race pages show real data.
+Every page shows real data. There are no placeholders left.
 
 ## Imported data
 
@@ -40,48 +39,153 @@ the import again.
 
 | Check | Result |
 |---|---|
-| Backend tests | 144 passed |
-| Frontend tests | 14 passed |
+| Backend tests | 201 passed |
+| Frontend tests | 57 passed |
 | Frontend lint, type check and build | Passed |
-| Home, season and race pages in a browser, desktop and phone size | Correct |
+| Home, season, race, driver, team, circuit, race control, analytics, history, telemetry and search pages in a browser, desktop and phone size | Correct |
+| Before and after the simplification: 73 API answers, and 32 pages in two widths | Equal, except the order of records with the same number |
+| 16 pages of the built website with the strict security headers | Nothing is blocked, and a script added as a test does not run |
+| 125 quick requests from one visitor, and some from two others | 120 answered and 5 refused. The others are not affected |
+| 28 addresses at 375, 768, 1280 and 1440 pixels wide | Nothing is cut off or runs off the side |
+| Contrast of all text on these pages | At least 4.89 to 1. The rule (WCAG AA) is 4.5 to 1 |
+| Analytics of all 77 seasons: podiums against a separate SQL count, points against the official standings | Equal, except the seasons in decision 29 |
+| All 82 records on the History page against the driver and team profiles | Equal |
+| Laps of two races (2023 and 2026) against PostgreSQL | Fastest laps 41 of 41 equal, lap counts 42 of 42, tyre changes 41 of 42 |
+| Races connected to OpenF1 sessions by date, 2023 to 2026 | 93 of 93 races found, no session matches two |
+| Three OpenF1 results (two races, one qualifying) against PostgreSQL | Same order, 64 of 64 places |
+| Wins, podiums and titles of 14 well-known drivers | Equal the known figures |
 | Models match the migrations | Yes |
 | `npm audit` (all packages) | 0 vulnerabilities |
-| Python package vulnerabilities | Not checked yet |
+| Known weaknesses of all 31 Python packages (PyPI) | 0 |
+| Passwords or keys in the files and the Git history | None |
+| 19 database endpoints | 10 to 217 ms each |
+| 200 requests, 20 at the same time | All answered, slowest 0.8 seconds |
 
 ## Audit
 
 ### Working
 
-- FastAPI app with 33 endpoints, and API documentation
+- FastAPI app with 41 endpoints, and API documentation
 - Import of all F1 history, which can be repeated and resumed
 - Endpoints for drivers, constructors, circuits, seasons, races, results and
   standings that read from PostgreSQL, with paging, search and filters
 - Clients for Jolpica and OpenF1, both confirmed against the real services
-- PostgreSQL with 12 tables and four migrations
-- Homepage and navigation, with the current season, standings and latest race
-- Seasons page (calendar and standings) and race page (results)
+- PostgreSQL with 13 tables and six migrations
+- Homepage and navigation, with the next race, current season, standings and
+  latest race
+- Search box in the menu for drivers, teams, circuits and seasons
+- Seasons page (calendar and standings)
+- Race page (results, qualifying, sprint and pit stops)
+- Driver and team lists with search, filter and order, and a profile for each driver
+  and team
+- Circuit list with search, filter and order, and the races and winners at each circuit
+- Race Control page: results and messages of every finished session since 2023
+- Analytics page: points, podiums and places gained in every season
+- History page: all champions, and the driver and team records
+- Telemetry page: lap times of two drivers, fastest laps and tyres since 2023
 
 ### Incomplete
 
-- Seven of the nine sections in the navigation are placeholders
-- The race page does not show qualifying, sprints or pit stops yet
+- Speed, throttle and brake data is in the API but not on a page
+- The schedule is only as new as the last import, so a changed start time appears
+  after the next one
 - The weekly automatic update is described in the README but not switched on
-- ECharts is installed but not used
-- No continuous integration or deployment setup
+- No continuous integration, and no host for the website
 
 ### Problems to fix
 
 | Problem | Stage |
 |---|---|
-| Provider endpoints return unchecked `list[dict]` data | 6 |
-| Search does not match accents: "Perez" will not find "Pérez" | 8 |
-| `backend/.env.example` is out of date and can be deleted; the root file replaces it | Any |
+| The database password is short. It needs a long, random one before the site goes online | 12 |
+| Two very busy visitors together can still use up OpenF1's limit of 30 requests a minute. Database pages keep working | Accepted |
 
 ### Compatibility
 
 All backend packages install and pass their tests on Python 3.14.0 with
 PostgreSQL 19.0. The frontend builds on Node.js 24. One warning: FastAPI's test
 client will need `httpx2` instead of `httpx` in a future version.
+
+## Changes in Stage 12
+
+- The API sends security headers, and the built website is tested with a strict list
+- One visitor can send 120 requests a minute, and 20 to OpenF1
+- Added `migrations/read_only_user.sql` and [Deployment](DEPLOYMENT.md)
+
+## Simplification before Stage 12
+
+All code was read again, and repeated or unused parts were removed. That is about 350
+lines less, and the website does the same as before.
+
+- Backend: races, wins and podiums are counted in one function instead of five places,
+  one function reads race and sprint results, and nine empty classes are gone
+- Frontend: all 31 requests use `useData` or `usePage`, and tables share the same parts for
+  the name of a driver and team
+- Tests open the real addresses of the website
+- Records with the same number are now in alphabetical order. Before, the order was
+  accidental
+
+## Changes in Stage 11
+
+- Removed the `GET /seasons/{season}/calendar` endpoint and five unused files
+- The menu stays on the screen while scrolling, and fits on a tablet
+- Keyboard: a clear coral ring shows the focus, and the first link jumps over the menu
+- Every page has its own name in the browser tab, and a heading
+- The homepage has no text smaller than 12 pixels, and its faint text is easier to read
+- The homepage links to Telemetry instead of a "Technology" section that did not exist
+- The tyre page shows the laps of tyre changes as text, not only under the mouse
+- A page opened from the address bar always starts at the top
+
+## Changes in Stage 10
+
+- The backend remembers OpenF1 answers for ten minutes, and compresses large answers:
+  the laps of a race are 32 kB instead of 283 kB
+- Other websites can only read from the API, and `driver_number` must be 1 to 99
+- Added a page for unknown addresses and for broken pages
+- The description of the website no longer promises live data
+
+## Changes in Stage 8
+
+- Added the search box in the menu and the page with its results
+- Added a filter and an order to the driver, team and circuit lists, `GET /filters`, and
+  `sort_by` and `order` for constructors and circuits
+- Added links between a race, its lap times, its race control messages and the season
+  charts
+- All dropdowns are now one shared component, `Select`
+
+## Changes in Stage 7
+
+- Added the Telemetry page, with the same session list as Race Control
+- Added the Analytics page with three charts and a table, for drivers and teams
+- Added `GET /analytics/{year}/{championship}`
+- Added the History page, `GET /history/champions` and `GET /history/records/...`
+- The season picker and the title of overview pages are now shared components,
+  `YearPicker` and `PageIntro`
+
+## Changes in Stage 6
+
+- Added the Race Control page: every finished session since 2023, with its result and
+  its race control messages
+- Added `GET /openf1/sessions/{session_key}/results`
+- Gave all OpenF1 endpoints a checked response type
+- The OpenF1 client tries once more when OpenF1 is busy
+- Added the next race to the homepage: a countdown and all session times, shown in
+  the visitor's time zone
+- Added the `scheduled_sessions` table (migration `06876500371b`), its import from
+  OpenF1, and `GET /schedule/next-race`
+
+## Changes in Stage 5
+
+- Added the circuit list and a page for each circuit, with a `circuit` option on
+  `GET /results`
+- The circuit search also finds countries
+- Added qualifying, sprint and pit stops to the race page, as tabs
+- Added the driver list with search, and a profile for each driver
+- Added the same list and profiles for teams
+- Added `GET /drivers/{driver_ref}/career` and
+  `GET /constructors/{constructor_ref}/career`
+- Searches for drivers, constructors and circuits now ignore accents, in migration
+  `5c0f7d2a9b14`
+- Driver and team names in the standings and results open their profiles
 
 ## Changes in Stage 4
 

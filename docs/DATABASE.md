@@ -75,6 +75,7 @@ and pit stops also refer to a driver, and the first two to a constructor.
 | `pit_stops` | One pit stop (from 2011) |
 | `driver_standings` | A driver's official place in a season |
 | `constructor_standings` | A constructor's official place in a season (from 1958) |
+| `scheduled_sessions` | One planned session, such as qualifying. Not linked to other tables |
 | `import_runs` | One import of one kind of data. Not linked to other tables |
 
 `race_results` is the centre of the design: each row links one race, one driver
@@ -105,10 +106,16 @@ drivers change teams, and the results record who they drove for each time.
 - A sprint win is not a Grand Prix win, which is why sprints have their own table.
 - `position` in the standings is empty for unranked entries, such as Schumacher
   in 1997 and McLaren in 2007, who were excluded.
+- `position_text` is `W` for a withdrawn car. With no laps completed, the driver did
+  not take part, so it does not count as a race in their career.
 - A driver's `constructor_id` in the standings is the team of their last race that
   season. Many drivers raced for several teams in one year.
 - Qualifying is complete from 2003. Jolpica has none for 83 races between 1994 and
   2002.
+- Q1, Q2 and Q3 in their present form began in 2006. Most earlier races have one
+  time for each driver, stored in `q1_time`.
+- The Miami Grand Prix of 2025 has qualifying positions but no times, because the
+  source has none.
 - The Belgian Grand Prix of 2021 has no pit stops: it ran only behind the safety car.
 - `duration_seconds` of a pit stop is the time in the pit lane. Values of many
   minutes are races stopped with a red flag.
@@ -139,10 +146,17 @@ After changing a model, create a migration, then **read it before applying it**:
 | `2e7dd29b6a61` | Corrects the rules above to fit real F1 data |
 | `83b82473a9e9` | Adds `import_runs` and `seasons.last_imported_at` |
 | `19ba2f332b69` | Adds sprints, qualifying, standings and pit stops |
+| `5c0f7d2a9b14` | Adds PostgreSQL's `unaccent` function, used by the search |
+| `06876500371b` | Adds the planned sessions |
+
+## Users
+
+The import and the migrations use the owner of the tables. A website that is online uses
+`f1_hub_reader`, which can only read. `migrations/read_only_user.sql` creates it, see
+[Deployment](DEPLOYMENT.md). On your own computer the owner is enough.
 
 ## Tables still needed
 
 These will be added with the feature that uses them, not in advance:
 
-- Stage 6: session schedule
 - Stage 9: users and favourites

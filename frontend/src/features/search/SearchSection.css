@@ -1,0 +1,12 @@
+.search-section__more {
+  margin-top: 12px;
+  display: inline-block;
+  color: var(--color-cream);
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.search-section__more:hover {
+  color: var(--color-coral);
+}

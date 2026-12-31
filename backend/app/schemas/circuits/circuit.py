@@ -1,7 +1,7 @@
 from app.schemas.common.base import SchemaBase
 
 
-class CircuitBase(SchemaBase):
+class CircuitCreate(SchemaBase):
     circuit_ref: str
     name: str
     location: str | None = None
@@ -12,11 +12,7 @@ class CircuitBase(SchemaBase):
     circuit_url: str | None = None
 
 
-class CircuitCreate(CircuitBase):
-    pass
-
-
-class CircuitRead(CircuitBase):
+class CircuitRead(CircuitCreate):
     id: int
 
 

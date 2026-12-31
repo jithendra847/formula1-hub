@@ -1,0 +1,73 @@
+/* Countdown */
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.countdown__value,
+.countdown__label {
+  display: block;
+}
+
+.countdown__value {
+  color: var(--color-cream);
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 84px);
+  line-height: 1.1;
+}
+
+.countdown__label {
+  margin-top: 6px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.countdown__started {
+  margin: 0;
+  color: var(--color-cream);
+  font-size: 20px;
+}
+
+/* Session times */
+.session-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.session-list__item {
+  padding: 14px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
+.session-list__name {
+  color: var(--color-cream);
+  font-weight: 600;
+}
+
+.session-list__next {
+  margin-left: 10px;
+  color: var(--color-coral);
+  font-weight: 500;
+}
+
+.session-list__note {
+  margin: 16px 0 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.session-list__note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.session-list__note a:hover {
+  color: var(--color-coral);
+}

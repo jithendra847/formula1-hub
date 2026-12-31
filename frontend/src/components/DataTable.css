@@ -45,15 +45,28 @@
 
 .data-table__name {
   display: block;
+  width: fit-content;
+  padding: 1px 0;
   color: var(--color-cream);
   font-weight: 600;
 }
 
+.data-table a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .data-table__team {
   display: block;
-  margin-top: 2px;
+  width: fit-content;
+  padding: 3px 0; /* large enough to tap */
   color: var(--color-text-muted);
   font-size: 13px;
+}
+
+/* A column that only phones need. */
+.data-table .data-table__phone {
+  display: none;
 }
 
 @media (max-width: 650px) {
@@ -69,5 +82,9 @@
   /* Less important columns do not fit on a phone. */
   .data-table .data-table__optional {
     display: none;
+  }
+
+  .data-table .data-table__phone {
+    display: table-cell;
   }
 }

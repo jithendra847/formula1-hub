@@ -1,11 +1,14 @@
+import { Link } from 'react-router-dom'
 import '../../components/DataTable.css'
 import { LoadError, Message } from '../../components/Message'
-import { formatPosition, fullName } from '../../utils/format'
+import type { Championship } from '../../types/f1'
+import { formatPosition } from '../../utils/format'
+import DriverAndTeam from '../races/DriverAndTeam'
 import { useStandings } from './seasonQueries'
 
 type StandingsTableProps = {
   year: number
-  championship: 'drivers' | 'constructors'
+  championship: Championship
   // Show only the first rows. Without it, all of them.
   limit?: number
 }
@@ -37,22 +40,26 @@ function StandingsTable({ year, championship, limit }: StandingsTableProps) {
       </thead>
       <tbody>
         {standings.data.slice(0, limit).map((standing) => {
-          const team = standing.constructor
+          const { driver, constructor: team } = standing
 
           return (
             <tr
-              key={standing.driver?.driver_ref ?? team.constructor_ref}
+              key={driver?.driver_ref ?? team.constructor_ref}
               className={standing.position === 1 ? 'data-table__row--first' : ''}
             >
               <td className="data-table__position">
                 {formatPosition(standing.position_text)}
               </td>
               <td>
-                <span className="data-table__name">
-                  {standing.driver ? fullName(standing.driver) : team.name}
-                </span>
-                {standing.driver && (
-                  <span className="data-table__team">{team.name}</span>
+                {driver ? (
+                  <DriverAndTeam driver={driver} team={team} />
+                ) : (
+                  <Link
+                    to={`/teams/${team.constructor_ref}`}
+                    className="data-table__name"
+                  >
+                    {team.name}
+                  </Link>
                 )}
               </td>
               <td className="data-table__number">{standing.wins}</td>

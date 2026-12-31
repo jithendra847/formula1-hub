@@ -106,11 +106,12 @@ def list_results(
     year: YearFilter = None,
     driver: ReferenceFilter = None,
     constructor: ReferenceFilter = None,
+    circuit: ReferenceFilter = None,
     position: PositionFilter = None,
 ):
     """Return results from many races, for example all winners of 2021."""
 
     page = race_service.list_results(
-        database_session, pagination, year, driver, constructor, position
+        database_session, pagination, year, driver, constructor, circuit, position
     )
     return paginated_response("Results retrieved.", page, pagination)

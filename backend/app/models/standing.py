@@ -22,6 +22,10 @@ class StandingColumns:
     points: Mapped[Decimal] = mapped_column(Numeric(6, 2))
     wins: Mapped[int]
 
+    @property
+    def year(self) -> int:
+        return self.season.year
+
 
 class DriverStanding(StandingColumns, Base):
     """Stores a driver's place in the championship of one season."""
@@ -37,6 +41,7 @@ class DriverStanding(StandingColumns, Base):
         ForeignKey("constructors.id"), index=True
     )
 
+    season: Mapped["Season"] = relationship()
     driver: Mapped["Driver"] = relationship()
     constructor: Mapped["Constructor | None"] = relationship()
 
@@ -55,4 +60,5 @@ class ConstructorStanding(StandingColumns, Base):
         ForeignKey("constructors.id"), index=True
     )
 
+    season: Mapped["Season"] = relationship()
     constructor: Mapped["Constructor"] = relationship()

@@ -1,6 +1,7 @@
 import { useParams, useSearchParams, Link } from 'react-router-dom'
 import { LoadError, Message } from '../../components/Message'
 import Page from '../../components/Page'
+import Tabs from '../../components/Tabs'
 import SeasonCalendar from './SeasonCalendar'
 import SeasonHeader from './SeasonHeader'
 import StandingsTable from './StandingsTable'
@@ -33,26 +34,21 @@ function SeasonPage() {
     )
   }
 
-  // The open tab is part of the address, so the back button returns to it.
   const view = searchParams.get('view') ?? 'calendar'
 
   return (
     <Page>
-      <SeasonHeader year={year} years={years} view={view} />
+      <SeasonHeader
+        label="Formula 1 World Championship"
+        path="/seasons"
+        year={year}
+        years={years}
+        view={view}
+      >
+        <Link to={`/analytics/${year}?view=${view}`}>Season charts</Link>
+      </SeasonHeader>
 
-      <nav className="season-tabs" aria-label="Season details">
-        {tabs.map((tab) => (
-          <Link
-            key={tab.view}
-            to={`/seasons/${year}?view=${tab.view}`}
-            className="season-tabs__link"
-            aria-current={tab.view === view ? 'page' : undefined}
-            preventScrollReset
-          >
-            {tab.label}
-          </Link>
-        ))}
-      </nav>
+      <Tabs label="Season details" tabs={tabs} openView={view} />
 
       {view === 'drivers' && <StandingsTable year={year} championship="drivers" />}
       {view === 'constructors' && (

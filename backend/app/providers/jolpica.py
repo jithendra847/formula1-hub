@@ -18,9 +18,8 @@ def is_temporary(error: httpx.HTTPError) -> bool:
 class JolpicaClient:
     """Fetch Formula 1 history, calendars and standings from Jolpica.
 
-    API routes use the defaults, so a user never waits for retries. The
-    importer passes `request_interval` and `retry_delays` (both in seconds) to
-    respect the provider's limits: 4 requests per second and 500 per hour.
+    The importer passes `request_interval` and `retry_delays` (both in seconds)
+    to respect the provider's limits: 4 requests per second and 500 per hour.
     """
 
     BASE_URL = "https://api.jolpi.ca/ergast/f1"
@@ -111,10 +110,10 @@ class JolpicaClient:
 
     # Data of one season
 
-    async def get_race_calendar(self, season: str | int = "current") -> list[dict]:
+    async def get_race_calendar(self, year: int) -> list[dict]:
         """Return the races scheduled for a season."""
 
-        page = await self._get_page(f"/{season}/races.json")
+        page = await self._get_page(f"/{year}/races.json")
         return page["RaceTable"]["Races"]
 
     async def _get_race_rows(

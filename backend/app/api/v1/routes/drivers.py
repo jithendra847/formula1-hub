@@ -9,13 +9,13 @@ from app.api.v1.parameters import (
     TextFilter,
 )
 from app.core.session import DatabaseSession
-from app.schemas import DriverRead
+from app.schemas import CareerRead, DriverRead
 from app.schemas.common.responses import (
     APIResponse,
     PaginatedResponse,
     paginated_response,
 )
-from app.services import driver_service
+from app.services import career_service, driver_service
 
 router = APIRouter(prefix="/drivers", tags=["Drivers"])
 
@@ -43,3 +43,11 @@ def get_driver(database_session: DatabaseSession, driver_ref: ReferencePath):
 
     driver = driver_service.get_driver(database_session, driver_ref)
     return APIResponse(message="Driver retrieved.", data=driver)
+
+
+@router.get("/{driver_ref}/career", response_model=APIResponse[CareerRead])
+def get_driver_career(database_session: DatabaseSession, driver_ref: ReferencePath):
+    """Return a driver's career totals and championship result per season."""
+
+    career = career_service.get_driver_career(database_session, driver_ref)
+    return APIResponse(message="Driver career retrieved.", data=career)

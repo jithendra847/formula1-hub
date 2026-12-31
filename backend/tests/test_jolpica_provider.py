@@ -26,7 +26,7 @@ def test_get_race_calendar():
         }
     })
 
-    races = asyncio.run(client.get_race_calendar())
+    races = asyncio.run(client.get_race_calendar(2026))
 
     assert len(races) == 2
     assert races[0]["raceName"] == "Australian Grand Prix"
@@ -94,4 +94,4 @@ def test_api_error_is_not_silently_ignored():
     client = JolpicaClient(transport=httpx.MockTransport(handle_request))
 
     with pytest.raises(httpx.HTTPStatusError):
-        asyncio.run(client.get_race_calendar())
+        asyncio.run(client.get_race_calendar(2026))

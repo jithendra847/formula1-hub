@@ -1,0 +1,19 @@
+.page-links {
+  padding-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
+.page-links a {
+  color: var(--color-cream);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.page-links a:hover {
+  color: var(--color-coral);
+}

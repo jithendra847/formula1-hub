@@ -1,5 +1,6 @@
 ﻿from fastapi.testclient import TestClient
 
+from app.core.config import settings
 from app.main import app
 
 
@@ -38,3 +39,18 @@ def test_openapi_documentation():
 
     assert response.status_code == 200
     assert "/api/v1/health" in response.json()["paths"]
+
+
+def test_large_answers_are_compressed():
+    response = client.get("/openapi.json", headers={"Accept-Encoding": "gzip"})
+    assert response.headers["content-encoding"] == "gzip"
+
+
+def test_other_websites_can_only_read():
+    origin = settings.CORS_ORIGINS[0]
+    allowed = client.get("/", headers={"Origin": origin})
+    assert allowed.headers["access-control-allow-origin"] == origin
+    assert "access-control-allow-credentials" not in allowed.headers
+
+    unknown = client.get("/", headers={"Origin": "https://example.com"})
+    assert "access-control-allow-origin" not in unknown.headers

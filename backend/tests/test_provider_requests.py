@@ -7,8 +7,6 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.providers.dependencies import get_jolpica_client
-from app.providers.jolpica import JolpicaClient
 from app.providers.openf1 import OpenF1Client
 from app.providers.openf1_dependencies import get_openf1_client
 
@@ -20,22 +18,21 @@ def answering(status_code, body):
 
 
 @pytest.fixture(autouse=True)
-def failing_providers():
-    """Real clients whose provider always fails, so nothing leaves the test."""
+def failing_openf1():
+    """A real client whose provider always fails, so nothing leaves the test."""
 
     transport = answering(503, {"error": "internal provider details"})
-    app.dependency_overrides[get_jolpica_client] = lambda: JolpicaClient(transport)
     app.dependency_overrides[get_openf1_client] = lambda: OpenF1Client(transport)
     yield
     app.dependency_overrides.clear()
 
 
 @pytest.mark.parametrize("path", [
-    "/seasons/2021/calendar",
     "/openf1/years/2024/meetings",
     "/openf1/years/2024/sessions",
     "/openf1/sessions/latest",
     "/openf1/sessions/9999/drivers",
+    "/openf1/sessions/9999/results",
     "/openf1/sessions/9999/race-control",
     "/telemetry/9999/positions",
     "/telemetry/9999/intervals",
@@ -54,11 +51,10 @@ def test_every_provider_route_reports_a_failure_as_502(path):
 
 
 @pytest.mark.parametrize("path", [
-    "/seasons/abcd/calendar",
-    "/seasons/1949/calendar",
     "/openf1/years/2022/sessions",
     "/openf1/sessions/abc/drivers",
     "/telemetry/abc/laps",
+    "/telemetry/9999/laps?driver_number=100",
 ])
 def test_invalid_requests_never_reach_the_provider(path):
     assert client.get(f"/api/v1{path}").status_code == 422

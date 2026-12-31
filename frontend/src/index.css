@@ -46,6 +46,7 @@
 
 html {
   min-width: 320px;
+  scroll-padding-top: 100px; /* the height of the menu */
 }
 
 body {
@@ -100,6 +101,12 @@ p {
   line-height: 1.6;
 }
 
+/* Shows where the keyboard is on the page. */
+:focus-visible {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 2px;
+}
+
 ::selection {
   color: var(--color-navy);
   background: var(--color-coral);
@@ -126,26 +133,7 @@ p {
   background: var(--color-coral);
 }
 
-/* ========================================
-   UTILITIES
-======================================== */
-
-.text-muted {
-  color: var(--color-text-muted);
-}
-
-.glass {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-}
-
-.technical {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
+/* For visitors who asked their computer for less movement. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

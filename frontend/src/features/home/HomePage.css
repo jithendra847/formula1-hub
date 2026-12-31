@@ -68,7 +68,7 @@
   gap: 12px;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 3px;
 }
 
@@ -181,7 +181,7 @@
 .championship-overview-panel__header {
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 2px;
 }
 
@@ -200,7 +200,7 @@
   margin-bottom: 18px;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 2px;
 }
 
@@ -263,9 +263,9 @@
   padding: 0 48px 26px;
   display: flex;
   justify-content: space-between;
-  color: rgba(244, 237, 224, 0.35);
+  color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 2px;
 }
 
@@ -296,6 +296,10 @@
   font-size: 13px;
 }
 
+.platform-highlights__item:hover {
+  background: var(--color-surface);
+}
+
 .platform-highlights__item:last-child {
   border-right: 0;
 }
@@ -303,7 +307,7 @@
 .platform-highlights__number {
   color: var(--color-coral);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 /* =========================================
@@ -390,7 +394,7 @@
 
 .feature-exploration-card__header span {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .feature-exploration-card__header svg {
@@ -423,7 +427,7 @@
   padding-top: 18px;
   border-top: 1px solid var(--color-border);
   color: var(--color-text-muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .feature-exploration-card__footer svg {
@@ -465,14 +469,14 @@
 
 .home-footer__container p {
   margin: 0;
-  color: rgba(244, 237, 224, 0.4);
-  font-size: 11px;
+  color: var(--color-text-muted);
+  font-size: 12px;
 }
 
 .home-footer__caption {
-  color: rgba(244, 237, 224, 0.35);
+  color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 2px;
 }
 
@@ -484,6 +488,15 @@
   .home-hero__container {
     grid-template-columns: 1fr;
     gap: 55px;
+  }
+
+  /* The links are on more than one row, so every row gets a line. */
+  .platform-highlights {
+    border-bottom: 0;
+  }
+
+  .platform-highlights__item {
+    border-bottom: 1px solid var(--color-border);
   }
 
   .championship-overview-panel {
@@ -529,7 +542,7 @@
 
   .home-hero__bottom-caption {
     padding: 0 22px 22px;
-    font-size: 8px;
+    letter-spacing: 1px;
   }
 
   .platform-highlights__container {

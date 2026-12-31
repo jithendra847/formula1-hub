@@ -1,7 +1,7 @@
 from math import ceil
 from typing import Generic, TypeVar
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel
 
 from app.services.pagination import Page, Pagination
 
@@ -54,8 +54,6 @@ def paginated_response(
 
 class HealthResponse(BaseModel):
     """Response returned by the API health endpoint."""
-
-    model_config = ConfigDict(from_attributes=True)
 
     status: str
     service: str

@@ -19,7 +19,8 @@ export function Message({ title, children }: MessageProps) {
 export function LoadError() {
   return (
     <Message title="This data could not be loaded.">
-      It may not exist, or the F1 Hub server may not be running.
+      It may not exist, or the F1 Hub server may be busy or not running. Please try
+      again in a minute.
     </Message>
   )
 }

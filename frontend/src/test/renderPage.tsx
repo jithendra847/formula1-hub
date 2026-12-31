@@ -1,22 +1,22 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { cleanup, render } from '@testing-library/react'
-import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { afterEach, vi } from 'vitest'
-import Navigation from '../components/layout/Navigation'
-import HomePage from '../features/home/HomePage'
-import RacePage from '../features/races/RacePage'
-import SeasonPage from '../features/seasons/SeasonPage'
+import { routes } from '../app/router'
 
 afterEach(cleanup)
 
-// Opens a page with a fake API. `answers` holds the data for each API path.
-// Any other path answers with 404, as the real API does.
+// Opens a page of the website with a fake API. `answers` holds the data for each
+// API path. Any other path answers with 404, as the real API does.
+// Lists with several pages are written as { data, pagination }.
 export function renderPage(address: string, answers: Record<string, unknown>) {
   vi.stubGlobal('fetch', async (url: string) => {
     const data = answers[url.replace('/api/v1', '')]
     if (data === undefined) return new Response('', { status: 404 })
-    return Response.json({ data })
+    const isListPage = typeof data === 'object' && data !== null && 'pagination' in data
+    return Response.json(isListPage ? data : { data })
   })
+  vi.stubGlobal('scrollTo', () => {}) // the test browser has no scrolling
 
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } },
@@ -24,13 +24,7 @@ export function renderPage(address: string, answers: Record<string, unknown>) {
 
   render(
     <QueryClientProvider client={queryClient}>
-      <MemoryRouter initialEntries={[address]}>
-        <Routes>
-          <Route path="/" element={<><Navigation /><HomePage /></>} />
-          <Route path="/seasons/:year?" element={<SeasonPage />} />
-          <Route path="/races/:raceId" element={<RacePage />} />
-        </Routes>
-      </MemoryRouter>
+      <RouterProvider router={createMemoryRouter(routes, { initialEntries: [address] })} />
     </QueryClientProvider>,
   )
 }

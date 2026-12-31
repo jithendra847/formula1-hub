@@ -19,6 +19,8 @@ from app.models import (
     Season,
     SprintResult,
 )
+from app.services.career_service import count_results
+from app.services.history_service import get_best
 
 API = "/api/v1"
 
@@ -71,7 +73,7 @@ def f1_data(database_session):
         race.results = [
             RaceResult(driver=drivers[driver], constructor=teams[team],
                        car_number=number, finishing_position=position,
-                       points=Decimal(points))
+                       position_text=str(position), points=Decimal(points))
             for position, (driver, team, number, points) in enumerate(results, 1)
         ]
         database_session.add(race)
@@ -120,10 +122,24 @@ def test_driver_search(api_client, search, expected):
     assert values(get(api_client, "/drivers", search=search), "driver_ref") == expected
 
 
+@pytest.mark.parametrize("search", ["perez", "Pérez", "PEREZ", "sergio pe"])
+def test_search_ignores_accents(api_client, database_session, search):
+    database_session.add(Driver(driver_ref="perez", forename="Sergio", surname="Pérez"))
+    database_session.flush()
+    assert values(get(api_client, "/drivers", search=search), "driver_ref") == ["perez"]
+
+
 def test_driver_filter_and_sort(api_client):
     british = get(api_client, "/drivers", nationality="british",
                   sort_by="date_of_birth", order="desc")
     assert values(british, "driver_ref") == ["russell", "hamilton"]
+
+
+def test_drivers_of_one_nationality_are_sorted_by_name(api_client):
+    body = get(api_client, "/drivers", sort_by="nationality")
+    assert values(body, "surname") == [
+        "Hamilton", "Russell", "Verstappen", "Bottas", "Farina",
+    ]
 
 
 @pytest.mark.parametrize("order", ["asc", "desc"])
@@ -155,13 +171,31 @@ def test_constructors(api_client):
     ]
     assert values(get(api_client, "/constructors", search="bull"), "name") == ["Red Bull"]
     assert values(get(api_client, "/constructors", nationality="German"), "name") == ["Mercedes"]
+    assert values(get(api_client, "/constructors", sort_by="nationality"), "nationality") == [
+        "Austrian", "British", "German",
+    ]
     assert get(api_client, "/constructors/williams")["data"]["name"] == "Williams"
 
 
 def test_circuits(api_client):
     assert values(get(api_client, "/circuits", search="abu dhabi"), "circuit_ref") == ["yas_marina"]
+    assert values(get(api_client, "/circuits", search="belgium"), "circuit_ref") == ["spa"]
     assert values(get(api_client, "/circuits", country="belgium"), "circuit_ref") == ["spa"]
+    assert values(get(api_client, "/circuits", order="desc"), "circuit_ref") == ["yas_marina", "spa"]
+    by_country = get(api_client, "/circuits", sort_by="country", order="desc")
+    assert values(by_country, "country") == ["UAE", "Belgium"]
     assert get(api_client, "/circuits/spa")["data"]["country"] == "Belgium"
+
+
+def test_filters_have_each_value_once(api_client, database_session):
+    database_session.add(Driver(driver_ref="unknown", forename="A", surname="B"))
+    database_session.flush()
+
+    assert get(api_client, "/filters")["data"] == {
+        "driver_nationalities": ["British", "Dutch", "Finnish", "Italian"],
+        "constructor_nationalities": ["Austrian", "British", "German"],
+        "circuit_countries": ["Belgium", "UAE"],
+    }
 
 
 # Seasons and races
@@ -220,6 +254,13 @@ def test_results_filters(api_client):
     assert [(r["race"]["round"], r["driver"]["code"]) for r in winners] == [
         (22, "VER"), (12, "VER"),
     ]
+
+    at_yas_marina = get(api_client, "/results", circuit="yas_marina", position=1)
+    assert [r["race"]["year"] for r in at_yas_marina["data"]] == [2021, 2020]
+
+    # The filters also work together.
+    both = get(api_client, "/results", circuit="yas_marina", driver="hamilton", year=2021)
+    assert values(both, "points") == [18.0]
 
 
 def test_result_list_does_not_query_once_per_row(api_client, database_session):
@@ -291,6 +332,77 @@ def test_driver_standings(api_client, season_2021, season):
     assert standings[2]["constructor"] is None
 
 
+def test_driver_career(api_client, season_2021):
+    career = get(api_client, "/drivers/max_verstappen/career")["data"]
+
+    assert (career["races"], career["wins"], career["podiums"]) == (3, 3, 3)
+    assert career["championship_years"] == [2021]
+    [season] = career["seasons"]
+    assert (season["year"], season["constructor"]["name"]) == (2021, "Red Bull")
+    assert (season["position"], season["points"]) == (1, 395.5)
+
+
+def test_constructor_career(api_client, season_2021):
+    career = get(api_client, "/constructors/mercedes/career")["data"]
+
+    # Bottas and Hamilton were both on the podium in Abu Dhabi in 2020.
+    assert (career["races"], career["wins"], career["podiums"]) == (3, 0, 4)
+    assert career["championship_years"] == [2021]
+    [season] = career["seasons"]
+    assert (season["year"], season["position"], season["points"]) == (2021, 1, 613.5)
+
+
+def test_a_shared_car_is_one_podium_for_the_team(api_client, database_session):
+    race = database_session.query(Race).filter_by(round=12).one()
+    russell = database_session.query(RaceResult).filter_by(
+        race_id=race.id, finishing_position=2
+    ).one()
+    farina = database_session.query(Driver).filter_by(driver_ref="farina").one()
+    database_session.add(RaceResult(
+        race=race, driver=farina, constructor=russell.constructor, car_number=63,
+        finishing_position=2, position_text="2", laps_completed=3,
+    ))
+    database_session.flush()
+
+    career = get(api_client, "/constructors/williams/career")["data"]
+    assert (career["races"], career["podiums"]) == (1, 1)
+
+
+def test_leading_an_unfinished_season_is_not_a_title(
+    api_client, database_session, season_2021
+):
+    race = database_session.query(Race).filter_by(round=22).one()
+    race.round = 23  # the standings are from round 22
+    database_session.flush()
+
+    career = get(api_client, "/drivers/max_verstappen/career")["data"]
+    assert career["championship_years"] == []
+
+
+def test_career_counts_each_race_once(api_client, database_session):
+    """Shared cars gave a driver two results. A withdrawal is not a race."""
+
+    race = database_session.query(Race).filter_by(round=17).one()
+    other_race = database_session.query(Race).filter_by(round=12).one()
+    farina = database_session.query(Driver).filter_by(driver_ref="farina").one()
+    team = database_session.query(Constructor).filter_by(name="Williams").one()
+    for result_race, car_number, position, position_text, laps in (
+        (race, 1, 2, "2", 50),
+        (race, 2, 3, "3", 50),
+        (other_race, 1, 4, "W", 0),
+    ):
+        database_session.add(RaceResult(
+            race=result_race, driver=farina, constructor=team, car_number=car_number,
+            finishing_position=position, position_text=position_text,
+            laps_completed=laps,
+        ))
+    database_session.flush()
+
+    career = get(api_client, "/drivers/farina/career")["data"]
+    assert (career["races"], career["wins"], career["podiums"]) == (1, 0, 1)
+    assert career["seasons"] == []
+
+
 def test_constructor_standings(api_client, season_2021):
     [mercedes] = get(api_client, "/standings/2021/constructors")["data"]
     assert (mercedes["constructor"]["name"], mercedes["points"]) == ("Mercedes", 613.5)
@@ -318,6 +430,117 @@ def test_race_without_these_details_returns_empty_lists(api_client):
         assert get(api_client, f"{race}/{detail}")["data"] == []
 
 
+# Analytics
+
+def test_driver_analytics(api_client, database_session, season_2021):
+    grid = {"max_verstappen": 3, "hamilton": 0}  # 0 is a start from the pit lane
+    for result in database_session.query(RaceResult):
+        result.grid_position = grid.get(result.driver.driver_ref)
+    database_session.flush()
+
+    data = get(api_client, "/analytics/2021/drivers")["data"]
+    verstappen, hamilton, farina = data["entries"]
+
+    assert data["races"] == ["Belgian Grand Prix", "Abu Dhabi Grand Prix"]
+    # 12.5 in the race and 3 in the sprint, then 26 in the last race.
+    assert verstappen["points_by_round"] == [15.5, 41.5]
+    assert verstappen["official_points"] == 395.5
+    assert (verstappen["wins"], verstappen["podiums"]) == (10, 2)
+    assert (verstappen["average_start"], verstappen["average_finish"]) == (3.0, 1.0)
+    assert (hamilton["average_start"], hamilton["average_finish"]) == (None, None)
+    assert farina["points_by_round"] == [0, 0]
+
+
+def test_constructor_analytics(api_client, season_2021):
+    [mercedes] = get(api_client, "/analytics/2021/constructors")["data"]["entries"]
+
+    assert mercedes["driver"] is None
+    assert mercedes["constructor"]["name"] == "Mercedes"
+    assert mercedes["points_by_round"] == [7.5, 25.5]
+
+    # There are no constructor standings in this season.
+    assert get(api_client, "/analytics/2020/constructors")["data"]["entries"] == []
+
+
+def test_podiums_of_one_race():
+    # Two cars of a team, or one driver who shared two cars in the 1950s.
+    results = [RaceResult(race_id=1, position_text=text) for text in ("2", "3", "R")]
+
+    assert count_results(results, "constructors")["podiums"] == 2
+    assert count_results(results, "drivers")["podiums"] == 1
+
+
+# History
+
+def test_champions(api_client, database_session, season_2021):
+    assert get(api_client, "/history/champions")["data"] == [{
+        "year": 2021,
+        "driver": {"driver_ref": "max_verstappen", "code": "VER",
+                   "forename": "Max", "surname": "Verstappen"},
+        "driver_team": {"constructor_ref": "red_bull", "name": "Red Bull"},
+        "constructor": {"constructor_ref": "mercedes", "name": "Mercedes"},
+    }]
+
+    # With one more race to go there is a leader, but no champion.
+    season = database_session.query(Season).filter_by(year=2021).one()
+    circuit = database_session.query(Circuit).first()
+    database_session.add(Race(season=season, circuit=circuit, round=23,
+                              name="Extra", race_date=date(2021, 12, 19)))
+    database_session.flush()
+    assert get(api_client, "/history/champions")["data"] == []
+    assert get(api_client, "/history/records/drivers")["data"]["titles"] == []
+
+
+def test_driver_records(api_client, season_2021):
+    records = get(api_client, "/history/records/drivers")["data"]
+    counts = {
+        name: {x["driver"]["surname"]: x["count"] for x in rows}
+        for name, rows in records.items()
+    }
+
+    everyone = {"Verstappen": 3, "Hamilton": 3, "Bottas": 1, "Russell": 1}
+    assert counts == {
+        "titles": {"Verstappen": 1},
+        "wins": {"Verstappen": 3},
+        "podiums": everyone,
+        "races": everyone,
+    }
+
+
+def test_constructor_records(api_client, season_2021):
+    records = get(api_client, "/history/records/constructors")["data"]
+    counts = {
+        name: {x["constructor"]["name"]: x["count"] for x in rows}
+        for name, rows in records.items()
+    }
+
+    # In 2020 both Mercedes cars were on the podium.
+    assert counts == {
+        "titles": {"Mercedes": 1},
+        "wins": {"Red Bull": 3},
+        "podiums": {"Mercedes": 4, "Red Bull": 3, "Williams": 1},
+        "races": {"Mercedes": 3, "Red Bull": 3, "Williams": 1},
+    }
+
+
+def test_records_include_everyone_level_with_tenth_place():
+    # Driver 1 has three wins, drivers 2 to 12 have two, 13 has one and 14 none.
+    everyone = [("driver 1", {"wins": 3})]
+    for number in range(2, 13):
+        everyone.append((f"driver {number}", {"wins": 2}))
+    everyone.append(("driver 13", {"wins": 1}))
+    everyone.append(("driver 14", {"wins": 0}))
+
+    best = get_best("driver", everyone, "wins")
+
+    assert best[0] == {"driver": "driver 1", "count": 3}
+    assert len(best) == 12
+    assert get_best("driver", everyone[-2:], "wins") == [
+        {"driver": "driver 13", "count": 1}
+    ]
+    assert get_best("driver", [], "wins") == []
+
+
 # Errors
 
 @pytest.mark.parametrize("path", [
@@ -327,11 +550,14 @@ def test_race_without_these_details_returns_empty_lists(api_client):
     "/seasons/1999",
     "/seasons/1999/races",
     "/races/2147483647",
+    "/drivers/nobody/career",
+    "/constructors/nobody/career",
     "/races/2147483647/results",
     "/races/2147483647/qualifying",
     "/races/2147483647/sprint",
     "/races/2147483647/pit-stops",
     "/standings/1999/drivers",
+    "/analytics/1999/drivers",
     "/standings/current/drivers",  # nothing imported yet
 ])
 def test_missing_records_return_404(api_client, path):
@@ -343,6 +569,8 @@ def test_missing_records_return_404(api_client, path):
     ("/drivers", {"page_size": 101}),
     ("/drivers", {"page": 10**30}),
     ("/drivers", {"sort_by": "password"}),
+    ("/constructors", {"sort_by": "id"}),
+    ("/circuits", {"order": "up"}),
     ("/drivers", {"search": ""}),
     ("/drivers", {"search": "a\x00b"}),
     ("/drivers/a%00b", {}),
@@ -351,6 +579,7 @@ def test_missing_records_return_404(api_client, path):
     ("/races", {"year": 1949}),
     ("/seasons/abcd", {}),
     ("/standings/next/drivers", {}),
+    ("/analytics/2021/cars", {}),
     ("/results", {"position": 0}),
 ])
 def test_invalid_requests_return_422(api_client, path, parameters):

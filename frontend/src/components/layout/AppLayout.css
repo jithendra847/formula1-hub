@@ -1,11 +1,31 @@
 ﻿/* Global shell ensures consistent background and page sizing. */
 .application-layout {
   min-height: 100vh;
-  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip; /* with "hidden" the menu would not stay on screen */
   color: var(--color-text);
   background: var(--color-background);
 }
 
+/* Only visible when it has the keyboard focus. */
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 16px;
+  z-index: 60;
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  color: var(--color-navy);
+  background: var(--color-coral);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
 .application-layout__content {
-  min-height: calc(100vh - 82px);
+  flex: 1; /* fills the rest of the screen */
 }

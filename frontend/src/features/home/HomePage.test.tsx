@@ -1,6 +1,7 @@
 import { screen } from '@testing-library/react'
 import { expect, test } from 'vitest'
 import { renderPage } from '../../test/renderPage'
+import { formatSessionTime } from '../../utils/format'
 
 const hunt = { driver_ref: 'hunt', forename: 'James', surname: 'Hunt' }
 const andretti = { driver_ref: 'mario_andretti', forename: 'Mario', surname: 'Andretti' }
@@ -63,4 +64,49 @@ test('still opens when the data cannot be loaded', async () => {
   expect(await screen.findByText('This data could not be loaded.')).toBeTruthy()
   expect(screen.getByText(/From the opening lights/)).toBeTruthy()
   expect(screen.queryByText(/\d{4} SEASON/)).toBeNull()
+})
+
+// A session that starts in the given number of minutes.
+function session(id: number, name: string, minutes: number) {
+  return {
+    id,
+    event_name: 'Bahrain Grand Prix',
+    circuit: 'Sakhir',
+    country: 'Bahrain',
+    name,
+    starts_at: new Date(Date.now() + minutes * 60_000 + 30_000).toISOString(),
+    imported_at: '2026-12-31T08:00:00Z',
+  }
+}
+
+test('counts down to the next race and lists its sessions', async () => {
+  const practice = session(1, 'Practice 1', -60)
+  const qualifying = session(2, 'Qualifying', 60)
+  const nextRace = session(3, 'Race', 3 * 1440 + 2 * 60 + 5)
+  renderPage('/', { ...answers, '/schedule/next-race': [practice, qualifying, nextRace] })
+
+  expect(await screen.findByRole('heading', { name: 'Bahrain Grand Prix' })).toBeTruthy()
+  expect(screen.getByRole('timer').textContent).toMatch(/^3Days2Hours5Minutes\d+Seconds$/)
+
+  const items = screen.getAllByRole('listitem').map((item) => item.textContent)
+  expect(items).toEqual([
+    `Practice 1${formatSessionTime(practice.starts_at)}`,
+    `QualifyingNext${formatSessionTime(qualifying.starts_at)}`,
+    `Race${formatSessionTime(nextRace.starts_at)}`,
+  ])
+  expect(screen.getByText(/updated 31 December 2026/)).toBeTruthy()
+})
+
+test('stops counting when the race should have started', async () => {
+  renderPage('/', { ...answers, '/schedule/next-race': [session(1, 'Race', -10)] })
+
+  expect(await screen.findByText('The race should have started.')).toBeTruthy()
+  expect(screen.queryByRole('timer')).toBeNull()
+})
+
+test('leaves the next race out when none is planned', async () => {
+  renderPage('/', { ...answers, '/schedule/next-race': [] })
+
+  expect(await screen.findByRole('heading', { name: 'Japanese Grand Prix' })).toBeTruthy()
+  expect(screen.queryByText(/Next race/)).toBeNull()
 })

@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from app.core.errors import NotFoundError
 from app.models import Driver
 from app.services.pagination import Page, Pagination, paginate
+from app.services.search import contains_text, in_order
 
 SORT_COLUMNS = {
     "surname": Driver.surname,
@@ -24,19 +25,16 @@ def list_drivers(
 
     if search:
         full_name = Driver.forename + " " + Driver.surname
-        statement = statement.where(
-            full_name.icontains(search.strip(), autoescape=True)
-        )
+        statement = statement.where(contains_text(full_name, search))
     if nationality:
         statement = statement.where(
             func.lower(Driver.nationality) == nationality.strip().lower()
         )
 
-    column = SORT_COLUMNS[sort_by]
-    direction = column.desc() if order == "desc" else column.asc()
-    # The id decides ties, so a driver never appears on two pages.
-    statement = statement.order_by(direction.nulls_last(), Driver.id)
-
+    # The name and id decide ties, so a driver never appears on two pages.
+    statement = statement.order_by(
+        in_order(SORT_COLUMNS[sort_by], order), Driver.surname, Driver.id
+    )
     return paginate(database_session, statement, pagination)
 
 

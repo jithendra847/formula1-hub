@@ -10,7 +10,7 @@ function DataCredit() {
       <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
         CC BY-NC-SA 4.0
       </a>
-      .
+      . Schedule and session data from <a href="https://openf1.org">OpenF1</a>.
     </p>
   )
 }

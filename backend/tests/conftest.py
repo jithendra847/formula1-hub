@@ -9,11 +9,20 @@ from sqlalchemy import Engine, create_engine, make_url, text
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
+from app.core.limits import openf1_limit, request_limit
 from app.core.session import get_database_session
 from app.main import app
 from tests.alembic_helper import run_alembic
 
 TEST_DATABASE = "f1_hub_test"
+
+
+@pytest.fixture(autouse=True)
+def new_minute():
+    """All tests send requests from the same address, so each one starts at zero."""
+
+    request_limit.requests.clear()
+    openf1_limit.requests.clear()
 
 
 @pytest.fixture(scope="session")

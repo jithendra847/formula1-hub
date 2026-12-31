@@ -34,6 +34,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
+  padding: 4px; /* room for the focus ring */
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -54,14 +55,15 @@
   transition: color 180ms ease, background 180ms ease;
 }
 
+/* React Router adds "active" to the link of the open page. */
+.primary-navigation__link.active {
+  color: var(--color-coral);
+  background: rgba(255, 107, 91, 0.1);
+}
+
 .primary-navigation__link:hover {
   color: var(--color-cream);
   background: var(--color-surface-hover);
-}
-
-.primary-navigation__link--active {
-  color: var(--color-coral);
-  background: rgba(255, 107, 91, 0.1);
 }
 
 .primary-navigation__season-indicator {
@@ -71,7 +73,7 @@
   gap: 9px;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 1.5px;
 }
 
@@ -82,16 +84,46 @@
   background: var(--color-coral);
 }
 
-@media (max-width: 1100px) {
+/* Between these widths there is no room for the season next to the search box. */
+@media (min-width: 1270px) and (max-width: 1410px) {
+  .primary-navigation__season-indicator {
+    display: none;
+  }
+}
+
+/* With two rows the menu takes too much space to stay on screen. */
+@media (max-width: 1270px) {
+  .primary-navigation {
+    position: static;
+  }
+
   .primary-navigation__container {
     flex-wrap: wrap;
-    justify-content: center;
   }
 
   .primary-navigation__links {
     order: 3;
     width: 100%;
-    padding-bottom: 4px;
+  }
+}
+
+/* Without the icons all links fit on a tablet, and more of them on a phone. */
+@media (max-width: 1000px) {
+  .primary-navigation__link {
+    padding-inline: 10px;
+  }
+
+  .primary-navigation__link svg {
+    display: none;
+  }
+}
+
+/* The links fade out on the right, which shows that there are more. */
+@media (max-width: 767px) {
+  .primary-navigation__links {
+    padding-right: 48px;
+    scroll-padding-right: 48px;
+    mask-image: linear-gradient(to right, black calc(100% - 48px), transparent);
   }
 }
 

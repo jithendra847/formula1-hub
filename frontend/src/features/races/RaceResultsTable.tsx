@@ -1,6 +1,7 @@
 import '../../components/DataTable.css'
 import type { RaceResult } from '../../types/f1'
-import { formatPosition, fullName } from '../../utils/format'
+import { formatPosition } from '../../utils/format'
+import DriverAndTeam from './DriverAndTeam'
 
 function RaceResultsTable({ results }: { results: RaceResult[] }) {
   return (
@@ -25,8 +26,7 @@ function RaceResultsTable({ results }: { results: RaceResult[] }) {
               {formatPosition(result.position_text)}
             </td>
             <td>
-              <span className="data-table__name">{fullName(result.driver)}</span>
-              <span className="data-table__team">{result.constructor.name}</span>
+              <DriverAndTeam driver={result.driver} team={result.constructor} />
             </td>
             <td className="data-table__number data-table__optional">
               {/* 0 means the driver had no normal place on the grid. */}

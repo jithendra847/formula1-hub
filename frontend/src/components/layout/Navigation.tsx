@@ -10,7 +10,8 @@ import {
   Trophy,
   Users,
 } from 'lucide-react'
-import { useLatestPodium } from '../../features/races/raceQueries'
+import { useLatestYear } from '../../features/races/raceQueries'
+import MenuSearch from './MenuSearch'
 import './Navigation.css'
 
 // Central navigation configuration keeps all platform destinations consistent.
@@ -27,8 +28,7 @@ const primaryNavigationLinks = [
 ]
 
 function Navigation() {
-  const podium = useLatestPodium()
-  const year = podium.data?.[0]?.race.year
+  const year = useLatestYear()
 
   return (
     <header className="primary-navigation">
@@ -46,17 +46,15 @@ function Navigation() {
               key={path}
               to={path}
               end={path === '/'}
-              className={({ isActive }) =>
-                `primary-navigation__link ${
-                  isActive ? 'primary-navigation__link--active' : ''
-                }`
-              }
+              className="primary-navigation__link"
             >
               <Icon size={15} aria-hidden="true" />
               <span>{label}</span>
             </NavLink>
           ))}
         </nav>
+
+        <MenuSearch />
 
         <div className="primary-navigation__season-indicator">
           {year && (

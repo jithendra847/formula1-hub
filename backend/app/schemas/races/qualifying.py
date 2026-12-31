@@ -3,7 +3,7 @@ from app.schemas.drivers.driver import DriverSummary
 from app.schemas.teams.team import ConstructorSummary
 
 
-class QualifyingResultBase(SchemaBase):
+class QualifyingResultCreate(SchemaBase):
     race_id: int
     driver_id: int
     constructor_id: int
@@ -14,11 +14,7 @@ class QualifyingResultBase(SchemaBase):
     q3_time: str | None = None
 
 
-class QualifyingResultCreate(QualifyingResultBase):
-    pass
-
-
-class QualifyingResultRead(QualifyingResultBase):
+class QualifyingResultRead(QualifyingResultCreate):
     id: int
     driver: DriverSummary
     constructor: ConstructorSummary

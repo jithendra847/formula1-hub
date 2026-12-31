@@ -14,15 +14,21 @@ from app.models import (
     SprintResult,
 )
 from app.services.pagination import Page, Pagination, paginate
+from app.services.search import in_order
 
 # Load related records in the same query. Without this, a list of 20 races
 # would send 40 more queries to fetch each season and circuit.
 WITH_SEASON_AND_CIRCUIT = (joinedload(Race.season), joinedload(Race.circuit))
-WITH_RACE_DRIVER_AND_CONSTRUCTOR = (
-    joinedload(RaceResult.race).joinedload(Race.season),
-    joinedload(RaceResult.driver),
-    joinedload(RaceResult.constructor),
-)
+
+
+def with_race_driver_and_constructor(model) -> tuple:
+    """The same for the results of a race or a sprint."""
+
+    return (
+        joinedload(model.race).joinedload(Race.season),
+        joinedload(model.driver),
+        joinedload(model.constructor),
+    )
 
 
 def list_races(
@@ -41,8 +47,7 @@ def list_races(
             Circuit.circuit_ref == circuit_ref
         )
 
-    direction = Race.race_date.desc() if order == "desc" else Race.race_date.asc()
-    statement = statement.order_by(direction, Race.id)
+    statement = statement.order_by(in_order(Race.race_date, order), Race.id)
     return paginate(database_session, statement, pagination)
 
 
@@ -55,39 +60,28 @@ def get_race(database_session: Session, race_id: int) -> Race:
     return race
 
 
-def get_race_results(database_session: Session, race_id: int) -> list[RaceResult]:
+def get_race_results(
+    database_session: Session,
+    race_id: int,
+    model=RaceResult,
+) -> list:
     """Return the full classification of one race, winner first."""
 
     get_race(database_session, race_id)
 
     results = database_session.scalars(
-        select(RaceResult)
-        .options(*WITH_RACE_DRIVER_AND_CONSTRUCTOR)
-        .where(RaceResult.race_id == race_id)
-        .order_by(RaceResult.finishing_position.nulls_last(), RaceResult.id)
+        select(model)
+        .options(*with_race_driver_and_constructor(model))
+        .where(model.race_id == race_id)
+        .order_by(model.finishing_position.nulls_last(), model.id)
     )
     return list(results)
 
 
-def get_sprint_results(
-    database_session: Session,
-    race_id: int,
-) -> list[SprintResult]:
+def get_sprint_results(database_session: Session, race_id: int) -> list:
     """Return the sprint classification. Most races have no sprint."""
 
-    get_race(database_session, race_id)
-
-    results = database_session.scalars(
-        select(SprintResult)
-        .options(
-            joinedload(SprintResult.race).joinedload(Race.season),
-            joinedload(SprintResult.driver),
-            joinedload(SprintResult.constructor),
-        )
-        .where(SprintResult.race_id == race_id)
-        .order_by(SprintResult.finishing_position.nulls_last(), SprintResult.id)
-    )
-    return list(results)
+    return get_race_results(database_session, race_id, SprintResult)
 
 
 def get_qualifying_results(
@@ -130,6 +124,7 @@ def list_results(
     year: int | None = None,
     driver_ref: str | None = None,
     constructor_ref: str | None = None,
+    circuit_ref: str | None = None,
     position: int | None = None,
 ) -> Page:
     """Return results from many races, newest race first."""
@@ -137,7 +132,7 @@ def list_results(
     statement = (
         select(RaceResult)
         .join(RaceResult.race)
-        .options(*WITH_RACE_DRIVER_AND_CONSTRUCTOR)
+        .options(*with_race_driver_and_constructor(RaceResult))
     )
 
     if year is not None:
@@ -149,6 +144,10 @@ def list_results(
     if constructor_ref:
         statement = statement.join(RaceResult.constructor).where(
             Constructor.constructor_ref == constructor_ref
+        )
+    if circuit_ref:
+        statement = statement.join(Race.circuit).where(
+            Circuit.circuit_ref == circuit_ref
         )
     if position is not None:
         statement = statement.where(RaceResult.finishing_position == position)

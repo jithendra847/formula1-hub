@@ -1,0 +1,22 @@
+.pit-stops {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  color: var(--color-cream);
+  list-style: none;
+}
+
+.pit-stops__time {
+  margin-left: 4px;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.pit-stops-note {
+  margin: 20px 0 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}

@@ -4,7 +4,7 @@ from app.schemas.circuits.circuit import CircuitSummary
 from app.schemas.common.base import SchemaBase
 
 
-class RaceBase(SchemaBase):
+class RaceCreate(SchemaBase):
     season_id: int
     circuit_id: int
     round: int
@@ -14,11 +14,7 @@ class RaceBase(SchemaBase):
     race_url: str | None = None
 
 
-class RaceCreate(RaceBase):
-    pass
-
-
-class RaceRead(RaceBase):
+class RaceRead(RaceCreate):
     id: int
     year: int
     circuit: CircuitSummary

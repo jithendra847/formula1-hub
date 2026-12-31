@@ -1,0 +1,74 @@
+.records-note {
+  max-width: 680px;
+  margin: 32px 0 0;
+  color: var(--color-text-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.records {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px 72px;
+}
+
+.record-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.record-list__title {
+  margin: 0 0 12px;
+  color: var(--color-cream);
+  font-size: 28px;
+}
+
+/* The bar lies below the name and the number. */
+.record {
+  padding: 12px 0;
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: baseline;
+  row-gap: 8px;
+}
+
+.record__place,
+.record__count {
+  font-family: var(--font-mono);
+}
+
+.record__place {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.record__name {
+  color: var(--color-cream);
+  font-weight: 600;
+}
+
+.record__name:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.record__bar {
+  grid-column: 1 / -1;
+  height: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--color-text-muted);
+}
+
+/* As on the other pages, only first place is in the accent colour. */
+.record--first .record__bar {
+  background: var(--color-coral);
+}
+
+@media (max-width: 800px) {
+  .records {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}

@@ -1,0 +1,24 @@
+.page-intro {
+  padding: 72px 0 32px;
+}
+
+.page-intro__title {
+  margin: 0;
+  color: var(--color-cream);
+  font-size: clamp(44px, 7vw, 88px);
+  line-height: 1;
+}
+
+.page-intro__text {
+  margin: 20px 0 0;
+  color: var(--color-text-muted);
+  max-width: 680px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+@media (max-width: 800px) {
+  .page-intro {
+    padding: 44px 0 24px;
+  }
+}

@@ -1,0 +1,49 @@
+.menu-search {
+  width: 170px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.menu-search__icon {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.menu-search__input {
+  width: 100%;
+  height: 39px;
+  padding: 0 12px 0 38px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-cream);
+  background: var(--color-surface);
+  font-size: 13px;
+  transition: border-color 180ms ease;
+}
+
+.menu-search__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.menu-search__input:hover {
+  border-color: var(--color-coral);
+}
+
+/* The menu links are on their own row, so the box can use the rest of this one. */
+@media (max-width: 1270px) {
+  .menu-search {
+    width: auto;
+    max-width: 420px;
+    flex: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  /* A smaller text size makes iPhones zoom in on the box. */
+  .menu-search__input {
+    font-size: 16px;
+  }
+}

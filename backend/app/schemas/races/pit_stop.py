@@ -5,7 +5,7 @@ from app.schemas.common.base import SchemaBase
 from app.schemas.drivers.driver import DriverSummary
 
 
-class PitStopBase(SchemaBase):
+class PitStopCreate(SchemaBase):
     race_id: int
     driver_id: int
     stop_number: int
@@ -14,11 +14,7 @@ class PitStopBase(SchemaBase):
     duration_seconds: Decimal | None = None
 
 
-class PitStopCreate(PitStopBase):
-    pass
-
-
-class PitStopRead(PitStopBase):
+class PitStopRead(PitStopCreate):
     id: int
     driver: DriverSummary
     duration_seconds: float | None = None

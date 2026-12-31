@@ -125,3 +125,200 @@ The year on the homepage and in the menu comes from the newest race that has
 results. In January a new season already exists but has no standings, so the finished
 season stays until the first race. The date is always shown, and nothing is called
 "live".
+
+## 19. Let PostgreSQL ignore accents in searches
+
+PostgreSQL has a ready-made function, `unaccent`, that turns "Pérez" into "Perez".
+The search uses it on both the name and the typed text, so nothing extra is stored
+and drivers, constructors and circuits all share one small function.
+
+## 20. Count careers in Python
+
+The career endpoints load the results of one driver or constructor and count them in
+a simple loop. This is easier to read than one large SQL query. Ferrari has the most,
+about 2,500 results, and is still answered in well under a second. The number of races can differ by one or two from other
+websites, because sources disagree on when a race counts as started.
+
+## 21. Keep the source's constructor names
+
+For some older cars the source lists each engine as its own constructor, for example
+"McLaren" and "McLaren-Ford". F1 Hub shows them the same way and does not add them
+together, so a team's total can be lower than on websites that combine them.
+
+## 22. Show a race tab only when the race has that data
+
+Qualifying, sprint and pit stops exist only for some years. The race page asks for
+all three and leaves out the tabs that would be empty, so no list of years has to be
+kept in the code.
+
+## 23. Group pit stops by driver
+
+The API returns pit stops in the order they happened. The page shows them next to
+each driver in finishing order, because that makes strategies easy to compare.
+
+## 24. Build the circuit page from the results endpoint
+
+The page asks for all winners at a circuit, with the same endpoint that gives the
+season calendar its winners. One extra filter was simpler than a new endpoint. The
+page counts the wins itself, from at most about 75 rows.
+
+## 25. Take the schedule from OpenF1 and store it
+
+At the end of 2026 Jolpica had no 2027 calendar, but OpenF1 already had every session.
+The importer saves the schedule in PostgreSQL, so the homepage also works when OpenF1
+does not answer. The schedule has its own table, because a new season in `races`
+would look like the newest season on every other page, without any results.
+
+## 26. Do not call anything live
+
+The countdown only knows the planned start. When that time has passed, the page says
+that the race should have started. It cannot know about a delay.
+
+## 27. Read finished sessions from OpenF1, without storing them
+
+The Race Control page asks OpenF1 each time. This needs no new tables and no import.
+The cost: the page does not work when OpenF1 is down, and all visitors share its limit
+of 30 requests a minute. Opening one session needs four or five. That is fine for
+development, but a public website needs a short memory for these answers (Stage 10).
+
+## 28. Leave blue flags out of the message list
+
+One race had 46 blue flags in 163 messages. They hide safety cars and penalties, so the
+page leaves them out and says how many there were. The API still returns all of them.
+
+## 29. Show all points scored, and say when the official total is lower
+
+The points chart adds up race and sprint points. For drivers this equals the official
+standings in every season from 1991. Before that only the best results counted: in 1988
+Prost scored 105 points and Senna 94, but Senna was champion. Teams differ until 1978,
+and in 2007 (McLaren) and 2020 (Racing Point), when points were taken away. The page
+explains this whenever a total differs.
+
+## 30. One coral line, the others grey
+
+The design has three colours, so the charts do not give every driver a colour. The
+champion is coral, the others are grey with their name at the end of the line, and
+pointing at the chart shows all values. A table below the charts lists the numbers.
+
+## 31. Calculate analytics when they are asked for
+
+Nothing is stored. The slowest season takes less than 0.1 seconds, so a table with
+ready-made statistics would only add something that can become outdated.
+
+## 32. Records include everyone level with tenth place
+
+Clark and Lauda both have 25 wins, in tenth place. A list of exactly ten would leave
+one of them out by chance. Drivers with the same number also share a place: 1, 1, 3.
+They are in alphabetical order.
+
+## 33. Records count the same way as the profiles
+
+A record and a profile must never show two different numbers, so both use the same
+rules: a withdrawn car did not take part, and a shared car counts once. All 82 records
+were compared with the profiles, and all were equal.
+
+## 34. Bars made with CSS on the History page
+
+A bar behind a number needs one line of CSS. ECharts would make the page load a large
+library, and names inside a chart cannot be links.
+
+## 35. Compare two drivers instead of showing all
+
+Twenty lines with lap times cannot be read, and the design has three colours. Two
+drivers fit: coral and cream. One request loads the laps of everyone (about 280 kB), so
+choosing another driver needs no new request to OpenF1.
+
+## 36. Leave out laps that are more than 10% slower
+
+A pit stop or a red flag can make a lap take minutes, and then all other laps look the
+same. In two races that were checked, 91% and 96% of the laps are within the limit. The
+line has a gap where a lap is left out, and the page says why.
+
+## 37. Name each tyre with a letter
+
+Formula 1 uses five colours for tyres, but this design has three. A letter in each bar
+(S, M, H, I, W) also works for people who cannot tell the colours apart.
+
+## 38. No speed data for now
+
+One driver's speed, throttle and brake in one race is about 3.8 MB and took 5 seconds.
+The API has it, but no page uses it.
+
+## 39. The menu search uses the lists that already exist
+
+The API could already search drivers, teams and circuits, so the results page asks those
+three and needs no new endpoint. A season is found by its year. Each group shows twelve
+results in alphabetical order and links to its list page for the rest.
+
+## 40. A list page has the same options as the API
+
+`/drivers?nationality=British&sort_by=date_of_birth` means the same on the website and in
+the API, so the page passes its address on without translating it. The back button, links
+and page numbers keep the search, filter and order.
+
+## 41. Connect races and OpenF1 sessions by date
+
+Jolpica and OpenF1 number races differently, and some names differ too. A race and a
+session belong together when they are less than three days apart. This was right for all
+93 races and 495 sessions from 2023 to 2026. It needs no new column in the database.
+
+## 42. No user accounts
+
+All data is public and every page works without a login. Accounts would mean keeping
+other people's passwords safe, sending emails for forgotten ones, and much more code. So
+Stage 9 is skipped. The website can only read, which also makes it safer.
+
+## 43. Remember OpenF1 answers for ten minutes
+
+OpenF1 allows 30 requests a minute for all visitors together, and one session page needs
+six. The backend keeps the last 100 answers in a dictionary, so the second visitor waits
+7 to 40 ms instead of a second. Finished sessions do not change. A new session can appear
+up to ten minutes late. Redis would do the same, but needs another server.
+
+## 44. The menu stays on the screen only when it is one row
+
+On a wide screen the menu stays visible, which helps on long tables. On tablets and phones
+it has two rows and would cover too much of the page, so there it scrolls away.
+
+## 45. The browser tab title is set by the page header
+
+`usePageTitle` is called in the few components that show the large title, so new pages get
+a tab title without extra work. The title in `index.html` stays for link previews, which
+do not run JavaScript.
+
+## 46. Count races, wins and podiums in one function
+
+The rules for old seasons are easy to get wrong: a shared car counts once, and a
+withdrawn car did not take part. `count_results` in `career_service.py` is the only place
+that has them. The profiles, the records and the season charts all use it.
+
+## 47. The address of a request is also its name
+
+TanStack Query needs a name for every answer it remembers. We use the address, such as
+`/races/23/results`. Two requests can then never get the same name by mistake, and
+`useData` in `services/api.ts` is the only function that a new request needs.
+
+## 48. Tests open the real addresses of the website
+
+`renderPage` uses the routes of `app/router.tsx`, so a test also finds a wrong route. The
+menu is part of every page in the tests, as it is for visitors.
+
+## 49. Limit requests with a counter in memory
+
+Each visitor can send 120 requests a minute, which is about 17 new pages, and 20 to OpenF1.
+A `Counter` holds the numbers and is emptied every minute. This works because there is one
+backend process. With several, each would count on its own, and Redis would be needed.
+People who share an internet address, for example at a school, also share the limit.
+
+## 50. The website gets a database user that can only read
+
+If someone finds a hole in the website, PostgreSQL still refuses every change. No new
+setting is needed: the website and the import use the same `DATABASE_URL` setting with a
+different user. The password is never in the SQL file, because that file is in Git.
+
+## 51. A strict list of what the browser may load
+
+The Content-Security-Policy allows only our own scripts, and styles and fonts from Google
+Fonts. A script that someone manages to add to a page does not run. Style attributes stay
+allowed, because the chart library writes them. The list is in `vite.config.ts`, so
+`npm run preview` tests it before the website is online.

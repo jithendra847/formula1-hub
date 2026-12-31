@@ -2,22 +2,23 @@
   Activity,
   ArrowDownRight,
   ArrowUpRight,
-  CalendarDays,
   Gauge,
   History,
   Map,
+  Timer,
   Trophy,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import DataCredit from '../../components/DataCredit'
+import { usePageTitle } from '../../utils/usePageTitle'
 import ChampionshipPanel from './ChampionshipPanel'
+import NextRace from './NextRace'
 import SeasonNow from './SeasonNow'
 import './HomePage.css'
 
 // Each card represents a major destination within the F1 Hub platform.
 const featureExplorationLinks = [
   {
-    number: '01',
     title: 'The Championship',
     description:
       'Explore seasons, race results, standings and unforgettable Grand Prix weekends.',
@@ -25,59 +26,56 @@ const featureExplorationLinks = [
     icon: Trophy,
   },
   {
-    number: '02',
-    title: 'Legends & History',
+    title: 'Champions & Records',
     description:
-      'Discover legendary drivers, iconic rivalries and defining moments in F1.',
+      'Every world champion since 1950, and who has the most titles, wins and podiums.',
     path: '/history',
     icon: History,
   },
   {
-    number: '03',
     title: 'Race Control',
     description:
-      'Follow the action through timing, session information and race data.',
+      'Results of every session since 2023, and the messages from race control.',
     path: '/race-control',
     icon: Activity,
   },
   {
-    number: '04',
-    title: 'Telemetry & Analytics',
+    title: 'Season Analytics',
     description:
-      'Go beyond the results with performance data and technical insights.',
+      'See how every championship was won: points after each race, podiums and places gained.',
     path: '/analytics',
     icon: Gauge,
   },
   {
-    number: '05',
     title: 'Circuit Explorer',
     description:
-      'Explore circuits, track layouts, corners and their unique characteristics.',
+      'Explore every circuit since 1950, the races held there and who won them.',
     path: '/circuits',
     icon: Map,
   },
   {
-    number: '06',
-    title: 'Race Calendar',
+    title: 'Laps & Tyres',
     description:
-      'Explore the championship calendar and individual Grand Prix weekends.',
-    path: '/seasons',
-    icon: CalendarDays,
+      'Compare the lap times of two drivers, and see who used which tyres, since 2023.',
+    path: '/telemetry',
+    icon: Timer,
   },
 ]
 
 const platformHighlights = [
-  'Championship',
-  'Drivers',
-  'Teams',
-  'History',
-  'Technology',
-  'Circuits',
+  { label: 'Championship', path: '/seasons' },
+  { label: 'Drivers', path: '/drivers' },
+  { label: 'Teams', path: '/teams' },
+  { label: 'History', path: '/history' },
+  { label: 'Telemetry', path: '/telemetry' },
+  { label: 'Circuits', path: '/circuits' },
 ]
 
 function HomePage() {
+  usePageTitle('The world of Formula 1')
+
   return (
-    <main className="home-page">
+    <div className="home-page">
       {/* Introduces the platform and directs visitors to its main content. */}
       <section className="home-hero">
         <div className="home-hero__texture" aria-hidden="true" />
@@ -99,8 +97,8 @@ function HomePage() {
 
             <p className="home-hero__description">
               Experience Formula 1 beyond the finish line. Explore its history,
-              follow the championship, understand the technology and discover
-              the stories that define the sport.
+              follow the championship, compare lap times and discover the
+              drivers and teams that define the sport.
             </p>
 
             <div className="home-hero__actions">
@@ -126,22 +124,20 @@ function HomePage() {
       </section>
 
       {/* Highlights the breadth of information available across the platform. */}
-      <section
-        className="platform-highlights"
-        aria-label="F1 Hub platform highlights"
-      >
+      <nav className="platform-highlights" aria-label="Sections of F1 Hub">
         <div className="platform-highlights__container">
-          {platformHighlights.map((highlight, index) => (
-            <div className="platform-highlights__item" key={highlight}>
+          {platformHighlights.map(({ label, path }, index) => (
+            <Link to={path} className="platform-highlights__item" key={path}>
               <span className="platform-highlights__number">
-                {String(index + 1).padStart(2, '0')}
+                {`0${index + 1}`}
               </span>
-              <span>{highlight}</span>
-            </div>
+              <span>{label}</span>
+            </Link>
           ))}
         </div>
-      </section>
+      </nav>
 
+      <NextRace />
       <SeasonNow />
 
       {/* Provides direct access to the platform's main feature areas. */}
@@ -163,14 +159,14 @@ function HomePage() {
 
         <div className="feature-exploration__grid">
           {featureExplorationLinks.map(
-            ({ number, title, description, path, icon: Icon }) => (
+            ({ title, description, path, icon: Icon }, index) => (
               <Link
-                key={number}
+                key={path}
                 to={path}
                 className="feature-exploration-card"
               >
                 <div className="feature-exploration-card__header">
-                  <span>{number}</span>
+                  <span>{`0${index + 1}`}</span>
                   <Icon size={21} strokeWidth={1.5} />
                 </div>
 
@@ -204,7 +200,7 @@ function HomePage() {
           <span className="home-footer__caption">THE WORLD OF F1</span>
         </div>
       </footer>
-    </main>
+    </div>
   )
 }
 

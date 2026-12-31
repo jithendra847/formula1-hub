@@ -5,6 +5,7 @@ from app.models.pit_stop import PitStop
 from app.models.qualifying import QualifyingResult
 from app.models.race import Race
 from app.models.result import RaceResult, SprintResult
+from app.models.scheduled_session import ScheduledSession
 from app.models.season import Season
 from app.models.standing import ConstructorStanding, DriverStanding
 from app.models.team import Constructor
@@ -20,6 +21,7 @@ __all__ = [
     "QualifyingResult",
     "Race",
     "RaceResult",
+    "ScheduledSession",
     "Season",
     "SprintResult",
 ]

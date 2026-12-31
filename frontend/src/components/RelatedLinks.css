@@ -1,0 +1,17 @@
+.related-links {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  font-size: 15px;
+}
+
+.related-links a {
+  color: var(--color-cream);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.related-links a:hover {
+  color: var(--color-coral);
+}

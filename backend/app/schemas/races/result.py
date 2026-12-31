@@ -6,7 +6,7 @@ from app.schemas.races.race import RaceSummary
 from app.schemas.teams.team import ConstructorSummary
 
 
-class RaceResultBase(SchemaBase):
+class RaceResultCreate(SchemaBase):
     race_id: int
     driver_id: int
     constructor_id: int
@@ -23,11 +23,7 @@ class RaceResultBase(SchemaBase):
     fastest_lap_speed: Decimal | None = None
 
 
-class RaceResultCreate(RaceResultBase):
-    pass
-
-
-class RaceResultRead(RaceResultBase):
+class RaceResultRead(RaceResultCreate):
     id: int
     race: RaceSummary
     driver: DriverSummary

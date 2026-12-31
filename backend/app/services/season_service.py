@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from app.core.errors import NotFoundError
 from app.models import Season
 from app.services.pagination import Page, Pagination, paginate
+from app.services.search import in_order
 
 
 def list_seasons(
@@ -11,8 +12,8 @@ def list_seasons(
     pagination: Pagination,
     order: str = "desc",
 ) -> Page:
-    direction = Season.year.asc() if order == "asc" else Season.year.desc()
-    return paginate(database_session, select(Season).order_by(direction), pagination)
+    statement = select(Season).order_by(in_order(Season.year, order))
+    return paginate(database_session, statement, pagination)
 
 
 def get_season(database_session: Session, year: int) -> Season:

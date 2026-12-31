@@ -1,6 +1,13 @@
+from typing import Literal
+
 from fastapi import APIRouter
 
-from app.api.v1.parameters import PaginationParameters, ReferencePath, TextFilter
+from app.api.v1.parameters import (
+    PaginationParameters,
+    ReferencePath,
+    SortOrder,
+    TextFilter,
+)
 from app.core.session import DatabaseSession
 from app.schemas import CircuitRead
 from app.schemas.common.responses import (
@@ -19,11 +26,13 @@ def list_circuits(
     pagination: PaginationParameters,
     search: TextFilter = None,
     country: TextFilter = None,
+    sort_by: Literal["name", "country"] = "name",
+    order: SortOrder = "asc",
 ):
-    """Return circuits. `search` looks in the name and the location."""
+    """Return circuits. `search` looks in the name, location and country."""
 
     page = circuit_service.list_circuits(
-        database_session, pagination, search, country
+        database_session, pagination, search, country, sort_by, order
     )
     return paginated_response("Circuits retrieved.", page, pagination)
 

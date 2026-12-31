@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 import { expect, test } from 'vitest'
 import { renderPage } from '../../test/renderPage'
 
@@ -69,7 +69,9 @@ test('a season in progress has a leader, not a champion', async () => {
 test('the tabs show both standings', async () => {
   renderPage('/seasons/1951', answers)
 
-  fireEvent.click(await screen.findByRole('link', { name: 'Drivers' }))
+  // The menu has a link with the same name.
+  const tabs = await screen.findByRole('navigation', { name: 'Season details' })
+  fireEvent.click(within(tabs).getByRole('link', { name: 'Drivers' }))
   const rows = await screen.findAllByRole('row')
   expect(rows[1].textContent).toBe('1Juan FangioAlfa Romeo331')
   expect(rows[2].textContent).toBe('–Luigi FagioliAlfa Romeo00')
