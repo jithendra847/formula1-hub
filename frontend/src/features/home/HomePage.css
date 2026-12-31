@@ -172,7 +172,6 @@
 }
 
 .championship-overview-panel__header,
-.championship-overview-panel__footer,
 .championship-overview-panel__link {
   display: flex;
   align-items: center;
@@ -218,15 +217,7 @@
   color: var(--color-coral);
 }
 
-.championship-overview-panel__footer {
-  position: relative;
-  z-index: 1;
-  display: block;
-  padding-top: 24px;
-  border-top: 1px solid var(--color-border);
-}
-
-.championship-overview-panel__footer > p {
+.championship-overview-panel__text {
   margin: 0;
   color: var(--color-text-muted);
   font-size: 13px;

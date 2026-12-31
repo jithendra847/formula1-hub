@@ -1,0 +1,73 @@
+/* Shared look of the standings and race result tables. */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.data-table th {
+  padding: 12px 16px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.data-table td {
+  padding: 14px 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.data-table tbody tr:hover {
+  background: var(--color-surface);
+}
+
+.data-table .data-table__number {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.data-table td.data-table__number,
+.data-table td.data-table__position {
+  font-family: var(--font-mono);
+}
+
+.data-table .data-table__position {
+  width: 72px;
+  color: var(--color-text-muted);
+}
+
+/* First place is the only row in the accent colour. */
+.data-table__row--first .data-table__position,
+.data-table__row--first .data-table__name {
+  color: var(--color-coral);
+}
+
+.data-table__name {
+  display: block;
+  color: var(--color-cream);
+  font-weight: 600;
+}
+
+.data-table__team {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 650px) {
+  .data-table th,
+  .data-table td {
+    padding-inline: 8px;
+  }
+
+  .data-table .data-table__position {
+    width: 48px;
+  }
+
+  /* Less important columns do not fit on a phone. */
+  .data-table .data-table__optional {
+    display: none;
+  }
+}

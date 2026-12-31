@@ -1,0 +1,30 @@
+.fact-list {
+  margin: 0;
+}
+
+.fact-list__item {
+  padding: 20px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.fact-list__item:last-child {
+  padding-bottom: 0;
+}
+
+.fact-list__item dt,
+.fact-list__detail {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.fact-list__item dd {
+  margin: 0;
+}
+
+.fact-list__item .fact-list__value {
+  margin: 6px 0 4px;
+  color: var(--color-cream);
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.2;
+}

@@ -1,4 +1,4 @@
-﻿import { Outlet } from 'react-router-dom'
+﻿import { Outlet, ScrollRestoration } from 'react-router-dom'
 import Navigation from './Navigation'
 import './AppLayout.css'
 
@@ -10,6 +10,9 @@ function AppLayout() {
       <div className="application-layout__content">
         <Outlet />
       </div>
+
+      {/* New pages open at the top. The back button returns to the old place. */}
+      <ScrollRestoration />
     </div>
   )
 }

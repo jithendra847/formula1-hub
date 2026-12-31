@@ -1,0 +1,14 @@
+.data-credit {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.data-credit a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.data-credit a:hover {
+  color: var(--color-coral);
+}

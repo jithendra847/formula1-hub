@@ -1,0 +1,155 @@
+/* Choosing a year */
+.year-picker {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.year-picker__arrow,
+.year-picker__select {
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-cream);
+  background: var(--color-surface);
+  transition: border-color 180ms ease;
+}
+
+.year-picker__arrow {
+  width: 44px;
+  display: grid;
+  place-items: center;
+}
+
+.year-picker__select {
+  padding: 0 18px;
+  font-family: var(--font-mono);
+}
+
+.year-picker__select option {
+  color: var(--color-cream);
+  background: var(--color-navy);
+}
+
+.year-picker__arrow:hover,
+.year-picker__select:hover {
+  border-color: var(--color-coral);
+}
+
+/* Tabs */
+.season-tabs {
+  margin-bottom: 12px;
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.season-tabs__link {
+  padding: 14px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
+.season-tabs__link:hover {
+  color: var(--color-cream);
+}
+
+.season-tabs__link[aria-current='page'] {
+  border-color: var(--color-coral);
+  color: var(--color-cream);
+}
+
+/* Calendar */
+.season-calendar {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.season-calendar li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.season-race {
+  padding: 18px 16px;
+  display: grid;
+  grid-template-columns: 32px 72px 1.4fr 1fr 18px;
+  align-items: center;
+  gap: 20px;
+  transition: background 180ms ease;
+}
+
+.season-race:hover {
+  background: var(--color-surface);
+}
+
+.season-race > svg {
+  color: var(--color-text-muted);
+}
+
+.season-race:hover > svg {
+  color: var(--color-coral);
+}
+
+.season-race__round,
+.season-race__date {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.season-race__name,
+.season-race__driver,
+.season-race__detail {
+  display: block;
+}
+
+.season-race__name {
+  color: var(--color-cream);
+  font-family: var(--font-display);
+  font-size: 19px;
+}
+
+.season-race__driver {
+  color: var(--color-cream);
+  font-size: 15px;
+}
+
+.season-race__detail {
+  margin-top: 3px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 800px) {
+  /* The winner moves below the race name. */
+  .season-race {
+    padding: 18px 4px;
+    grid-template-columns: 56px 1fr 18px;
+    gap: 6px 14px;
+  }
+
+  .season-race__round {
+    display: none;
+  }
+
+  .season-race__winner {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .season-race > svg {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .season-race__date {
+    font-size: 13px;
+  }
+
+  .season-race__winner .season-race__detail {
+    margin-top: 0;
+  }
+}

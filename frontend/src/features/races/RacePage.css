@@ -1,0 +1,18 @@
+.race-page__back {
+  margin-top: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.race-page__back:hover {
+  color: var(--color-coral);
+}
+
+.race-page__details {
+  margin: 24px 0 0;
+  color: var(--color-text-muted);
+  font-size: 15px;
+}

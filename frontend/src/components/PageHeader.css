@@ -1,0 +1,31 @@
+.page-header {
+  padding: 72px 0 56px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: end;
+  gap: 48px;
+}
+
+.page-header__label {
+  margin: 0 0 18px;
+  color: var(--color-coral);
+  font-size: 15px;
+}
+
+.page-header__title {
+  margin: 0;
+  color: var(--color-cream);
+  font-size: clamp(44px, 6vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+@media (max-width: 800px) {
+  .page-header {
+    padding: 44px 0 36px;
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 36px;
+  }
+}

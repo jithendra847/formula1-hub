@@ -9,6 +9,9 @@
   Trophy,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import DataCredit from '../../components/DataCredit'
+import ChampionshipPanel from './ChampionshipPanel'
+import SeasonNow from './SeasonNow'
 import './HomePage.css'
 
 // Each card represents a major destination within the F1 Hub platform.
@@ -113,48 +116,7 @@ function HomePage() {
             </div>
           </div>
 
-          {/* Season overview is a content panel, not a live-data feed. */}
-          <aside className="championship-overview-panel">
-            <div className="championship-overview-panel__header">
-              <span>THE CHAMPIONSHIP</span>
-              <span className="championship-overview-panel__season-tag">
-                2026
-              </span>
-            </div>
-
-            <div className="championship-overview-panel__title">
-              <p>SPEED. STRATEGY. PRECISION.</p>
-              <h2>
-                THE
-                <br />
-                <span>2026</span>
-                <br />
-                SEASON
-              </h2>
-            </div>
-
-            <div className="championship-overview-panel__footer">
-              <p>
-                From the opening lights to the final chequered flag, explore
-                the drivers, teams, circuits and moments of the championship.
-              </p>
-
-              <Link
-                to="/seasons"
-                className="championship-overview-panel__link"
-              >
-                <span>View season overview</span>
-                <ArrowUpRight size={18} />
-              </Link>
-            </div>
-
-            <span
-              className="championship-overview-panel__watermark"
-              aria-hidden="true"
-            >
-              F1
-            </span>
-          </aside>
+          <ChampionshipPanel />
         </div>
 
         <div className="home-hero__bottom-caption">
@@ -179,6 +141,8 @@ function HomePage() {
           ))}
         </div>
       </section>
+
+      <SeasonNow />
 
       {/* Provides direct access to the platform's main feature areas. */}
       <section className="feature-exploration">
@@ -230,9 +194,12 @@ function HomePage() {
             F1<span>.</span>HUB
           </span>
 
-          <p>
-            An independent platform built for Formula 1 enthusiasts.
-          </p>
+          <div>
+            <p>
+              An independent platform built for Formula 1 enthusiasts.
+            </p>
+            <DataCredit />
+          </div>
 
           <span className="home-footer__caption">THE WORLD OF F1</span>
         </div>
