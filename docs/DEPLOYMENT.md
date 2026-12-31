@@ -1,72 +1,125 @@
 # Deployment
 
-What is needed to put F1 Hub online. No host is chosen yet, so this list has only the
-parts that are the same everywhere.
+How to put F1 Hub online with three free services.
 
-## 1. The database user for the website
-
-The website needs its own PostgreSQL user that can only read. Do this once, after the
-migrations:
-
-1. In pgAdmin, open the Query Tool of the `f1_hub` database as the user who runs the
-   migrations.
-2. Open `backend/migrations/read_only_user.sql` and run it. This creates `f1_hub_reader`.
-3. Right-click **Login/Group Roles > f1_hub_reader**, then **Properties > Definition**, and
-   set a long, random password. Without a password this user cannot log in.
-
-Give the owner of the database a long, random password too. The two are never the same.
-
-| Who | PostgreSQL user |
-|---|---|
-| The website | `f1_hub_reader` |
-| Import and migrations | The owner of the tables |
-
-## 2. Settings of the backend
-
-Set these as environment variables on the server. They come before the values in `.env`.
-
-| Setting | Value on the server |
-|---|---|
-| `DATABASE_URL` | The address of the database with `f1_hub_reader` |
-| `CORS_ORIGINS` | `[]`, because the website and the API share one address |
-| `FORWARDED_ALLOW_IPS` | The address of the web server in front of the backend |
-
-The import and the migrations run as a separate job, with the owner in `DATABASE_URL`.
-
-`FORWARDED_ALLOW_IPS` matters for the limit per visitor. The web server passes on who
-the visitor is, and the backend believes this only from the address in this setting.
-Without it, all visitors look like one and share one limit. `*` is safe only when nobody
-can reach the backend directly.
-
-## 3. Start the backend
-
-```
-python -m uvicorn app.main:app --port 8000
+```mermaid
+flowchart LR
+    visitor[Visitor] --> vercel[Vercel: website]
+    vercel -- /api --> render[Render: FastAPI]
+    render -- can only read --> neon[(Neon: PostgreSQL)]
+    computer[Your computer] -- copies the data --> neon
 ```
 
-Use one process. The limit per visitor and the remembered OpenF1 answers are in its memory.
+| Service | Runs | Settings |
+|---|---|---|
+| [Neon](https://neon.com) | The database | None in the project |
+| [Render](https://render.com) | The backend | `render.yaml` |
+| [Vercel](https://vercel.com) | The website | `frontend/vercel.json` |
 
-## 4. The website
+Do the steps in this order. First push your newest code to GitHub, because Render and
+Vercel read it from there. Never write an address with a password in a file of the project.
 
-`npm run build` writes the website to `frontend/dist`. The web server must:
+## 1. Create the database on Neon
 
-- Use HTTPS, and send visitors from `http` to `https`
-- Send `/api` to the backend, so that both have the same address
-- Answer every other unknown address with `index.html`, because React Router reads it
-- Send the headers in `securityHeaders` of `frontend/vite.config.ts`
+1. Create an account and click **New Project**.
+2. Name: `f1-hub`. Region: **Singapore**. Postgres version: **19**, under **Services >
+   Postgres database**. The region cannot be changed later.
+3. Click **Connect**, turn **Connection pooling** off and copy the address. It starts with
+   `postgresql://neondb_owner:`. Treat it like a password.
 
-To try the built website with these headers on your own computer, with the backend
-running, open http://localhost:4173 after:
+## 2. Copy your data to Neon
+
+Run all commands of steps 2 and 3 in the same PowerShell window. Your own database is only
+read.
 
 ```powershell
-npm run build
-npm run preview
+cd D:\formula1-hub
+$pg = "C:\Program Files\PostgreSQL\19\bin"
+$neon = Read-Host "Paste the address from Neon"
 ```
 
-## 5. Check it
+Create a database that sorts names like yours. Neon's own order puts "AFM" before "Adams".
 
-- `https://<address>/api/v1/health/database` says `connected`
+```powershell
+& "$pg\psql.exe" -d $neon -c "CREATE DATABASE f1_hub TEMPLATE template0 LOCALE_PROVIDER icu ICU_LOCALE 'en'"
+$neon = $neon.Replace("/neondb?", "/f1_hub?")
+```
+
+Save your database in a file, and load the file into Neon. The first command asks for the
+password of your own PostgreSQL. The second one prints nothing when everything went well.
+
+```powershell
+& "$pg\pg_dump.exe" -U postgres -Fc -f "$env:TEMP\f1_hub.dump" f1_hub
+& "$pg\pg_restore.exe" --clean --if-exists --single-transaction --no-owner --no-privileges -d $neon "$env:TEMP\f1_hub.dump"
+```
+
+## 3. Create the user for the website
+
+This user can read everything and change nothing. The commands also give it a random
+password.
+
+```powershell
+& "$pg\psql.exe" -d $neon -f backend\migrations\read_only_user.sql
+$password = & backend\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(32))"
+& "$pg\psql.exe" -d $neon -c "ALTER ROLE f1_hub_reader PASSWORD '$password'"
+```
+
+This shows the address for Render. It must start with `postgresql://f1_hub_reader:`.
+
+```powershell
+$neon -replace "neondb_owner:[^@]+@", "f1_hub_reader:$password@"
+```
+
+## 4. Start the backend on Render
+
+1. Create an account and click **New > Blueprint**. Connect the GitHub repository.
+2. Render reads `render.yaml` and asks for `DATABASE_URL`. Paste the address from step 3,
+   **not** the one that starts with `neondb_owner`.
+3. Click **Deploy Blueprint** and wait until the service is live.
+4. Open the address of the service with `/api/v1/health/database` behind it. It must say
+   `connected`.
+
+If Render gives the service another address than `https://f1-hub-api.onrender.com`, write
+yours in `frontend/vercel.json`, then commit and push before step 5.
+
+## 5. Put the website on Vercel
+
+1. Create an account and import the GitHub repository as a new project.
+2. **Root Directory**: click **Edit** and choose `frontend`. The framework must be **Vite**.
+3. Click **Deploy**.
+
+## 6. Check it
+
 - An address such as `/drivers/hamilton` opens directly
 - The browser console (F12) shows no blocked files on the Analytics and Telemetry pages
-- 121 quick requests from one computer end with status 429, and a phone on mobile data
-  still gets answers
+- The limit per visitor works. This must show about 120 times 200, then 429, while the
+  website still works on a phone with mobile data:
+
+```powershell
+curl.exe -s -o NUL -w "%{http_code}\n" "https://YOUR-ADDRESS.vercel.app/api/v1/health?[1-125]" | Group-Object -NoElement
+```
+
+## Update the data
+
+Your own database stays the original, and Neon has a copy. After a race:
+
+1. Import the newest results as described in the [README](../README.md#import-f1-data).
+2. Run the first and the last block of step 2 again. For the address from Neon, choose the
+   database `f1_hub` in the **Connect** window.
+
+The copy replaces everything at once, so visitors see either the old or the new data. The
+user for the website keeps its rights. New tables from a migration arrive the same way.
+
+## Good to know
+
+- Each push to `main` updates the website, and the backend when something in `backend`
+  changed.
+- Render's free server sleeps after 15 minutes without visitors and needs about a minute
+  to wake up. Until then the website opens, but says that its data could not be loaded.
+- Use one backend process. The limit per visitor and the remembered OpenF1 answers are in
+  its memory.
+- `FORWARDED_ALLOW_IPS` is `*`, so the backend believes the visitor's address that Vercel
+  passes on. Someone who calls Render directly can invent an address and avoid the limit.
+  They still can only read.
+- To try the built website with the security headers on your own computer, run
+  `npm run build` and `npm run preview` in `frontend`, with the backend running.

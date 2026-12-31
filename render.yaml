@@ -1,0 +1,24 @@
+# Settings for Render, which runs the backend. See docs/DEPLOYMENT.md.
+services:
+  - type: web
+    name: f1-hub-api
+    runtime: python
+    plan: free
+    # The same region as the Neon database, so that each query is fast.
+    region: singapore
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.14.10"
+      # Render asks for this address, so the password is never in Git.
+      - key: DATABASE_URL
+        sync: false
+      # The website and the API share one address, so no other website is allowed.
+      - key: CORS_ORIGINS
+        value: "[]"
+      # Vercel and Render pass on the address of the visitor, for the limit per visitor.
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"

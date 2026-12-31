@@ -320,5 +320,27 @@ different user. The password is never in the SQL file, because that file is in G
 
 The Content-Security-Policy allows only our own scripts, and styles and fonts from Google
 Fonts. A script that someone manages to add to a page does not run. Style attributes stay
-allowed, because the chart library writes them. The list is in `vite.config.ts`, so
+allowed, because the chart library writes them. The list is in `frontend/vercel.json`, and
 `npm run preview` tests it before the website is online.
+
+## 52. Neon, Render and Vercel
+
+Each part of the project gets the service that fits it: Neon for PostgreSQL, Render for
+FastAPI and Vercel for the website. All three have a free plan. Render's own free database
+stops after 30 days, so it is not used. The price of a free backend is that it sleeps
+after 15 quiet minutes and needs about a minute to wake up.
+
+Vercel forwards `/api` to Render. The browser sees one address, so the website needs no
+setting for the address of the API, and no other website may use the API in a browser.
+
+## 53. The online database is a copy
+
+The import and the migrations run only on our own computer. `pg_dump` and `pg_restore` then
+copy everything to Neon in about two seconds on a test server. The same commands work for
+the first copy and for every update, and nobody online needs a user that can change data.
+
+## 54. The online database sorts like English
+
+Neon sorts by character code, which puts "AFM" before "Adams" and "d'Ambrosio" after
+"Zorzi". The database is therefore created with ICU, a library that knows the alphabet of
+each language. The code stays the same.

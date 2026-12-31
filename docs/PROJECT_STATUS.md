@@ -6,7 +6,7 @@ Last updated: 31 December 2026
 
 - **Finished:** Stages 0 to 8, 10 and 11. Stage 9 (user accounts) is skipped
 - **Now:** Stage 12 (deployment). The code is ready
-- **Next:** choose a host, see [Deployment](DEPLOYMENT.md)
+- **Next:** create the accounts and follow the steps in [Deployment](DEPLOYMENT.md)
 - **Blocked by:** nothing
 
 Every page shows real data. There are no placeholders left.
@@ -44,6 +44,8 @@ the import again.
 | Frontend lint, type check and build | Passed |
 | Home, season, race, driver, team, circuit, race control, analytics, history, telemetry and search pages in a browser, desktop and phone size | Correct |
 | Before and after the simplification: 73 API answers, and 32 pages in two widths | Equal, except the order of records with the same number |
+| The commands in [Deployment](DEPLOYMENT.md), on a temporary PostgreSQL server | All 58,331 rows copied, twice. The website's user can read and not change |
+| 11 pages with the rules of `vercel.json`, the start command of `render.yaml` and the copied database | All load. The limit per visitor works |
 | 16 pages of the built website with the strict security headers | Nothing is blocked, and a script added as a test does not run |
 | 125 quick requests from one visitor, and some from two others | 120 answered and 5 refused. The others are not affected |
 | 28 addresses at 375, 768, 1280 and 1440 pixels wide | Nothing is cut off or runs off the side |
@@ -90,7 +92,7 @@ the import again.
 - The schedule is only as new as the last import, so a changed start time appears
   after the next one
 - The weekly automatic update is described in the README but not switched on
-- No continuous integration, and no host for the website
+- No continuous integration, and the website is not online yet
 
 ### Problems to fix
 
@@ -110,6 +112,7 @@ client will need `httpx2` instead of `httpx` in a future version.
 - The API sends security headers, and the built website is tested with a strict list
 - One visitor can send 120 requests a minute, and 20 to OpenF1
 - Added `migrations/read_only_user.sql` and [Deployment](DEPLOYMENT.md)
+- Added `render.yaml` and `frontend/vercel.json`, the settings for Render and Vercel
 
 ## Simplification before Stage 12
 

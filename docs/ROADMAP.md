@@ -135,12 +135,15 @@ The code is ready:
 - [x] A limit on requests per visitor
 - [x] A script for a PostgreSQL user that can only read
 
-Before the site goes online, see [Deployment](DEPLOYMENT.md):
+- [x] Neon, Render and Vercel chosen, with their settings files
+- [x] Steps for all three, tested on a temporary PostgreSQL server
 
-- [ ] A host for the website, the backend and the database
-- [ ] The read-only user, and long, random passwords for both users
-- [ ] HTTPS, and the security headers on the website's own pages
-- [ ] The data in the online database, and a weekly import
+To go online, follow [Deployment](DEPLOYMENT.md):
+
+- [ ] The database on Neon, with the data and the read-only user
+- [ ] The backend on Render
+- [ ] The website on Vercel, with HTTPS and the security headers
+- [ ] The checks at the end of the steps
 
 **Accepted when** the deployed site, API and database work together and the
 steps are documented.

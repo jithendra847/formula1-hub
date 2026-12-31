@@ -14,6 +14,9 @@ There are two kinds of F1 endpoint today: those that read from PostgreSQL, and
 older ones that forward the request to a provider. The goal is that pages read
 from PostgreSQL, and only an import job calls the providers.
 
+Online, Vercel serves the website and forwards `/api` to FastAPI on Render, which reads
+from PostgreSQL on Neon. See [Deployment](DEPLOYMENT.md).
+
 ## Backend (`backend/`)
 
 | Folder or file | Responsibility |

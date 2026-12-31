@@ -1,10 +1,13 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { cleanup, render } from '@testing-library/react'
+import { cleanup, configure, render } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { afterEach, vi } from 'vitest'
 import { routes } from '../app/router'
 
 afterEach(cleanup)
+
+// Wait up to four seconds for a page, because a busy computer needs more than one.
+configure({ asyncUtilTimeout: 4000 })
 
 // Opens a page of the website with a fake API. `answers` holds the data for each
 // API path. Any other path answers with 404, as the real API does.

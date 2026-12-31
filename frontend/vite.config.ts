@@ -2,27 +2,15 @@
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vitest/config'
+import vercel from './vercel.json' with { type: 'json' }
 
-// A browser only accepts what this list allows, so a script that someone manages to
-// add to a page cannot run. The web server must send the same headers when the website
-// is online. `npm run preview` sends them too, to try the built website with them.
-const securityHeaders = {
-  'Content-Security-Policy': [
-    "default-src 'self'",
-    "style-src 'self' https://fonts.googleapis.com",
-    "style-src-attr 'unsafe-inline'", // the charts set colours and sizes this way
-    'font-src https://fonts.gstatic.com',
-    "img-src 'self' data:",
-    "object-src 'none'",
-    "base-uri 'none'",
-    "form-action 'self'",
-    "frame-ancestors 'none'",
-  ].join('; '),
-  'X-Content-Type-Options': 'nosniff',
-  'Referrer-Policy': 'strict-origin-when-cross-origin',
-  // Always use HTTPS from now on. Browsers ignore this on http://localhost.
-  'Strict-Transport-Security': 'max-age=31536000',
-}
+// Vercel sends these security headers with every page. `npm run preview` sends the same
+// ones, to try the built website with them. The Content-Security-Policy lists what a
+// browser may load, so a script that someone manages to add to a page cannot run.
+// Only style attributes may be 'unsafe-inline', because the charts need them.
+const securityHeaders = Object.fromEntries(
+  vercel.headers[0].headers.map((header) => [header.key, header.value]),
+)
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
