@@ -1,7 +1,7 @@
 # Settings for Render, which runs the backend. See docs/DEPLOYMENT.md.
 services:
   - type: web
-    name: f1-hub-api
+    name: formula1-hub-api
     runtime: python
     plan: free
     # The same region as the Neon database, so that each query is fast.

@@ -79,8 +79,8 @@ $neon -replace "neondb_owner:[^@]+@", "f1_hub_reader:$password@"
 4. Open the address of the service with `/api/v1/health/database` behind it. It must say
    `connected`.
 
-If Render gives the service another address than `https://f1-hub-api.onrender.com`, write
-yours in `frontend/vercel.json`, then commit and push before step 5.
+Compare that address with the one in `frontend/vercel.json`. If they differ, write yours
+there, then commit and push before step 5. Otherwise the website asks a stranger's server.
 
 ## 5. Put the website on Vercel
 
