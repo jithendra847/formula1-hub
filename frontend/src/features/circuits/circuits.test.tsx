@@ -57,6 +57,14 @@ const answers = {
   ],
   '/circuits/monza': monza,
   '/results?circuit=monza&position=1&page_size=100': [],
+  '/circuit-maps/monza-7.json': {
+    viewBox: '0 0 500 500',
+    path: 'M0 0L100 0L100 100Z',
+    start: { x: 50, y: 0, angle: 0 },
+    drs: { 2024: ['M10 0L40 0'], 2025: ['M10 0L45 0', 'M100 20L100 80'] },
+  },
+  // An old circuit is only a shape.
+  '/circuit-maps/reims-2.json': { viewBox: '0 0 500 500', path: 'M0 0L100 0Z' },
 }
 
 test('shows the latest season and all circuits', async () => {
@@ -112,4 +120,20 @@ test('a circuit without races says so', async () => {
   expect(
     await screen.findByText('No race has been held at this circuit yet.'),
   ).toBeTruthy()
+})
+
+test('the map of a circuit shows the last DRS zones', async () => {
+  renderPage('/circuits/monza', answers)
+
+  const map = await screen.findByRole('img', { name: 'Map of Autodromo Nazionale di Monza' })
+  expect(map.querySelectorAll('.circuit-map__drs')).toHaveLength(2)
+  expect(screen.getByText('Start line and direction')).toBeTruthy()
+  expect(screen.getByText('DRS zones in 2025')).toBeTruthy()
+})
+
+test('the map of an old circuit is only a shape', async () => {
+  renderPage('/circuits/reims', answers)
+
+  expect(await screen.findByRole('img', { name: 'Map of Reims-Gueux' })).toBeTruthy()
+  expect(screen.queryByText('Start line and direction')).toBeNull()
 })

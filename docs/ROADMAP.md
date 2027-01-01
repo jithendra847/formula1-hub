@@ -10,14 +10,15 @@ A stage is done only when its acceptance criteria have been checked.
 | 3. F1 data import | Done |
 | 4. Frontend and backend integration | Done |
 | 5. Core pages | Done |
-| 6. Current race experience | **In progress.** Countdown and session times done |
-| 7. Analytics | Not started |
-| 8. Search and filtering | Not started |
-| 9. User accounts | Not started (planned for after the core product) |
-| 10. Quality, security, performance | Ongoing. Backend and frontend tests |
-| 11. Design review | Not started |
-| 12. Deployment | Not started |
-| 13. Final acceptance | Not started |
+| 6. Current race experience | Done |
+| 7. Analytics | Done |
+| 8. Search and filtering | Done |
+| 9. User accounts | Skipped, see decision 42 |
+| 10. Quality, security, performance | Done |
+| 11. Design review | Done |
+| 12. Deployment | Done |
+| 13. Final acceptance | Done on our own computer. The newest changes still need to go online |
+| 14. Circuit maps and refinements | In progress: the maps are done |
 
 ## Stage 1: database and backend foundation (done)
 
@@ -92,6 +93,9 @@ Home, drivers, constructors, seasons, races and circuits.
 
 - [x] Season charts for drivers and teams: points, podiums and places gained
 - [x] History page: champions and records since 1950
+- [x] Comparison of two drivers or two teams of any era
+- [x] Poles, fastest laps and points on the profiles, and the drivers of each team
+- [x] Trends since 1950: cars that finished, races and different winners
 - [x] Telemetry page: lap times and tyres of a session. Speed is left out for now, see
       decision 38
 
@@ -127,27 +131,53 @@ The website works without them, see decision 42.
 **Accepted when** desktop, tablet and mobile layouts, contrast and keyboard
 navigation have been checked on every page.
 
-## Stage 12: deployment
+## Stage 12: deployment (done)
 
 The code is ready:
 
 - [x] Security headers for the API, and a tested list for the website
 - [x] A limit on requests per visitor
 - [x] A script for a PostgreSQL user that can only read
-
 - [x] Neon, Render and Vercel chosen, with their settings files
 - [x] Steps for all three, tested on a temporary PostgreSQL server
 
-To go online, follow [Deployment](DEPLOYMENT.md):
+Online at https://formula1-hub.vercel.app, see [Deployment](DEPLOYMENT.md):
 
-- [ ] The database on Neon, with the data and the read-only user
-- [ ] The backend on Render
-- [ ] The website on Vercel, with HTTPS and the security headers
-- [ ] The checks at the end of the steps
+- [x] The database on Neon, with the data and the read-only user
+- [x] The backend on Render
+- [x] The website on Vercel, with HTTPS and the security headers
+- [x] The checks at the end of the steps
+- [x] Backup file, tested by loading it into a new database
 
 **Accepted when** the deployed site, API and database work together and the
 steps are documented.
 
 ## Stage 13: final acceptance
 
+The report is in [Acceptance](ACCEPTANCE.md).
+
+- [x] Every original requirement compared with the project
+- [x] Missing parts added: comparison, trends, career numbers, team drivers and backup
+- [x] The live website checked on phone and desktop size
+- [ ] The newest changes pushed, and checked on the live website
+
 **Accepted when** every criterion above is met and recorded in a final report.
+
+## Stage 14: circuit maps and refinements
+
+The design stays as it is. Only details get better.
+
+- [x] A map of every circuit, on the circuit and race pages, with the start line, the
+      direction and the DRS zones where they are known
+- [x] Small shapes in the circuit list, the season calendar and at the next race
+- [x] Text sizes, alignment, menu, tables, cards, buttons and charts
+- [x] Texts: the story of Formula 1, explanations, and introductions for drivers, teams,
+      circuits, seasons and races
+- [x] Photos of drivers, with the photographer and the licence
+- [x] An import of new results every Monday, on GitHub
+- [ ] Its first run on GitHub
+- [ ] Placeholders while loading, "Try again" after an error, and empty pages
+- [ ] Every page checked in three sizes
+
+**Accepted when** every page looks like a more polished version of the same website, and
+all tests pass.

@@ -46,7 +46,9 @@ function DriverListPage() {
         sortOptions={sortOptions}
       />
 
-      {options === '' && <LatestSeasonNames championship="drivers" />}
+      {options === '' && (
+        <LatestSeasonNames championship="drivers" path="/drivers/" />
+      )}
 
       <NameList
         title={title}

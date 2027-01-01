@@ -25,6 +25,7 @@ def get_driver_career(database_session: Session, driver_ref: str) -> dict:
     ).all()
 
     career = count_results(results, "drivers")
+    career["points"] = sum(season.points for season in seasons)
     career["championship_years"] = get_championship_years(database_session, seasons)
     career["seasons"] = seasons
     return career
@@ -52,19 +53,22 @@ def get_constructor_career(database_session: Session, constructor_ref: str) -> d
     ).all()
 
     career = count_results(results, "constructors")
+    career["points"] = sum(season.points for season in seasons)
     career["championship_years"] = get_championship_years(database_session, seasons)
     career["seasons"] = seasons
     return career
 
 
 def count_results(results, championship: str) -> dict[str, int]:
-    """Count the races, wins and podiums of one driver or constructor."""
+    """Count the races, wins, podiums and more of one driver or constructor."""
 
     # Sets, because in the 1950s a driver could have two results in one race,
     # and a car could have two drivers.
     races = set()
     wins = set()
     podiums = set()
+    poles = set()
+    fastest_laps = set()
     for result in results:
         # A car that was withdrawn without completing a lap did not take part.
         if result.position_text != "W" or result.laps_completed > 0:
@@ -77,8 +81,18 @@ def count_results(results, championship: str) -> dict[str, int]:
             else:
                 # Two cars of one team can both be on the podium.
                 podiums.add((result.race_id, result.position_text))
+        if result.grid_position == 1:
+            poles.add(result.race_id)
+        if result.fastest_lap_rank == 1:  # known since 2004
+            fastest_laps.add(result.race_id)
 
-    return {"races": len(races), "wins": len(wins), "podiums": len(podiums)}
+    return {
+        "races": len(races),
+        "wins": len(wins),
+        "podiums": len(podiums),
+        "poles": len(poles),
+        "fastest_laps": len(fastest_laps),
+    }
 
 
 def get_last_rounds(database_session: Session) -> dict[int, int]:

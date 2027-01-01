@@ -25,3 +25,13 @@ class RecordsRead(SchemaBase):
     wins: list[RecordRead]
     podiums: list[RecordRead]
     races: list[RecordRead]
+
+
+class SeasonTrendRead(SchemaBase):
+    """One season in numbers."""
+
+    year: int
+    races: int
+    winners: int  # different drivers who won a race
+    starts: int  # of all cars in all races
+    finishes: int

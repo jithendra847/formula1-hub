@@ -7,22 +7,30 @@ type PageHeaderProps = {
   label: string
   title: string
   facts: Fact[]
+  // Shown next to the title.
+  photo?: ReactNode
+  // Shown below the facts.
+  picture?: ReactNode
   children?: ReactNode
 }
 
 // The top of a detail page: a large title on the left, key facts on the right.
-function PageHeader({ label, title, facts, children }: PageHeaderProps) {
+function PageHeader({ label, title, facts, photo, picture, children }: PageHeaderProps) {
   usePageTitle(`${title} (${label})`)
 
   return (
     <header className="page-header">
       <div>
+        {photo}
         <p className="page-header__label">{label}</p>
-        <h1 className="page-header__title">{title}</h1>
+        <h1>{title}</h1>
         {children}
       </div>
 
-      <FactList facts={facts} />
+      <div>
+        <FactList facts={facts} />
+        {picture && <div className="page-header__picture">{picture}</div>}
+      </div>
     </header>
   )
 }

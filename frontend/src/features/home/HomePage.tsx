@@ -4,13 +4,15 @@
   ArrowUpRight,
   Gauge,
   History,
-  Map,
+  Scale,
   Timer,
   Trophy,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import '../../components/Button.css'
 import DataCredit from '../../components/DataCredit'
 import { usePageTitle } from '../../utils/usePageTitle'
+import AboutFormula1 from './AboutFormula1'
 import ChampionshipPanel from './ChampionshipPanel'
 import NextRace from './NextRace'
 import SeasonNow from './SeasonNow'
@@ -29,7 +31,7 @@ const featureExplorationLinks = [
     title: 'Champions & Records',
     description:
       'Every world champion since 1950, and who has the most titles, wins and podiums.',
-    path: '/history',
+    path: '/history?view=champions',
     icon: History,
   },
   {
@@ -47,11 +49,11 @@ const featureExplorationLinks = [
     icon: Gauge,
   },
   {
-    title: 'Circuit Explorer',
+    title: 'Head to Head',
     description:
-      'Explore every circuit since 1950, the races held there and who won them.',
-    path: '/circuits',
-    icon: Map,
+      'Compare two drivers or two teams of any era: titles, wins, poles and every season.',
+    path: '/compare',
+    icon: Scale,
   },
   {
     title: 'Laps & Tyres',
@@ -102,7 +104,7 @@ function HomePage() {
             </p>
 
             <div className="home-hero__actions">
-              <Link to="/seasons" className="home-hero__primary-action">
+              <Link to="/seasons" className="button button--main">
                 Explore the championship
                 <ArrowUpRight size={17} />
               </Link>
@@ -139,6 +141,7 @@ function HomePage() {
 
       <NextRace />
       <SeasonNow />
+      <AboutFormula1 />
 
       {/* Provides direct access to the platform's main feature areas. */}
       <section className="feature-exploration">

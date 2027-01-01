@@ -1,5 +1,10 @@
+import { ArrowUpRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { formatDate, formatSessionTime } from '../../utils/format'
+import CircuitShape from '../circuits/CircuitShape'
+import { newestLayout } from '../circuits/findLayout'
+import { openf1Circuits } from '../circuits/openf1Circuits'
 import { useNextRace } from '../races/raceQueries'
 import Countdown from './Countdown'
 import './NextRace.css'
@@ -26,6 +31,7 @@ function NextRace() {
   if (!race) return null
 
   const nextSession = sessions.find((session) => Date.parse(session.starts_at) > now)
+  const circuitRef = openf1Circuits[race.circuit]
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
 
   return (
@@ -34,8 +40,17 @@ function NextRace() {
         <p className="season-now__label">
           Next race, {race.circuit}, {race.country}
         </p>
-        <h2 className="season-now__title">{race.event_name}</h2>
+        <h2>{race.event_name}</h2>
         <Countdown milliseconds={Date.parse(race.starts_at) - now} />
+        {circuitRef && (
+          <Link to={`/circuits/${circuitRef}`} className="next-circuit">
+            <CircuitShape layoutId={newestLayout(circuitRef)?.id} />
+            <span className="season-now__link">
+              Circuit and past winners
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </span>
+          </Link>
+        )}
       </div>
 
       <div>

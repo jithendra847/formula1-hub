@@ -8,6 +8,8 @@ const senna = {
   surname: 'Senna',
   nationality: 'Brazilian',
   date_of_birth: '1960-03-21',
+  permanent_number: 12,
+  profile_url: 'https://en.wikipedia.org/wiki/Ayrton_Senna',
 }
 const prost = { ...senna, driver_ref: 'prost', forename: 'Alain', surname: 'Prost', nationality: 'French' }
 const mclaren = { constructor_ref: 'mclaren', name: 'McLaren' }
@@ -51,6 +53,9 @@ const answers = {
     races: 161,
     wins: 41,
     podiums: 80,
+    poles: 65,
+    fastest_laps: 0,
+    points: 610,
     championship_years: [1988],
     seasons: [
       { year: 1989, position_text: '2', points: 60, wins: 6, constructor: mclaren },
@@ -135,6 +140,14 @@ test('a profile shows the career and every season', async () => {
   expect(await screen.findByRole('heading', { name: 'Ayrton Senna' })).toBeTruthy()
   expect(screen.getByText('Born 21 March 1960')).toBeTruthy()
   expect(screen.getByText('41')).toBeTruthy()
+  expect(screen.getByText('65')).toBeTruthy()
+  expect(screen.getByText('Unknown')).toBeTruthy() // fastest laps before 2004
+  expect(screen.getByText('Car number 12')).toBeTruthy()
+
+  const links = ['Compare with another driver', 'Read more on Wikipedia'].map((name) =>
+    screen.getByRole('link', { name }).getAttribute('href'),
+  )
+  expect(links).toEqual(['/compare?first=senna', senna.profile_url])
 
   const rows = screen.getAllByRole('row')
   expect(rows[1].textContent).toBe('1989McLaren2660')
@@ -147,7 +160,7 @@ test('a profile shows the career and every season', async () => {
 test('a driver without races has a profile too', async () => {
   renderPage('/drivers/senna', {
     ...answers,
-    '/drivers/senna/career': { races: 0, wins: 0, podiums: 0, championship_years: [], seasons: [] },
+    '/drivers/senna/career': { ...answers['/drivers/senna/career'], races: 0, championship_years: [], seasons: [] },
   })
   expect(await screen.findByText('There are no race results for this driver.')).toBeTruthy()
 })

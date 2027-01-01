@@ -98,7 +98,9 @@ drivers change teams, and the results record who they drove for each time.
 
 - `finishing_position` is the classification order, and retired drivers have one
   too. `position_text` shows what happened: `R` means retired, `D` disqualified.
-- `grid_position` 0 means a start from the pit lane, or no start at all.
+- `grid_position` 0 means a start from the pit lane, or no start at all. 1 is the pole
+  position. In nine races until 1964 two or three drivers have it.
+- `fastest_lap_rank` begins in 2004.
 - Drivers who withdrew or did not qualify can also have a row. `status` says so.
 - **Use the standings tables for championship points.** Adding up results is not
   always right: before 1991 only a driver's best results counted, and sprint
@@ -154,9 +156,3 @@ After changing a model, create a migration, then **read it before applying it**:
 The import and the migrations use the owner of the tables. A website that is online uses
 `f1_hub_reader`, which can only read. `migrations/read_only_user.sql` creates it, see
 [Deployment](DEPLOYMENT.md). On your own computer the owner is enough.
-
-## Tables still needed
-
-These will be added with the feature that uses them, not in advance:
-
-- Stage 9: users and favourites

@@ -2,21 +2,15 @@
   padding-top: 48px;
 }
 
-.name-list__title {
-  margin: 0 0 20px;
-  color: var(--color-cream);
-  font-size: 26px;
-}
-
 .name-list__count {
   margin-left: 12px;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: var(--text-body);
 }
 
 .name-list__items {
-  margin: 0;
+  margin: 20px 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -27,16 +21,16 @@
 .name-list__link {
   height: 100%;
   padding: 16px 0;
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 20px;
   border-top: 1px solid var(--color-border);
 }
 
 .name-list__name {
   display: block;
   color: var(--color-cream);
-  font-size: 16px;
   font-weight: 600;
-  transition: color 180ms ease;
 }
 
 .name-list__link:hover .name-list__name {
@@ -47,12 +41,19 @@
   display: block;
   margin-top: 2px;
   color: var(--color-text-muted);
-  font-size: 13px;
+  font-size: var(--text-small);
 }
 
 @media (max-width: 800px) {
   .name-list__items {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 20px;
+  }
+
+  /* The picture goes above the name. */
+  .name-list__link {
+    flex-direction: column;
+    align-items: start;
+    gap: 12px;
   }
 }

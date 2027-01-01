@@ -13,7 +13,7 @@ function PageIntro({ title, children }: PageIntroProps) {
 
   return (
     <header className="page-intro">
-      <h1 className="page-intro__title">{title}</h1>
+      <h1>{title}</h1>
       <p className="page-intro__text">{children}</p>
     </header>
   )

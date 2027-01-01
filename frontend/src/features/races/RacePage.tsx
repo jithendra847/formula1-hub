@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import About from '../../components/About'
 import BackLink from '../../components/BackLink'
 import { Message } from '../../components/Message'
 import Page from '../../components/Page'
@@ -7,6 +8,8 @@ import PageHeader from '../../components/PageHeader'
 import ProblemPage from '../../components/ProblemPage'
 import RelatedLinks from '../../components/RelatedLinks'
 import { formatDate, fullName } from '../../utils/format'
+import CircuitMap from '../circuits/CircuitMap'
+import { layoutOfRace } from '../circuits/findLayout'
 import { FIRST_SESSION_YEAR } from '../sessions/sessionQueries'
 import RaceDetails from './RaceDetails'
 import RaceSessionLinks from './RaceSessionLinks'
@@ -20,7 +23,7 @@ function RacePage() {
   if (race.isPending || results.isPending) return <Message title="Loading the race…" />
   if (race.isError || results.isError) return <ProblemPage />
 
-  const { name, year, round, race_date, circuit } = race.data
+  const { name, year, round, race_date, race_url, circuit } = race.data
   // In the 1950s two drivers could share the winning car.
   const winners = results.data.filter((result) => result.finishing_position === 1)
   const fastestLap = results.data.find((result) => result.fastest_lap_rank === 1)
@@ -47,7 +50,18 @@ function RacePage() {
     <Page>
       <BackLink to={`/seasons/${year}`}>{year} season</BackLink>
 
-      <PageHeader label={`Round ${round}, ${year}`} title={name} facts={facts}>
+      <PageHeader
+        label={`Round ${round}, ${year}`}
+        title={name}
+        facts={facts}
+        picture={
+          <CircuitMap
+            layoutId={layoutOfRace(circuit.circuit_ref, year, name)}
+            name={circuit.name}
+            year={year}
+          />
+        }
+      >
         <p className="page-header__text">
           {formatDate(race_date)}
           <br />
@@ -58,6 +72,7 @@ function RacePage() {
           <Link to={`/analytics/${year}`}>Season charts</Link>
           {hasSessions && <RaceSessionLinks race={race.data} />}
         </RelatedLinks>
+        {race_url && <About address={race_url} />}
       </PageHeader>
 
       <RaceDetails raceId={raceId} results={results.data} />

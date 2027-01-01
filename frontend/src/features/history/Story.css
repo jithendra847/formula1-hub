@@ -1,0 +1,17 @@
+.story {
+  max-width: 680px;
+}
+
+.story p {
+  margin: 16px 0 0;
+  line-height: 1.7;
+}
+
+.story a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.story a:hover {
+  color: var(--color-coral);
+}

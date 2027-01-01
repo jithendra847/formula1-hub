@@ -16,7 +16,7 @@ from app.schemas.races.scheduled_session import (
 )
 from app.schemas.seasons.analytics import SeasonAnalyticsRead
 from app.schemas.seasons.career import CareerRead
-from app.schemas.seasons.history import ChampionsRead, RecordsRead
+from app.schemas.seasons.history import ChampionsRead, RecordsRead, SeasonTrendRead
 from app.schemas.seasons.standing import (
     ConstructorStandingCreate,
     ConstructorStandingRead,
@@ -50,5 +50,6 @@ __all__ = [
     "SeasonAnalyticsRead",
     "ChampionsRead",
     "RecordsRead",
+    "SeasonTrendRead",
     "FiltersRead",
 ]

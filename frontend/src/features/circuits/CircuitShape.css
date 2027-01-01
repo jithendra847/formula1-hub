@@ -1,0 +1,19 @@
+.circuit-shape {
+  width: 88px;
+  height: 68px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.circuit-shape path {
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke; /* the same line for every size */
+  transition: stroke 180ms ease;
+}
+
+a:hover .circuit-shape path {
+  stroke: var(--color-coral);
+}

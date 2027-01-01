@@ -6,8 +6,10 @@ import Page from '../../components/Page'
 import PageLinks from '../../components/PageLinks'
 import SearchHeader from '../../components/SearchHeader'
 import { useFilters } from '../../services/filterQueries'
+import CircuitShape from './CircuitShape'
 import LatestSeasonCircuits from './LatestSeasonCircuits'
 import { useCircuits } from './circuitQueries'
+import { newestLayout } from './findLayout'
 
 const sortOptions = [
   { value: '', label: 'Sorted by name' },
@@ -51,6 +53,7 @@ function CircuitListPage() {
           address: `/circuits/${circuit.circuit_ref}`,
           name: circuit.name,
           detail: `${circuit.location}, ${circuit.country}`,
+          picture: <CircuitShape layoutId={newestLayout(circuit.circuit_ref)?.id} />,
         }))}
       />
       <PageLinks totalPages={total_pages} />

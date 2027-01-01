@@ -1,4 +1,5 @@
-﻿import { NavLink } from 'react-router-dom'
+﻿import { useEffect, useRef } from 'react'
+import { NavLink, useLocation } from 'react-router-dom'
 import {
   Activity,
   BarChart3,
@@ -29,6 +30,17 @@ const primaryNavigationLinks = [
 
 function Navigation() {
   const year = useLatestYear()
+  const { pathname } = useLocation()
+  const links = useRef<HTMLElement>(null)
+
+  // On a phone the links scroll sideways. This moves the open page to the middle.
+  useEffect(() => {
+    const menu = links.current
+    const active = menu?.querySelector<HTMLElement>('.active')
+    if (menu && active) {
+      menu.scrollLeft = active.offsetLeft - (menu.clientWidth - active.offsetWidth) / 2
+    }
+  }, [pathname])
 
   return (
     <header className="primary-navigation">
@@ -38,6 +50,7 @@ function Navigation() {
         </NavLink>
 
         <nav
+          ref={links}
           className="primary-navigation__links"
           aria-label="Main navigation"
         >

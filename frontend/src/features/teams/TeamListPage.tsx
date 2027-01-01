@@ -42,7 +42,9 @@ function TeamListPage() {
         sortOptions={sortOptions}
       />
 
-      {options === '' && <LatestSeasonNames championship="constructors" />}
+      {options === '' && (
+        <LatestSeasonNames championship="constructors" path="/teams/" />
+      )}
 
       <NameList
         title={title}

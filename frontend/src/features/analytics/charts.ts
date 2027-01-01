@@ -115,7 +115,7 @@ export function podiumsChart(entries: SeasonEntry[]) {
 export function placesGained(entries: SeasonEntry[]) {
   return entries
     .slice(0, 10)
-    .filter((entry) => entry.average_start !== null)
+    .filter((entry) => entry.average_start !== null && entry.average_finish !== null)
     .map((entry) => ({
       name: shortName(entry),
       gained: Number((entry.average_start! - entry.average_finish!).toFixed(1)),
@@ -142,7 +142,7 @@ export function placesChart(entries: SeasonEntry[]) {
           label: {
             ...TEXT,
             show: true,
-            position: row.gained < 0 ? 'left' : 'right',
+            position: 'right', // on the left it would cover the names
             formatter: (row.gained > 0 ? '+' : '') + row.gained.toFixed(1),
           },
         })),

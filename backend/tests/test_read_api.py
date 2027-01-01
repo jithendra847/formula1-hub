@@ -73,7 +73,10 @@ def f1_data(database_session):
         race.results = [
             RaceResult(driver=drivers[driver], constructor=teams[team],
                        car_number=number, finishing_position=position,
-                       position_text=str(position), points=Decimal(points))
+                       position_text=str(position), points=Decimal(points),
+                       # Everyone started where they finished.
+                       grid_position=position,
+                       fastest_lap_rank=1 if driver == "hamilton" else 2)
             for position, (driver, team, number, points) in enumerate(results, 1)
         ]
         database_session.add(race)
@@ -336,6 +339,7 @@ def test_driver_career(api_client, season_2021):
     career = get(api_client, "/drivers/max_verstappen/career")["data"]
 
     assert (career["races"], career["wins"], career["podiums"]) == (3, 3, 3)
+    assert (career["poles"], career["fastest_laps"], career["points"]) == (3, 0, 395.5)
     assert career["championship_years"] == [2021]
     [season] = career["seasons"]
     assert (season["year"], season["constructor"]["name"]) == (2021, "Red Bull")
@@ -347,6 +351,7 @@ def test_constructor_career(api_client, season_2021):
 
     # Bottas and Hamilton were both on the podium in Abu Dhabi in 2020.
     assert (career["races"], career["wins"], career["podiums"]) == (3, 0, 4)
+    assert (career["poles"], career["fastest_laps"], career["points"]) == (0, 3, 613.5)
     assert career["championship_years"] == [2021]
     [season] = career["seasons"]
     assert (season["year"], season["position"], season["points"]) == (2021, 1, 613.5)
@@ -521,6 +526,24 @@ def test_constructor_records(api_client, season_2021):
         "podiums": {"Mercedes": 4, "Red Bull": 3, "Williams": 1},
         "races": {"Mercedes": 3, "Red Bull": 3, "Williams": 1},
     }
+
+
+def test_season_trends(api_client, database_session):
+    race = database_session.query(Race).filter_by(round=17).one()
+    farina = database_session.query(Driver).filter_by(driver_ref="farina").one()
+    team = database_session.query(Constructor).filter_by(name="Williams").one()
+    # One car retired, and one was withdrawn before the race.
+    for car_number, position_text in ((1, "R"), (2, "W")):
+        database_session.add(RaceResult(
+            race=race, driver=farina, constructor=team, car_number=car_number,
+            position_text=position_text,
+        ))
+    database_session.flush()
+
+    assert get(api_client, "/history/trends")["data"] == [
+        {"year": 2020, "races": 1, "winners": 1, "starts": 4, "finishes": 3},
+        {"year": 2021, "races": 2, "winners": 1, "starts": 5, "finishes": 5},
+    ]
 
 
 def test_records_include_everyone_level_with_tenth_place():

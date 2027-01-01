@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import '../../components/Button.css'
 import { Message } from '../../components/Message'
 import { formatShortDate } from '../../utils/format'
 import OpenF1Error from './OpenF1Error'
@@ -51,6 +52,7 @@ function SessionList({ path, year }: SessionListProps) {
                 <Link
                   key={session.session_key}
                   to={`${path}/${year}/${session.session_key}`}
+                  className="button"
                 >
                   {session.session_name}
                 </Link>

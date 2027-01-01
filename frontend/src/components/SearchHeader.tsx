@@ -3,6 +3,7 @@ import type { SubmitEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useChangeAddress } from '../utils/useChangeAddress'
 import { usePageTitle } from '../utils/usePageTitle'
+import './Button.css'
 import './SearchHeader.css'
 
 type SearchHeaderProps = {
@@ -26,7 +27,7 @@ function SearchHeader({ title, hint = 'Search by name' }: SearchHeaderProps) {
 
   return (
     <header className="search-header">
-      <h1 className="search-header__title">{title}</h1>
+      <h1>{title}</h1>
 
       <form className="search-header__form" role="search" onSubmit={handleSearch}>
         <input
@@ -39,7 +40,7 @@ function SearchHeader({ title, hint = 'Search by name' }: SearchHeaderProps) {
           defaultValue={search}
           maxLength={100}
         />
-        <button type="submit" className="search-header__button">
+        <button type="submit" className="button button--main">
           <Search size={16} aria-hidden="true" />
           Search
         </button>

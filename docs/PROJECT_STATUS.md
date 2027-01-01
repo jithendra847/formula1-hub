@@ -1,12 +1,14 @@
 # Project status
 
-Last updated: 31 December 2026
+Last updated: 1 January 2027
 
 ## Where we are
 
-- **Finished:** Stages 0 to 8, 10 and 11. Stage 9 (user accounts) is skipped
-- **Now:** Stage 12 (deployment). The code is ready
-- **Next:** create the accounts and follow the steps in [Deployment](DEPLOYMENT.md)
+- **Online:** https://formula1-hub.vercel.app since 31 December 2026
+- **Finished:** Stages 0 to 8 and 10 to 13. Stage 9 (user accounts) is skipped
+- **In progress:** Stage 14. The circuit maps, the refinements of the design, the texts and the
+  driver photos are done. Placeholders while loading are next
+- **Next:** push the changes and check them on the live website
 - **Blocked by:** nothing
 
 Every page shows real data. There are no placeholders left.
@@ -39,11 +41,24 @@ the import again.
 
 | Check | Result |
 |---|---|
-| Backend tests | 201 passed |
-| Frontend tests | 57 passed |
+| Backend tests | 204 passed |
+| Frontend tests | 80 passed |
 | Frontend lint, type check and build | Passed |
 | Home, season, race, driver, team, circuit, race control, analytics, history, telemetry and search pages in a browser, desktop and phone size | Correct |
 | Before and after the simplification: 73 API answers, and 32 pages in two widths | Equal, except the order of records with the same number |
+| Circuit maps against the measured car positions of 23 circuits | Shapes 6 to 28 metres off on average, start lines at most 76 metres, all directions right |
+| DRS zones of 70 race weekends, 2023 to 2025 | The same places in every year of a circuit. Singapore got a fourth zone in 2024 |
+| All 1,172 races and 78 circuits have a layout | Yes |
+| The Wikipedia articles of 878 drivers, 214 teams, 78 circuits, 77 seasons and 1,172 races | None is about somebody else. 26 drivers, 11 teams and one race have no text there, so they only have the link |
+| The main pictures of the 878 driver articles | 433 are used. 44 unclear ones were looked at, and all show people |
+| The weekly import on a copy of the database without the last race of 2026 | The race came back in 69 seconds, and every race table equals the original |
+| The same import with a 2027 calendar but no results yet | Works twice in a row, and the results of 2026 stay |
+| 24 pages with the new texts and photos at 375, 768, 1280 and 1440 pixels | Nothing runs off the side |
+| 24 pages with maps and lists of the built website, at 375, 768, 1280 and 1440 pixels | Nothing runs off the side, nothing is blocked |
+| The live website: 16 pages and 15 API addresses, phone and desktop size | All show data, and nothing is blocked. One slow moment, see [Acceptance](ACCEPTANCE.md#good-to-know) |
+| Poles and fastest laps of all 820 drivers and 205 teams, and the trends of 77 seasons, against a separate count | Equal |
+| A backup file loaded into a new database | All 58,331 rows |
+| 130 quick requests to the live website from one visitor | 120 answered and 10 refused. Another visitor is not affected |
 | The commands in [Deployment](DEPLOYMENT.md), on a temporary PostgreSQL server | All 58,331 rows copied, twice. The website's user can read and not change |
 | 11 pages with the rules of `vercel.json`, the start command of `render.yaml` and the copied database | All load. The limit per visitor works |
 | 16 pages of the built website with the strict security headers | Nothing is blocked, and a script added as a test does not run |
@@ -67,7 +82,7 @@ the import again.
 
 ### Working
 
-- FastAPI app with 41 endpoints, and API documentation
+- FastAPI app with 42 endpoints, and API documentation
 - Import of all F1 history, which can be repeated and resumed
 - Endpoints for drivers, constructors, circuits, seasons, races, results and
   standings that read from PostgreSQL, with paging, search and filters
@@ -79,11 +94,12 @@ the import again.
 - Seasons page (calendar and standings)
 - Race page (results, qualifying, sprint and pit stops)
 - Driver and team lists with search, filter and order, and a profile for each driver
-  and team
+  and team, with poles, fastest laps, points and the drivers of a team
 - Circuit list with search, filter and order, and the races and winners at each circuit
 - Race Control page: results and messages of every finished session since 2023
 - Analytics page: points, podiums and places gained in every season
-- History page: all champions, and the driver and team records
+- History page: all champions, the driver and team records, and trends since 1950
+- Compare page: two drivers or two teams of any era
 - Telemetry page: lap times of two drivers, fastest laps and tyres since 2023
 
 ### Incomplete
@@ -91,14 +107,15 @@ the import again.
 - Speed, throttle and brake data is in the API but not on a page
 - The schedule is only as new as the last import, so a changed start time appears
   after the next one
-- The weekly automatic update is described in the README but not switched on
-- No continuous integration, and the website is not online yet
+- The weekly update on GitHub starts after the file is pushed and the secret is added, see
+  [Deployment](DEPLOYMENT.md#switch-it-on-once)
+- No continuous integration
 
 ### Problems to fix
 
 | Problem | Stage |
 |---|---|
-| The database password is short. It needs a long, random one before the site goes online | 12 |
+| The database password on our own computer is short. The two online passwords are long and random | Accepted |
 | Two very busy visitors together can still use up OpenF1's limit of 30 requests a minute. Database pages keep working | Accepted |
 
 ### Compatibility
@@ -107,12 +124,40 @@ All backend packages install and pass their tests on Python 3.14.0 with
 PostgreSQL 19.0. The frontend builds on Node.js 24. One warning: FastAPI's test
 client will need `httpx2` instead of `httpx` in a future version.
 
+## Changes in Stage 14
+
+- Added maps of all 78 circuits in 160 layouts, each with the years it was used
+- The circuit and race pages show a large map. Circuits used since 2023 have the start line
+  and the direction, and the DRS zones of 2023 to 2025
+- The circuit list, the season calendar and the next race show a small shape
+- Added `tools/build_circuit_maps.py`, which makes the files. See decision 59
+- Shared sizes for text, buttons and corners, a menu in line with the page, and table
+  headings that stay on the screen
+- Added texts: the story of Formula 1, short explanations, an introduction on the homepage,
+  sentences about each season and career, and introductions from Wikipedia. See decision 60
+- Added photos of drivers with their photographer. See decision 61
+- Added a weekly import on GitHub, which writes to the online database. See decision 62
+- Added an icon for the browser tab (`favicon.svg`) and one for the home screen of iPhones
+
+## Changes in Stage 13
+
+- Compared every original requirement with the project, see [Acceptance](ACCEPTANCE.md)
+- Added the Compare page, with links from the homepage, the profiles and the analytics
+- Added poles, fastest laps and points to the career of drivers and teams
+- Added the drivers of the latest season to each team, and the car number to each driver
+- Added `GET /history/trends` and the Trends tab
+- Added links to Wikipedia, because we have no photos or track maps
+- Added a tested backup to [Deployment](DEPLOYMENT.md#backup)
+- The card on the homepage for circuits is now for the comparison. Circuits stay in the menu
+
 ## Changes in Stage 12
 
 - The API sends security headers, and the built website is tested with a strict list
 - One visitor can send 120 requests a minute, and 20 to OpenF1
 - Added `migrations/read_only_user.sql` and [Deployment](DEPLOYMENT.md)
 - Added `render.yaml` and `frontend/vercel.json`, the settings for Render and Vercel
+- The website is online with Vercel, Render and Neon
+- Added `neon.ts`, so that Neon's command line tool never changes `.env`
 
 ## Simplification before Stage 12
 

@@ -4,12 +4,17 @@ import { fullName } from '../../utils/format'
 import { useLatestYear } from '../races/raceQueries'
 import { useStandings } from './seasonQueries'
 
-type SeasonNamesProps = {
-  year: number
+type LatestSeasonNamesProps = {
   championship: Championship
+  // The start of each link, such as "/drivers/". The driver or team follows.
+  path: string
 }
 
-function SeasonNames({ year, championship }: SeasonNamesProps) {
+function SeasonNames({
+  year,
+  championship,
+  path,
+}: LatestSeasonNamesProps & { year: number }) {
   const standings = useStandings(year, championship)
   if (!standings.data) return null
 
@@ -17,12 +22,12 @@ function SeasonNames({ year, championship }: SeasonNamesProps) {
     ({ driver, constructor, points }) =>
       driver
         ? {
-            address: `/drivers/${driver.driver_ref}`,
+            address: path + driver.driver_ref,
             name: fullName(driver),
             detail: constructor.name,
           }
         : {
-            address: `/teams/${constructor.constructor_ref}`,
+            address: path + constructor.constructor_ref,
             name: constructor.name,
             detail: `${points} points`,
           },
@@ -32,10 +37,12 @@ function SeasonNames({ year, championship }: SeasonNamesProps) {
 }
 
 // Everyone in the season that the latest race belongs to, best first.
-function LatestSeasonNames({ championship }: { championship: Championship }) {
+function LatestSeasonNames({ championship, path }: LatestSeasonNamesProps) {
   const year = useLatestYear()
 
-  return year ? <SeasonNames year={year} championship={championship} /> : null
+  return year ? (
+    <SeasonNames year={year} championship={championship} path={path} />
+  ) : null
 }
 
 export default LatestSeasonNames

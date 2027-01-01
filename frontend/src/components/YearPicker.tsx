@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import Select from './Select'
+import './Button.css'
 import './YearPicker.css'
 
 type YearPickerProps = {
@@ -25,7 +26,7 @@ function YearPicker({ path, year, years, view }: YearPickerProps) {
       {previousYear && (
         <Link
           to={`${path}/${previousYear}?view=${view}`}
-          className="year-picker__arrow"
+          className="button"
           aria-label={`Go to ${previousYear}`}
         >
           <ChevronLeft size={18} />
@@ -42,7 +43,7 @@ function YearPicker({ path, year, years, view }: YearPickerProps) {
       {nextYear && (
         <Link
           to={`${path}/${nextYear}?view=${view}`}
-          className="year-picker__arrow"
+          className="button"
           aria-label={`Go to ${nextYear}`}
         >
           <ChevronRight size={18} />

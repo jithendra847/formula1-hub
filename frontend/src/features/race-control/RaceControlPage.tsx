@@ -1,4 +1,5 @@
 import { useParams, useSearchParams } from 'react-router-dom'
+import Explained from '../../components/Explained'
 import { Message } from '../../components/Message'
 import Page from '../../components/Page'
 import Tabs from '../../components/Tabs'
@@ -29,7 +30,16 @@ function RaceControlPage() {
       <SessionHeader path="/race-control" year={year} session={session} meeting={meeting} />
       <Tabs label="Session details" tabs={tabs} openView={view} />
       {view === 'result' && <SessionResultTable sessionKey={sessionKey} />}
-      {view === 'messages' && <MessageList sessionKey={sessionKey} />}
+      {view === 'messages' && (
+        <>
+          <Explained title="What do the flags mean?">
+            Yellow means danger ahead: slow down and do not overtake. Green means the track
+            is clear again, and red stops the session. After an accident a safety car can
+            lead the field slowly until the track is clear.
+          </Explained>
+          <MessageList sessionKey={sessionKey} />
+        </>
+      )}
     </Page>
   )
 }

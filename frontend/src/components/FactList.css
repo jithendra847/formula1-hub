@@ -14,7 +14,7 @@
 .fact-list__item dt,
 .fact-list__detail {
   color: var(--color-text-muted);
-  font-size: 13px;
+  font-size: var(--text-small);
 }
 
 .fact-list__item dd {
@@ -25,6 +25,13 @@
   margin: 6px 0 4px;
   color: var(--color-cream);
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: var(--text-subheading);
   line-height: 1.2;
+}
+
+/* A long list, such as the totals of a career, has two columns. */
+.fact-list:has(.fact-list__item:nth-child(5)) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 32px;
 }

@@ -1,9 +1,12 @@
 import { useParams, useSearchParams, Link } from 'react-router-dom'
+import About from '../../components/About'
+import Explained from '../../components/Explained'
 import { LoadError, Message } from '../../components/Message'
 import Page from '../../components/Page'
 import Tabs from '../../components/Tabs'
 import SeasonCalendar from './SeasonCalendar'
 import SeasonHeader from './SeasonHeader'
+import SeasonStory from './SeasonStory'
 import StandingsTable from './StandingsTable'
 import { useSeasons } from './seasonQueries'
 import './SeasonPage.css'
@@ -35,6 +38,7 @@ function SeasonPage() {
   }
 
   const view = searchParams.get('view') ?? 'calendar'
+  const article = seasons.data.find((season) => season.year === year)?.season_url
 
   return (
     <Page>
@@ -44,12 +48,21 @@ function SeasonPage() {
         year={year}
         years={years}
         view={view}
+        story={<SeasonStory year={year} />}
+        about={article && <About address={article} />}
       >
         <Link to={`/analytics/${year}?view=${view}`}>Season charts</Link>
       </SeasonHeader>
 
       <Tabs label="Season details" tabs={tabs} openView={view} />
 
+      {view !== 'calendar' && (
+        <Explained title="How points work">
+          Since 2010 the first ten of a race score 25, 18, 15, 12, 10, 8, 6, 4, 2 and 1
+          points. Before that fewer drivers scored, and a win gave 8, 9 or 10 points. Until
+          1990 only the best results of a driver counted, not all of them.
+        </Explained>
+      )}
       {view === 'drivers' && <StandingsTable year={year} championship="drivers" />}
       {view === 'constructors' && (
         <StandingsTable year={year} championship="constructors" />

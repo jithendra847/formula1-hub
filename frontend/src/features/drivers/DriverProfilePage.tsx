@@ -1,12 +1,16 @@
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
+import About from '../../components/About'
 import BackLink from '../../components/BackLink'
 import { Message } from '../../components/Message'
 import Page from '../../components/Page'
 import PageHeader from '../../components/PageHeader'
 import ProblemPage from '../../components/ProblemPage'
+import RelatedLinks from '../../components/RelatedLinks'
 import { formatDate, fullName } from '../../utils/format'
 import SeasonHistory from '../profile/SeasonHistory'
 import { careerFacts } from '../profile/careerFacts'
+import { careerStory } from '../profile/careerStory'
+import DriverPhoto from './DriverPhoto'
 import { useDriver, useDriverCareer } from './driverQueries'
 
 function DriverProfilePage() {
@@ -17,7 +21,8 @@ function DriverProfilePage() {
   if (driver.isPending || career.isPending) return <Message title="Loading the driver…" />
   if (driver.isError || career.isError) return <ProblemPage />
 
-  const { nationality, date_of_birth } = driver.data
+  const name = fullName(driver.data)
+  const { nationality, date_of_birth, permanent_number, profile_url } = driver.data
 
   return (
     <Page>
@@ -25,12 +30,21 @@ function DriverProfilePage() {
 
       <PageHeader
         label={nationality ?? 'Formula 1 driver'}
-        title={fullName(driver.data)}
+        title={name}
         facts={careerFacts(career.data)}
+        photo={profile_url && <DriverPhoto name={name} address={profile_url} />}
       >
         {date_of_birth && (
           <p className="page-header__text">Born {formatDate(date_of_birth)}</p>
         )}
+        {permanent_number && (
+          <p className="page-header__text">Car number {permanent_number}</p>
+        )}
+        <RelatedLinks>
+          <Link to={`/compare?first=${driverRef}`}>Compare with another driver</Link>
+        </RelatedLinks>
+        <p className="page-header__story">{careerStory(name, career.data)}</p>
+        {profile_url && <About address={profile_url} />}
       </PageHeader>
 
       {career.data.seasons.length > 0 ? (

@@ -1,0 +1,71 @@
+.circuit-map {
+  margin: 0 0 32px;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.circuit-map svg {
+  width: 100%;
+  max-height: 420px;
+  display: block;
+}
+
+.circuit-map path {
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.circuit-map__track {
+  stroke: var(--color-cream);
+  stroke-width: 8;
+}
+
+.circuit-map__drs {
+  stroke: var(--color-coral);
+  stroke-width: 8;
+}
+
+.circuit-map__start {
+  stroke: var(--color-cream);
+  stroke-width: 6;
+}
+
+/* The dark edge keeps the arrow visible on top of the track. */
+.circuit-map .circuit-map__arrow {
+  fill: var(--color-cream);
+  stroke: var(--color-navy);
+  stroke-width: 3;
+}
+
+.circuit-map__legend {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.circuit-map__key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.circuit-map__key::before {
+  content: '';
+}
+
+.circuit-map__key--start::before {
+  border: 6px solid transparent;
+  border-right-width: 0;
+  border-left: 10px solid var(--color-cream);
+}
+
+.circuit-map__key--drs::before {
+  width: 18px;
+  height: 4px;
+  background: var(--color-coral);
+}

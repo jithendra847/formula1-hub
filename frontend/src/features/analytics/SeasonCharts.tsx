@@ -44,7 +44,7 @@ function SeasonCharts({ year, championship }: SeasonChartsProps) {
   return (
     <>
       <section className="section">
-        <h2 className="section__title">Points after each race</h2>
+        <h2>Points after each race</h2>
         <p className="section__text">
           The best five {who} of the championship, round by round.
           {hasSprints && ' Sprint points are included.'}
@@ -55,7 +55,7 @@ function SeasonCharts({ year, championship }: SeasonChartsProps) {
       </section>
 
       <section className="section">
-        <h2 className="section__title">Podiums</h2>
+        <h2>Podiums</h2>
         <p className="section__text">
           Races finished in the first three places.
           {hasSprints && ' Sprints do not count.'}
@@ -67,7 +67,7 @@ function SeasonCharts({ year, championship }: SeasonChartsProps) {
       </section>
 
       <section className="section">
-        <h2 className="section__title">Places gained in a race</h2>
+        <h2>Places gained in a race</h2>
         <p className="section__text">
           Average start minus average finish, for the best ten {who}, in races they
           finished. Most values are positive, because a car that retires ahead of you is
@@ -80,7 +80,7 @@ function SeasonCharts({ year, championship }: SeasonChartsProps) {
       </section>
 
       <section className="section">
-        <h2 className="section__title">All numbers</h2>
+        <h2>All numbers</h2>
         <SeasonNumbers entries={entries} />
       </section>
     </>

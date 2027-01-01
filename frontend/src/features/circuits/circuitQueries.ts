@@ -1,12 +1,12 @@
 import { useData, usePage } from '../../services/api'
-import type { Circuit, RaceResult } from '../../types/f1'
+import type { Circuit, CircuitDetails, RaceResult } from '../../types/f1'
 
 export function useCircuits(options: string) {
   return usePage<Circuit>('/circuits', options)
 }
 
 export function useCircuit(circuitRef: string) {
-  return useData<Circuit>(`/circuits/${circuitRef}`)
+  return useData<CircuitDetails>(`/circuits/${circuitRef}`)
 }
 
 // The winner of every race at a circuit, newest race first.

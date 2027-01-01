@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 
 from app.core.session import DatabaseSession
-from app.schemas import ChampionsRead, RecordsRead
+from app.schemas import ChampionsRead, RecordsRead, SeasonTrendRead
 from app.schemas.common.responses import APIResponse
 from app.services import history_service
 
@@ -30,3 +30,11 @@ def get_constructor_records(database_session: DatabaseSession):
 
     records = history_service.get_records(database_session, "constructors")
     return APIResponse(message="Constructor records retrieved.", data=records)
+
+
+@router.get("/trends", response_model=APIResponse[list[SeasonTrendRead]])
+def get_season_trends(database_session: DatabaseSession):
+    """Return races, different winners, starts and finishes per season."""
+
+    trends = history_service.get_season_trends(database_session)
+    return APIResponse(message="Season trends retrieved.", data=trends)

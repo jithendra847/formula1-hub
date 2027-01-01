@@ -9,10 +9,10 @@ http://localhost:8000/docs while the backend is running.
 |---|---|---|
 | `GET /drivers` | Drivers | `search`, `nationality`, `sort_by`, `order` |
 | `GET /drivers/{driver_ref}` | One driver | |
-| `GET /drivers/{driver_ref}/career` | Races, wins, podiums, titles and every season | |
+| `GET /drivers/{driver_ref}/career` | Races, wins, podiums, poles, fastest laps, points, titles and every season | |
 | `GET /constructors` | Constructors | `search`, `nationality`, `sort_by`, `order` |
 | `GET /constructors/{constructor_ref}` | One constructor | |
-| `GET /constructors/{constructor_ref}/career` | Races, wins, podiums, titles and every season | |
+| `GET /constructors/{constructor_ref}/career` | The same for a constructor | |
 | `GET /circuits` | Circuits | `search`, `country`, `sort_by`, `order` |
 | `GET /circuits/{circuit_ref}` | One circuit | |
 | `GET /filters` | Every nationality and country the three lists can filter by | |
@@ -32,6 +32,7 @@ http://localhost:8000/docs while the backend is running.
 | `GET /history/champions` | Both champions of every finished season, newest first | |
 | `GET /history/records/drivers` | Most titles, wins, podiums and races | |
 | `GET /history/records/constructors` | The same for constructors | |
+| `GET /history/trends` | Races, different winners, starts and finishes of every season, oldest first | |
 | `GET /schedule/next-race` | All sessions of the next race weekend, with start times | |
 | `GET /health/database` | Database status | |
 
@@ -46,6 +47,8 @@ http://localhost:8000/docs while the backend is running.
   were finished and not started from the pit lane.
 - Each record list has the best ten, and everyone who is level with tenth place. Equal
   numbers are in alphabetical order.
+- In a career, `poles` counts first places on the grid, `fastest_laps` begins in 2004, and
+  `points` is the sum of the official standings, see decision 56.
 - `search` ignores capitals and accents: `perez` finds "Pérez".
 - `sort_by` is `surname`, `nationality` or `date_of_birth` for drivers, `name` or
   `nationality` for constructors, and `name` or `country` for circuits. `order` is

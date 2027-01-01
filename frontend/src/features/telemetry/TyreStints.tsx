@@ -43,7 +43,7 @@ function TyreStints({ sessionKey, drivers }: TyreStintsProps) {
 
   return (
     <section className="section">
-      <h2 className="section__title">Tyres</h2>
+      <h2>Tyres</h2>
       <p className="section__text">
         Each part of a bar is one set of tyres, from lap 1 to lap {lastLap}. Where a bar
         is empty, the driver had stopped or OpenF1 has no data.

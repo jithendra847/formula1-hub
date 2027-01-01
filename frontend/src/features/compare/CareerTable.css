@@ -1,0 +1,20 @@
+.career-table {
+  margin-top: 24px;
+  table-layout: fixed;
+}
+
+.career-table td,
+.career-table th {
+  vertical-align: top;
+}
+
+.career-table__value {
+  display: block;
+  color: var(--color-cream);
+  font-weight: 600;
+}
+
+.career-table__detail {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}

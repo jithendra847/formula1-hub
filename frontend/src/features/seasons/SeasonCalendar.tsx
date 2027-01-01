@@ -2,6 +2,8 @@ import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { LoadError, Message } from '../../components/Message'
 import { formatShortDate, fullName } from '../../utils/format'
+import CircuitShape from '../circuits/CircuitShape'
+import { layoutOfRace } from '../circuits/findLayout'
 import { useSeasonRaces, useSeasonWinners } from './seasonQueries'
 
 function SeasonCalendar({ year }: { year: number }) {
@@ -29,6 +31,9 @@ function SeasonCalendar({ year }: { year: number }) {
               <time className="season-race__date" dateTime={race.race_date}>
                 {formatShortDate(race.race_date)}
               </time>
+              <CircuitShape
+                layoutId={layoutOfRace(race.circuit.circuit_ref, year, race.name)}
+              />
               <span>
                 <span className="season-race__name">{race.name}</span>
                 <span className="season-race__detail">

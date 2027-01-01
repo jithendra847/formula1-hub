@@ -51,7 +51,7 @@ function LapTimes({ sessionKey, drivers }: LapTimesProps) {
   return (
     <>
       <section className="section">
-        <h2 className="section__title">Two drivers, lap by lap</h2>
+        <h2>Two drivers, lap by lap</h2>
         <p className="section__text">
           A lower line is faster. Laps more than 10% slower than the fastest one are left
           out, such as pit stops and laps behind the safety car.
@@ -76,7 +76,7 @@ function LapTimes({ sessionKey, drivers }: LapTimesProps) {
       </section>
 
       <section className="section">
-        <h2 className="section__title">Fastest laps</h2>
+        <h2>Fastest laps</h2>
         <p className="section__text">
           The best lap of each driver. OpenF1 also counts laps that were deleted for
           leaving the track, so a time can be faster than in the result.

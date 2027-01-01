@@ -319,7 +319,8 @@ different user. The password is never in the SQL file, because that file is in G
 ## 51. A strict list of what the browser may load
 
 The Content-Security-Policy allows only our own scripts, and styles and fonts from Google
-Fonts. A script that someone manages to add to a page does not run. Style attributes stay
+Fonts. Texts may come from Wikipedia and pictures from Wikimedia, where its photos are. A
+script that someone manages to add to a page does not run. Style attributes stay
 allowed, because the chart library writes them. The list is in `frontend/vercel.json`, and
 `npm run preview` tests it before the website is online.
 
@@ -344,3 +345,103 @@ the first copy and for every update, and nobody online needs a user that can cha
 Neon sorts by character code, which puts "AFM" before "Adams" and "d'Ambrosio" after
 "Zorzi". The database is therefore created with ICU, a library that knows the alphabet of
 each language. The code stays the same.
+
+## 55. No photos, but a link to Wikipedia
+
+Our sources have no pictures. Photos of drivers belong to someone, and each free picture on
+Wikipedia has its own licence and author that we would have to show. The profiles and the
+circuit pages link to Wikipedia instead. The addresses were already in the database. Maps
+of the circuits came later, see decision 59, and photos with their licence, see decision 61.
+
+## 56. A pole position is the first place on the grid
+
+Qualifying results begin in 1994, but the starting grid is known since 1950. Whoever was
+fastest in qualifying can also get a penalty and start further back. So a pole counts for
+whoever started first. This gives the known numbers: Hamilton 104 until 2025, Schumacher
+68, Senna 65. In nine races until 1964 the source gives first place to two or three
+drivers, mostly because they shared the car. Each of them gets that pole.
+
+Fastest laps are in the source since 2004. The profile of an older driver says "Unknown"
+instead of 0.
+
+## 57. The comparison is chosen in two steps, from the lists that exist
+
+A menu with 886 drivers is hard to use on a phone. The page uses the same search and list
+as the Drivers page, first for one name and then for the other. The address holds both, so
+a comparison can be shared. It needs no new endpoint: it loads the two profiles.
+
+There is no chart of points, because a win gave 8 points in 1950 and gives 25 today. The
+charts show the place in the championship and the wins, which mean the same in every year.
+The table also says which part of all races was won, because careers were much shorter.
+
+## 58. The Trends tab loads the chart library, the rest of History does not
+
+Decision 34 keeps ECharts away from the History page. The trends are lines over 77 years,
+which CSS cannot draw. React's `lazy` loads the library only when that tab opens.
+
+## 59. Circuit maps are files, made from an open collection and real car positions
+
+The shapes come from [f1-circuits-svg](https://github.com/julesr0y/f1-circuits-svg), which
+may be used with a credit (CC BY 4.0). It has all 78 circuits in 160 layouts, with the years
+of each one, so a race of 1955 shows the Monza of 1955.
+
+A shape never changes, so it does not need the database or the API. `tools/build_circuit_maps.py`
+writes one small file per layout, and the website loads only the ones on the screen.
+
+The start line, the direction and the DRS zones come from the car positions of OpenF1. The
+script divides the fastest lap and the shape into 400 equal steps, tries each step as the
+start in both directions, and keeps the best match. The start line that the collection has
+itself was up to 317 metres away from the real one.
+
+What we do not know is left out: circuits that were last used before 2023 are only a shape,
+and DRS zones exist from 2023 to 2025, because the rules of 2026 ended DRS. There are no
+turn numbers: MultiViewer has them, but without a licence that says we may use them.
+
+## 60. Texts: our own sentences, and introductions from Wikipedia
+
+A website with only tables says little to somebody who is new to Formula 1. There are three
+kinds of text, each made in the simplest way that stays true:
+
+- **Sentences from our own numbers**, such as who won a season and how close it was.
+  `seasonText.ts` and `careerStory.ts` build them, so they are right after every import.
+- **Introductions of drivers, teams, circuits, seasons and races** come from Wikipedia. The
+  browser of the visitor loads them directly, so they need no import, no table and no new
+  endpoint. The licence (CC BY-SA 4.0) asks for a credit, which is below each text. If
+  Wikipedia does not answer, only the link is left.
+- **Written by us**: the story of Formula 1, the explanations and the text on the homepage.
+
+Results in the story were compared with our database. The rest was checked with
+[the rule changes of F1's history](https://www.formula1.com/en/latest/article/the-key-regulation-changes-in-f1-history-and-the-teams-that-nailed-them.2iq8c5E6S1HOffT5PBLl6i),
+[the guide to the rules of 2026](https://www.formula1.com/en/latest/article/the-beginners-guide-to-the-2026-regulations.6j0tS0hrHG2T01tpmK6XYz),
+[qualifying in 2026](https://www.the-race.com/formula-1/how-does-f1-qualifying-work-2026/),
+[the sprint](https://www.planetf1.com/news/f1-sprint-format-rules-explained),
+[the tyres](https://www.planetf1.com/features/f1-tyres-compounds-rules-explained),
+[the flags](https://www.formula1.com/en/latest/article/the-beginners-guide-to-f1-flags.T5DqOqbWI6S4Va8Y5yMld),
+[refuelling](https://www.motorsport.com/f1/news/why-was-refuelling-banned-in-f1/10555079/),
+[the youngest champion](https://www.aljazeera.com/amp/sports/2026/11/2/kimi-antonelli-becomes-formula-ones-youngest-world-champion-in-mexico-city)
+and the Wikipedia articles about the people and cars.
+
+## 61. Photos of drivers from Wikipedia, with the photographer
+
+This replaces the first half of decision 55. Wikipedia can name the photographer and the
+licence of each photo, so the website shows both below it. Like the texts, the photos are
+loaded by the browser and are not stored by us. Only photos that are free to use are asked for.
+
+The main picture of an article is not always the driver. All 878 articles were checked: 562
+have a free picture, and the ones with only a car or other people were all wide. So wide
+pictures are left out, which leaves 433 drivers with a photo. Of the 36 champions only Mike
+Hawthorn has none.
+
+## 62. GitHub runs the import every Monday
+
+The website must get new results while our computer is off. Render's free server sleeps
+without visitors, so it cannot keep a timetable. GitHub can start a job at a fixed time, is
+free for public repositories and already has the code.
+
+The job runs the same command as on our computer, `python -m app.importer`, only with the
+address of the online database. That address is a secret on GitHub, and the job has no right
+to change the repository. It imports the whole newest season each time, so a result that was
+corrected later is also corrected on the website. Only pit stops are not read again.
+
+Monday is late enough for a race on Sunday evening in America. Neon now gets new results
+before our own database does, so an old copy must not be written over it.

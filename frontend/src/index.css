@@ -23,8 +23,20 @@
   --font-body: 'Instrument Sans', sans-serif;
   --font-mono: 'Spline Sans Mono', monospace;
 
+  /* The text sizes. Text without a size of its own has the body size, 16px. */
+  --text-small: 14px;
+  --text-body: 16px;
+  --text-subheading: 22px;
+  --text-heading: 28px;
+  --text-title: clamp(40px, 5vw, 64px);
+  --text-hero: clamp(56px, 7vw, 96px);
+
   --radius-card: 16px;
   --radius-pill: 999px;
+
+  --page-padding: 48px; /* the space left and right of every page */
+  --menu-height: 82px;
+  --control-height: 44px; /* buttons and fields, large enough to tap */
 
   font-family: var(--font-body);
   color: var(--color-text);
@@ -46,7 +58,7 @@
 
 html {
   min-width: 320px;
-  scroll-padding-top: 100px; /* the height of the menu */
+  scroll-padding-top: calc(var(--menu-height) + 16px);
 }
 
 body {
@@ -72,9 +84,34 @@ a {
   text-decoration: none;
 }
 
+/* Everything you can click changes softly when the mouse is on it. */
+a,
+button,
+input,
+select {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
 #root {
   min-height: 100vh;
   width: 100%;
+}
+
+/* From here down the menu has two rows and does not stay on screen. */
+@media (max-width: 1270px) {
+  :root {
+    --menu-height: 0px;
+  }
+}
+
+@media (max-width: 650px) {
+  :root {
+    --page-padding: 20px;
+  }
 }
 
 /* ========================================
@@ -83,18 +120,28 @@ a {
 
 h1,
 h2,
-h3,
-h4,
-p {
-  margin-top: 0;
-}
-
-h1,
-h2,
-h3,
-h4 {
+h3 {
+  margin: 0;
+  color: var(--color-cream);
   font-family: var(--font-display);
   font-weight: 400;
+}
+
+h1 {
+  font-size: var(--text-title);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--text-heading);
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: var(--text-subheading);
+  line-height: 1.3;
 }
 
 p {

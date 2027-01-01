@@ -9,20 +9,21 @@
 }
 
 .primary-navigation__container {
-  max-width: 1600px;
+  max-width: 1500px;
   min-height: 82px;
   margin: 0 auto;
-  padding: 16px 32px;
+  padding: 14px var(--page-padding);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
 }
 
 .primary-navigation__brand {
   flex-shrink: 0;
   font-family: var(--font-display);
-  font-size: 25px;
+  font-size: var(--text-heading);
+  line-height: 1;
   letter-spacing: -1px;
 }
 
@@ -31,6 +32,7 @@
 }
 
 .primary-navigation__links {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -47,12 +49,12 @@
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: 6px;
+  height: var(--control-height);
+  padding: 0 10px;
   border-radius: var(--radius-pill);
   color: var(--color-text-muted);
-  font-size: 13px;
-  transition: color 180ms ease, background 180ms ease;
+  font-size: var(--text-small);
 }
 
 /* React Router adds "active" to the link of the open page. */
@@ -73,7 +75,7 @@
   gap: 9px;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--text-small);
   letter-spacing: 1.5px;
 }
 
@@ -85,7 +87,7 @@
 }
 
 /* Between these widths there is no room for the season next to the search box. */
-@media (min-width: 1270px) and (max-width: 1410px) {
+@media (min-width: 1270px) and (max-width: 1430px) {
   .primary-navigation__season-indicator {
     display: none;
   }
@@ -101,18 +103,16 @@
     flex-wrap: wrap;
   }
 
+  /* The text of the first link starts below the logo. */
   .primary-navigation__links {
     order: 3;
-    width: 100%;
+    width: calc(100% + 14px);
+    margin-left: -14px;
   }
 }
 
 /* Without the icons all links fit on a tablet, and more of them on a phone. */
 @media (max-width: 1000px) {
-  .primary-navigation__link {
-    padding-inline: 10px;
-  }
-
   .primary-navigation__link svg {
     display: none;
   }
@@ -129,7 +129,6 @@
 
 @media (max-width: 600px) {
   .primary-navigation__container {
-    padding: 14px 16px;
     gap: 12px;
   }
 

@@ -12,12 +12,14 @@ configure({ asyncUtilTimeout: 4000 })
 // Opens a page of the website with a fake API. `answers` holds the data for each
 // API path. Any other path answers with 404, as the real API does.
 // Lists with several pages are written as { data, pagination }.
+// Circuit maps are files of the website, so they have no "data" around them.
 export function renderPage(address: string, answers: Record<string, unknown>) {
   vi.stubGlobal('fetch', async (url: string) => {
     const data = answers[url.replace('/api/v1', '')]
     if (data === undefined) return new Response('', { status: 404 })
     const isListPage = typeof data === 'object' && data !== null && 'pagination' in data
-    return Response.json(isListPage ? data : { data })
+    const isWhole = isListPage || url.startsWith('/circuit-maps/')
+    return Response.json(isWhole ? data : { data })
   })
   vi.stubGlobal('scrollTo', () => {}) // the test browser has no scrolling
 

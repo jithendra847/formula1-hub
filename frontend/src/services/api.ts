@@ -1,20 +1,20 @@
 import { keepPreviousData, QueryClient, useQuery } from '@tanstack/react-query'
-import type { ListPage } from '../types/f1'
+import type { CircuitMapData, ListPage } from '../types/f1'
 
 // During development, Vite forwards /api to FastAPI. See vite.config.ts.
 const API_URL = '/api/v1'
 
-async function getJson(path: string) {
-  const response = await fetch(API_URL + path)
+export async function getJson(address: string) {
+  const response = await fetch(address)
   if (!response.ok) {
-    throw new Error(`${path} failed with status ${response.status}`)
+    throw new Error(`${address} failed with status ${response.status}`)
   }
   return response.json()
 }
 
 // Every FastAPI response has the useful part under "data".
 async function getData<T>(path: string): Promise<T> {
-  const body = await getJson(path)
+  const body = await getJson(API_URL + path)
   return body.data
 }
 
@@ -33,9 +33,20 @@ export function usePage<T>(path: string, options: string) {
 
   return useQuery({
     queryKey: [address],
-    queryFn: (): Promise<ListPage<T>> => getJson(address),
+    queryFn: (): Promise<ListPage<T>> => getJson(API_URL + address),
     // Keep showing the old list until the new one has arrived.
     placeholderData: keepPreviousData,
+  })
+}
+
+// Loads the drawing of a circuit. It is a file of this website, not of the API.
+export function useCircuitMap(layoutId?: string) {
+  const address = `/circuit-maps/${layoutId}.json`
+
+  return useQuery({
+    queryKey: [address],
+    queryFn: (): Promise<CircuitMapData> => getJson(address),
+    enabled: layoutId !== undefined,
   })
 }
 

@@ -14,7 +14,7 @@
   border-radius: 4px;
   color: var(--color-cream);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--text-small);
 }
 
 .tyre--soft,
@@ -53,7 +53,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
-  font-size: 14px;
+  font-size: var(--text-small);
 }
 
 .tyre-legend li {
@@ -82,12 +82,11 @@
 
 .tyre-row__name {
   color: var(--color-cream);
-  font-size: 15px;
 }
 
 .tyre-row__changes {
   color: var(--color-text-muted);
-  font-size: 13px;
+  font-size: var(--text-small);
 }
 
 .tyre-row__bar {

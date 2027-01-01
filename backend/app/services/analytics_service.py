@@ -1,5 +1,6 @@
 """Calculate the numbers behind the charts of one season."""
 
+from collections import defaultdict
 from decimal import Decimal
 
 from sqlalchemy import select
@@ -29,16 +30,21 @@ def get_season_analytics(
     ).all()
     results = load_results(database_session, RaceResult, year)
     sprints = load_results(database_session, SprintResult, year)
+    results_by_entry = group_by_entry(results, id_name)
+    sprints_by_entry = group_by_entry(sprints, id_name)
 
     entries = []
     for standing in standings:
         entry_id = getattr(standing, id_name)
-        own_results = [x for x in results if getattr(x, id_name) == entry_id]
-        own_sprints = [x for x in sprints if getattr(x, id_name) == entry_id]
+        own_results = results_by_entry[entry_id]
+        own_sprints = sprints_by_entry[entry_id]
 
         # A car that started from the pit lane has 0 as its place on the grid.
         finished = [
-            x for x in own_results if x.position_text.isdigit() and x.grid_position
+            x for x in own_results
+            if (x.position_text or "").isdigit()
+            and x.grid_position
+            and x.finishing_position is not None
         ]
 
         entries.append({
@@ -56,6 +62,13 @@ def get_season_analytics(
     return {"races": [race.name for race in races], "entries": entries}
 
 
+def group_by_entry(results: list, id_name: str) -> dict:
+    grouped = defaultdict(list)
+    for result in results:
+        grouped[getattr(result, id_name)].append(result)
+    return grouped
+
+
 def load_results(database_session: Session, model, year: int) -> list:
     """Return all race results or all sprint results of one season."""
 
@@ -67,10 +80,14 @@ def load_results(database_session: Session, model, year: int) -> list:
 def add_up_points(races: list[Race], results: list) -> list[Decimal]:
     """Return the total number of points after each race."""
 
+    points_by_race = defaultdict(Decimal)
+    for result in results:
+        points_by_race[result.race_id] += result.points
+
     total = Decimal(0)
     totals = []
     for race in races:
-        total += sum(x.points for x in results if x.race_id == race.id)
+        total += points_by_race[race.id]
         totals.append(total)
     return totals
 

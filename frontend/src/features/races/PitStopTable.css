@@ -12,11 +12,11 @@
   margin-left: 4px;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: var(--text-small);
 }
 
 .pit-stops-note {
   margin: 20px 0 0;
   color: var(--color-text-muted);
-  font-size: 14px;
+  font-size: var(--text-small);
 }

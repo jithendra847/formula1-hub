@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import '../../components/Button.css'
 import FactList from '../../components/FactList'
 import { useLatestYear } from '../races/raceQueries'
 import { useSeasonFacts } from '../seasons/useSeasonFacts'
@@ -41,7 +42,7 @@ function ChampionshipPanel() {
         </p>
       )}
 
-      <Link to="/seasons" className="championship-overview-panel__link">
+      <Link to="/seasons" className="button">
         <span>View season overview</span>
         <ArrowUpRight size={18} />
       </Link>

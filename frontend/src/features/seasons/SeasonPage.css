@@ -9,31 +9,35 @@
 }
 
 .season-race {
-  padding: 18px 16px;
+  padding: 14px 16px;
   display: grid;
-  grid-template-columns: 32px 72px 1.4fr 1fr 18px;
+  grid-template-columns: 32px 72px 72px 1.4fr 1fr 18px;
   align-items: center;
   gap: 20px;
-  transition: background 180ms ease;
 }
 
 .season-race:hover {
   background: var(--color-surface);
 }
 
-.season-race > svg {
+.season-race > svg:last-child {
   color: var(--color-text-muted);
 }
 
-.season-race:hover > svg {
+.season-race:hover > svg:last-child {
   color: var(--color-coral);
+}
+
+.season-race .circuit-shape {
+  width: 72px;
+  height: 52px;
 }
 
 .season-race__round,
 .season-race__date {
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: var(--text-small);
 }
 
 .season-race__name,
@@ -45,18 +49,17 @@
 .season-race__name {
   color: var(--color-cream);
   font-family: var(--font-display);
-  font-size: 19px;
+  font-size: var(--text-subheading);
 }
 
 .season-race__driver {
   color: var(--color-cream);
-  font-size: 15px;
 }
 
 .season-race__detail {
   margin-top: 3px;
   color: var(--color-text-muted);
-  font-size: 13px;
+  font-size: var(--text-small);
 }
 
 @media (max-width: 800px) {
@@ -76,13 +79,21 @@
     grid-row: 2;
   }
 
-  .season-race > svg {
+  .season-race > svg:last-child {
     grid-column: 3;
     grid-row: 1;
   }
 
+  /* The shape goes below the date, next to the winner. */
+  .season-race .circuit-shape {
+    width: 48px;
+    height: 40px;
+    grid-column: 1;
+    grid-row: 2;
+  }
+
   .season-race__date {
-    font-size: 13px;
+    font-size: var(--text-small);
   }
 
   .season-race__winner .season-race__detail {

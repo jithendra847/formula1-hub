@@ -1,8 +1,8 @@
-"""Find the champions and the all-time records since 1950."""
+"""Find the champions, the all-time records and the trends since 1950."""
 
 from collections import defaultdict
 
-from sqlalchemy import select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, joinedload
 
 from app.models import (
@@ -10,6 +10,7 @@ from app.models import (
     ConstructorStanding,
     Driver,
     DriverStanding,
+    Race,
     RaceResult,
     Season,
 )
@@ -92,6 +93,8 @@ def load_results(database_session: Session) -> list:
             RaceResult.constructor_id,
             RaceResult.position_text,
             RaceResult.laps_completed,
+            RaceResult.grid_position,
+            RaceResult.fastest_lap_rank,
         )
     ).all()
 
@@ -111,3 +114,30 @@ def get_best(kind: str, everyone: list, name: str) -> list[dict]:
     # Everyone who is level with tenth place is included too.
     tenth_count = ranking[9]["count"]
     return [entry for entry in ranking if entry["count"] >= tenth_count]
+
+
+def get_season_trends(database_session: Session) -> list:
+    """Return how many races, winners, starts and finishes every season had."""
+
+    has_won = RaceResult.position_text == "1"
+    has_finished = RaceResult.position_text.regexp_match("^[0-9]+$")
+    # A car that was withdrawn without completing a lap did not start.
+    has_started = or_(RaceResult.position_text != "W", RaceResult.laps_completed > 0)
+
+    rows = database_session.execute(
+        select(
+            Season.year,
+            func.count(RaceResult.race_id.distinct()).label("races"),
+            func.count(RaceResult.driver_id.distinct())
+            .filter(has_won)
+            .label("winners"),
+            func.count().label("starts"),
+            func.count().filter(has_finished).label("finishes"),
+        )
+        .join(RaceResult.race)
+        .join(Race.season)
+        .where(has_started)
+        .group_by(Season.year)
+        .order_by(Season.year)
+    )
+    return list(rows)

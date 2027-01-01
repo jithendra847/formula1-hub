@@ -1,6 +1,8 @@
 import NameList from '../../components/NameList'
 import { useLatestYear } from '../races/raceQueries'
 import { useSeasonRaces } from '../seasons/seasonQueries'
+import CircuitShape from './CircuitShape'
+import { layoutOfRace } from './findLayout'
 
 function SeasonCircuits({ year }: { year: number }) {
   const races = useSeasonRaces(year)
@@ -14,6 +16,11 @@ function SeasonCircuits({ year }: { year: number }) {
         address: `/circuits/${race.circuit.circuit_ref}`,
         name: race.circuit.name,
         detail: race.name,
+        picture: (
+          <CircuitShape
+            layoutId={layoutOfRace(race.circuit.circuit_ref, year, race.name)}
+          />
+        ),
       }))}
     />
   )

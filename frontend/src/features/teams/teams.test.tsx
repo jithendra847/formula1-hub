@@ -5,6 +5,8 @@ import { renderPage } from '../../test/renderPage'
 const lotus = { constructor_ref: 'team_lotus', name: 'Team Lotus', nationality: 'British' }
 const kuzma = { constructor_ref: 'kuzma', name: 'Kuzma', nationality: 'American' }
 const clark = { driver_ref: 'clark', forename: 'Jim', surname: 'Clark' }
+const andretti = { driver_ref: 'mario_andretti', forename: 'Mario', surname: 'Andretti' }
+const reutemann = { driver_ref: 'reutemann', forename: 'Carlos', surname: 'Reutemann' }
 
 const answers = {
   '/results?page_size=3': [{ id: 1, race: { id: 9, year: 1978 }, driver: clark, constructor: lotus }],
@@ -24,17 +26,28 @@ const answers = {
     races: 390,
     wins: 45,
     podiums: 114,
+    poles: 102,
+    fastest_laps: 0,
+    points: 995,
     championship_years: [1978],
     seasons: [
       { year: 1979, position_text: '4', points: 39, wins: 0, constructor: lotus },
       { year: 1978, position_text: '1', points: 86, wins: 8, constructor: lotus },
     ],
   },
+  '/results?constructor=team_lotus&year=1979&page_size=100': [
+    { id: 4, driver: andretti },
+    { id: 3, driver: reutemann },
+    { id: 2, driver: andretti },
+  ],
   '/constructors/kuzma': kuzma,
   '/constructors/kuzma/career': {
     races: 10,
     wins: 1,
     podiums: 3,
+    poles: 1,
+    fastest_laps: 0,
+    points: 0,
     championship_years: [],
     seasons: [],
   },
@@ -73,6 +86,16 @@ test('a profile shows the totals and every season', async () => {
   expect(screen.getByRole('link', { name: '1978' }).getAttribute('href')).toBe(
     '/seasons/1978?view=constructors',
   )
+})
+
+test('a profile lists each driver of the latest season once', async () => {
+  renderPage('/teams/team_lotus', answers)
+
+  expect(await screen.findByRole('heading', { name: 'Drivers in 19792' })).toBeTruthy()
+  expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual([
+    'Mario Andretti',
+    'Carlos Reutemann',
+  ])
 })
 
 test('explains why a team has no seasons', async () => {

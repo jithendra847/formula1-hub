@@ -168,3 +168,17 @@ test('an address for a missing part shows the race result', async () => {
   expect(await screen.findByRole('table')).toBeTruthy()
   expect(rowTexts()[0]).toBe('Pos.DriverGridLapsTime or statusPoints')
 })
+
+test('the map shows the DRS zones of the year of the race', async () => {
+  const map = {
+    viewBox: '0 0 500 500',
+    path: 'M0 0L100 0L100 100Z',
+    start: { x: 50, y: 0, angle: 0 },
+    drs: { 2024: ['M10 0L40 0'], 2025: ['M10 0L45 0', 'M100 20L100 80'] },
+  }
+  renderPage('/races/7', { ...onlyRace, '/circuit-maps/interlagos-2.json': map })
+
+  const drawing = await screen.findByRole('img', { name: 'Map of Autódromo José Carlos Pace' })
+  expect(drawing.querySelectorAll('.circuit-map__drs')).toHaveLength(1)
+  expect(screen.getByText('DRS zone in 2024')).toBeTruthy()
+})

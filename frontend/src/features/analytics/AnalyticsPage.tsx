@@ -43,6 +43,9 @@ function AnalyticsPage() {
         view={view}
       >
         <Link to={`/seasons/${year}?view=${view}`}>Standings and calendar</Link>
+        <Link to={`/compare?view=${view}`}>
+          Compare two {view === 'drivers' ? 'drivers' : 'teams'}
+        </Link>
       </SeasonHeader>
       <Tabs label="Championship" tabs={tabs} openView={view} />
       <SeasonCharts year={year} championship={view} />

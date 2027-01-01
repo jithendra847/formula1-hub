@@ -1,7 +1,7 @@
 .messages-note {
   margin: 20px 0;
   color: var(--color-text-muted);
-  font-size: 14px;
+  font-size: var(--text-small);
 }
 
 .messages__important {

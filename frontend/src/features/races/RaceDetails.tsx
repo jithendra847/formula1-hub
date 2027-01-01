@@ -1,4 +1,5 @@
 import { useSearchParams } from 'react-router-dom'
+import Explained from '../../components/Explained'
 import { LoadError, Message } from '../../components/Message'
 import Tabs, { type Tab } from '../../components/Tabs'
 import type { RaceResult } from '../../types/f1'
@@ -41,10 +42,35 @@ function RaceDetails({ raceId, results }: RaceDetailsProps) {
       {view === 'race' && results.length === 0 && (
         <Message title="There are no results for this race yet." />
       )}
-      {view === 'qualifying' && <QualifyingTable results={qualifying.data} />}
-      {view === 'sprint' && <RaceResultsTable results={sprint.data} />}
+      {view === 'qualifying' && (
+        <>
+          <Explained title="How qualifying works">
+            The fastest lap decides who starts in front. Since 2006 there are three parts:
+            the slowest drivers are out after Q1 and after Q2, and the last ten fight for
+            first place in Q3. That place is called pole position.
+          </Explained>
+          <QualifyingTable results={qualifying.data} />
+        </>
+      )}
+      {view === 'sprint' && (
+        <>
+          <Explained title="What is a sprint?">
+            A short race of about 100 kilometres on the day before the Grand Prix, without
+            a pit stop that the rules ask for. Since 2022 the first eight score points,
+            from 8 for the winner down to 1.
+          </Explained>
+          <RaceResultsTable results={sprint.data} />
+        </>
+      )}
       {view === 'pit-stops' && (
-        <PitStopTable results={results} pitStops={pitStops.data} />
+        <>
+          <Explained title="Why do drivers stop?">
+            To change tyres, which get slower with every lap. In a dry race a driver must
+            use at least two kinds of tyres, so at least one stop is needed. Adding fuel
+            has not been allowed since 2010.
+          </Explained>
+          <PitStopTable results={results} pitStops={pitStops.data} />
+        </>
       )}
     </>
   )

@@ -9,22 +9,11 @@
 .page-header__label {
   margin: 0 0 18px;
   color: var(--color-coral);
-  font-size: 15px;
-}
-
-.page-header__title {
-  margin: 0;
-  color: var(--color-cream);
-  font-size: clamp(44px, 6vw, 84px);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
 }
 
 .page-header__text {
   margin: 24px 0 0;
   color: var(--color-text-muted);
-  font-size: 15px;
 }
 
 .page-header__text a {
@@ -34,6 +23,32 @@
 
 .page-header__text a:hover {
   color: var(--color-coral);
+}
+
+.page-header__story {
+  display: flow-root; /* stays next to a photo with all its lines */
+  max-width: 600px;
+  margin: 24px 0 0;
+}
+
+.page-header__picture {
+  margin-top: 28px;
+}
+
+.page-header__picture figure {
+  margin: 0;
+}
+
+/* The page goes on below a header with a picture, so it must not become too high:
+   the facts are next to each other and the picture is low. */
+.fact-list:has(+ .page-header__picture) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  column-gap: 32px;
+}
+
+.page-header__picture figure svg {
+  max-height: 200px;
 }
 
 @media (max-width: 800px) {

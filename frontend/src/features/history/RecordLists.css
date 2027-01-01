@@ -2,7 +2,6 @@
   max-width: 680px;
   margin: 32px 0 0;
   color: var(--color-text-muted);
-  font-size: 15px;
   line-height: 1.5;
 }
 
@@ -14,15 +13,9 @@
 }
 
 .record-list {
-  margin: 0;
+  margin: 12px 0 0;
   padding: 0;
   list-style: none;
-}
-
-.record-list__title {
-  margin: 0 0 12px;
-  color: var(--color-cream);
-  font-size: 28px;
 }
 
 /* The bar lies below the name and the number. */
@@ -41,10 +34,11 @@
 
 .record__place {
   color: var(--color-text-muted);
-  font-size: 14px;
+  font-size: var(--text-small);
 }
 
 .record__name {
+  padding: 2px 0;
   color: var(--color-cream);
   font-weight: 600;
 }

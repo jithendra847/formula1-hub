@@ -11,7 +11,7 @@ type RecordListProps = {
 function RecordList({ title, records }: RecordListProps) {
   return (
     <section>
-      <h2 className="record-list__title">{title}</h2>
+      <h2>{title}</h2>
 
       <ol className="record-list">
         {records.map(({ driver, constructor: team, count }) => {

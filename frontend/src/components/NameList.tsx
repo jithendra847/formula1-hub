@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Message } from './Message'
 import './NameList.css'
@@ -6,6 +7,7 @@ export type NameListItem = {
   address: string
   name: string
   detail: string | null
+  picture?: ReactNode
 }
 
 type NameListProps = {
@@ -14,11 +16,11 @@ type NameListProps = {
   items: NameListItem[]
 }
 
-// Names in columns. Each one opens the page of that driver or team.
+// Names in columns. Each one opens a page, for example of a driver.
 function NameList({ title, count, items }: NameListProps) {
   return (
     <section className="name-list">
-      <h2 className="name-list__title">
+      <h2>
         {title}
         <span className="name-list__count">{count}</span>
       </h2>
@@ -33,8 +35,11 @@ function NameList({ title, count, items }: NameListProps) {
         {items.map((item) => (
           <li key={item.address}>
             <Link to={item.address} className="name-list__link">
-              <span className="name-list__name">{item.name}</span>
-              <span className="name-list__detail">{item.detail}</span>
+              {item.picture}
+              <span>
+                <span className="name-list__name">{item.name}</span>
+                <span className="name-list__detail">{item.detail}</span>
+              </span>
             </Link>
           </li>
         ))}

@@ -1,4 +1,5 @@
 import { useParams, useSearchParams } from 'react-router-dom'
+import Explained from '../../components/Explained'
 import { Message } from '../../components/Message'
 import Page from '../../components/Page'
 import Tabs from '../../components/Tabs'
@@ -43,7 +44,13 @@ function TelemetryPage() {
       <Tabs label="Session details" tabs={tabs} openView={view} />
       {view === 'laps' && <LapTimes sessionKey={sessionKey} drivers={sortedDrivers} />}
       {view === 'tyres' && (
-        <TyreStints sessionKey={sessionKey} drivers={sortedDrivers} />
+        <>
+          <Explained title="Which tyres are there?">
+            Soft tyres are the fastest but wear out first, hard tyres last the longest, and
+            medium is in between. Intermediate is for a damp track and wet for heavy rain.
+          </Explained>
+          <TyreStints sessionKey={sessionKey} drivers={sortedDrivers} />
+        </>
       )}
     </Page>
   )

@@ -1,17 +1,11 @@
 .page {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 48px;
+  padding: 0 var(--page-padding);
 }
 
 .page__footer {
   margin-top: 72px;
   padding: 28px 0;
   border-top: 1px solid var(--color-border);
-}
-
-@media (max-width: 650px) {
-  .page {
-    padding: 0 20px;
-  }
 }

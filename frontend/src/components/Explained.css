@@ -1,0 +1,13 @@
+.explained {
+  margin: 32px 0;
+  padding: 20px 24px;
+  border-left: 2px solid var(--color-coral);
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  background: var(--color-surface);
+}
+
+.explained p {
+  max-width: 760px;
+  margin: 8px 0 0;
+  color: var(--color-text-muted);
+}

@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import About from '../../components/About'
 import BackLink from '../../components/BackLink'
 import '../../components/DataTable.css'
 import type { Fact } from '../../components/FactList'
@@ -8,7 +9,9 @@ import PageHeader from '../../components/PageHeader'
 import ProblemPage from '../../components/ProblemPage'
 import { fullName } from '../../utils/format'
 import DriverAndTeam from '../races/DriverAndTeam'
+import CircuitMap from './CircuitMap'
 import { useCircuit, useCircuitWinners } from './circuitQueries'
+import { newestLayout } from './findLayout'
 import { mostWins } from './mostWins'
 
 function CircuitPage() {
@@ -21,7 +24,7 @@ function CircuitPage() {
   }
   if (circuit.isError || winners.isError) return <ProblemPage />
 
-  const { name, location, country } = circuit.data
+  const { name, location, country, circuit_url } = circuit.data
   // In the 1950s two drivers could share the winning car, which gives one race
   // two winners. This list has every race once.
   const races = winners.data.filter(
@@ -43,7 +46,10 @@ function CircuitPage() {
 
       <PageHeader label={country ?? 'Formula 1 circuit'} title={name} facts={facts}>
         <p className="page-header__text">{location}</p>
+        {circuit_url && <About address={circuit_url} />}
       </PageHeader>
+
+      <CircuitMap layoutId={newestLayout(circuitRef)?.id} name={name} />
 
       {races.length === 0 ? (
         <Message title="No race has been held at this circuit yet." />

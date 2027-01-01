@@ -1,10 +1,11 @@
-// The shapes of the data that FastAPI returns.
+// The shapes of the data that this website loads.
 
 export type Championship = 'drivers' | 'constructors'
 
 export type Season = {
   id: number
   year: number
+  season_url: string | null
 }
 
 export type Driver = {
@@ -16,6 +17,8 @@ export type Driver = {
 export type DriverDetails = Driver & {
   nationality: string | null
   date_of_birth: string | null
+  permanent_number: number | null
+  profile_url: string | null
 }
 
 export type Constructor = {
@@ -25,6 +28,7 @@ export type Constructor = {
 
 export type ConstructorDetails = Constructor & {
   nationality: string | null
+  profile_url: string | null
 }
 
 export type Circuit = {
@@ -34,12 +38,27 @@ export type Circuit = {
   country: string | null
 }
 
+export type CircuitDetails = Circuit & {
+  circuit_url: string | null
+}
+
+// The drawing of a circuit, made by tools/build_circuit_maps.py.
+// Only layouts that were used since 2023 have a start line.
+export type CircuitMapData = {
+  viewBox: string
+  path: string
+  start?: { x: number; y: number; angle: number }
+  // The DRS zones of a year. Each one is a part of the track.
+  drs?: Record<string, string[]>
+}
+
 export type Race = {
   id: number
   year: number
   round: number
   name: string
   race_date: string
+  race_url: string | null
   circuit: Circuit
 }
 
@@ -149,8 +168,18 @@ export type Records = {
   races: RecordEntry[]
 }
 
+// One season in numbers. Finishes are cars with a place in the result.
+export type SeasonTrend = {
+  year: number
+  races: number
+  winners: number
+  starts: number
+  finishes: number
+}
+
 export type CareerSeason = {
   year: number
+  position: number | null
   position_text: string
   points: number
   wins: number
@@ -162,6 +191,9 @@ export type Career = {
   races: number
   wins: number
   podiums: number
+  poles: number
+  fastest_laps: number
+  points: number
   championship_years: number[]
   seasons: CareerSeason[]
 }

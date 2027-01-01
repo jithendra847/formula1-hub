@@ -23,7 +23,7 @@ function SeasonNow() {
         <p className="season-now__label">
           Latest race, {formatDate(race.race_date)}
         </p>
-        <h2 className="season-now__title">{race.name}</h2>
+        <h2>{race.name}</h2>
         <RaceResultsTable results={podium.data} />
         <Link to={`/races/${race.id}`} className="season-now__link">
           Full race results
@@ -33,7 +33,7 @@ function SeasonNow() {
 
       <div>
         <p className="season-now__label">Drivers’ championship</p>
-        <h2 className="season-now__title">{race.year} standings</h2>
+        <h2>{race.year} standings</h2>
         <StandingsTable year={race.year} championship="drivers" limit={3} />
         <Link
           to={`/seasons/${race.year}?view=drivers`}

@@ -1,13 +1,13 @@
 # Deployment
 
-How to put F1 Hub online with three free services.
+How to put F1 Hub online with free services.
 
 ```mermaid
 flowchart LR
     visitor[Visitor] --> vercel[Vercel: website]
     vercel -- /api --> render[Render: FastAPI]
     render -- can only read --> neon[(Neon: PostgreSQL)]
-    computer[Your computer] -- copies the data --> neon
+    github[GitHub: import every Monday] -- new results --> neon
 ```
 
 | Service | Runs | Settings |
@@ -15,6 +15,7 @@ flowchart LR
 | [Neon](https://neon.com) | The database | None in the project |
 | [Render](https://render.com) | The backend | `render.yaml` |
 | [Vercel](https://vercel.com) | The website | `frontend/vercel.json` |
+| [GitHub](https://github.com) | The weekly import | `.github/workflows/update-data.yml` |
 
 Do the steps in this order. First push your newest code to GitHub, because Render and
 Vercel read it from there. Never write an address with a password in a file of the project.
@@ -101,17 +102,81 @@ curl.exe -s -o NUL -w "%{http_code}\n" "https://YOUR-ADDRESS.vercel.app/api/v1/h
 
 ## Update the data
 
-Your own database stays the original, and Neon has a copy. After a race:
+GitHub does this by itself. Every Monday at 6:17 UTC (11:47 in India) it runs the import of
+the newest season and saves the results directly on Neon. Your computer can be off. The
+settings are in `.github/workflows/update-data.yml`.
 
-1. Import the newest results as described in the [README](../README.md#import-f1-data).
-2. Run the first and the last block of step 2 again. For the address from Neon, choose the
-   database `f1_hub` in the **Connect** window.
+### Switch it on, once
+
+1. Push the file to GitHub.
+2. Copy the address of the database. This command shows nothing, because the address
+   contains the password:
+
+```powershell
+cd D:\formula1-hub
+(Get-Content .env.local | Select-String '^DATABASE_URL_UNPOOLED=').Line.Split('"')[1] | Set-Clipboard
+```
+
+3. On GitHub, open the repository, then **Settings > Secrets and variables > Actions > New
+   repository secret**. Name: `NEON_DATABASE_URL`. Secret: paste the address.
+4. Test it: **Actions > Update F1 data > Run workflow**. A green tick means that it worked.
+
+### Good to know about the update
+
+- If an import fails, the parts that are missing keep their old data. The **Actions** tab shows
+  what went wrong, and you can start it again there.
+- GitHub pauses the weekly run when nothing was pushed for 60 days, for example in the winter.
+  Open **Actions > Update F1 data** and click **Enable workflow**.
+- If the password of the Neon database changes, change the secret too.
+- Your own database is not updated. Import the newest results there as described in the
+  [README](../README.md#import-f1-data).
+
+### Copy your own database to Neon
+
+This is only needed after a migration, or when you imported older seasons again. **Import the
+newest results into your own database first**, because the copy replaces everything on Neon.
+The address comes from `.env.local`, which Neon's command line tool writes. Without that
+file, copy it from the **Connect** window.
+
+```powershell
+cd D:\formula1-hub
+$pg = "C:\Program Files\PostgreSQL\19\bin"
+$neon = (Get-Content .env.local | Select-String '^DATABASE_URL_UNPOOLED=').Line.Split('"')[1]
+& "$pg\pg_dump.exe" -U postgres -Fc -f "$env:TEMP\f1_hub.dump" f1_hub
+& "$pg\pg_restore.exe" --clean --if-exists --single-transaction --no-owner --no-privileges -d $neon "$env:TEMP\f1_hub.dump"
+```
 
 The copy replaces everything at once, so visitors see either the old or the new data. The
 user for the website keeps its rights. New tables from a migration arrive the same way.
 
+## Backup
+
+The data exists three times: in your own PostgreSQL, on Neon, and in the file that
+`pg_dump` writes. Make a file that you keep after each race and before each migration. It
+is less than 1 MB. Store it on another disk or in your cloud storage, not in the project:
+
+```powershell
+$pg = "C:\Program Files\PostgreSQL\19\bin"
+& "$pg\pg_dump.exe" -U postgres -Fc -f "$HOME\Documents\f1_hub_$(Get-Date -Format yyyy-MM-dd).dump" f1_hub
+```
+
+A backup only helps if it can be read again. This loads a file into a new database, so
+nothing is overwritten. Write the name of your file at the end:
+
+```powershell
+& "$pg\createdb.exe" -U postgres f1_hub_restored
+& "$pg\pg_restore.exe" -U postgres -d f1_hub_restored "$HOME\Documents\f1_hub_2026-12-31.dump"
+```
+
+To use it, change the name of the database in `.env`. If every copy is lost, the import in
+the [README](../README.md#import-f1-data) brings all data back in about an hour and a half.
+
 ## Good to know
 
+- `.env` has the address of your own database, and `.env.local` the addresses on Neon. Both
+  stay on your computer. `neon.ts` makes sure that `neon deploy` only writes to `.env.local`.
+- If the website shows no data, open `/api/v1/health/database` first. `503` means that the
+  backend runs but cannot reach Neon, so check `DATABASE_URL` on Render.
 - Each push to `main` updates the website, and the backend when something in `backend`
   changed.
 - Render's free server sleeps after 15 minutes without visitors and needs about a minute

@@ -46,6 +46,14 @@ export const routes: RouteObject[] = [
         hydrateFallbackElement: <Message title="Loading the charts…" />,
       },
       {
+        path: '/compare',
+        lazy: async () => {
+          const file = await import('../features/compare/ComparePage')
+          return { Component: file.default }
+        },
+        hydrateFallbackElement: <Message title="Loading the charts…" />,
+      },
+      {
         path: '/telemetry',
         element: (
           <SessionListPage

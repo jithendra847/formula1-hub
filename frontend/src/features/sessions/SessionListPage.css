@@ -19,7 +19,7 @@
 .weekend__date {
   color: var(--color-text-muted);
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: var(--text-small);
 }
 
 .weekend__name,
@@ -30,13 +30,13 @@
 .weekend__name {
   color: var(--color-cream);
   font-family: var(--font-display);
-  font-size: 19px;
+  font-size: var(--text-subheading);
 }
 
 .weekend__place {
   margin-top: 3px;
   color: var(--color-text-muted);
-  font-size: 13px;
+  font-size: var(--text-small);
 }
 
 .weekend__sessions {
@@ -45,17 +45,9 @@
   gap: 8px;
 }
 
-.weekend__sessions a {
-  padding: 8px 14px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  color: var(--color-cream);
-  font-size: 14px;
-  transition: border-color 180ms ease;
-}
-
-.weekend__sessions a:hover {
-  border-color: var(--color-coral);
+.weekend__sessions .button {
+  padding: 0 14px;
+  font-size: var(--text-small);
 }
 
 @media (max-width: 800px) {

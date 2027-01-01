@@ -1,7 +1,7 @@
 .season-now {
   max-width: 1500px;
   margin: 0 auto;
-  padding: 100px 48px 0;
+  padding: 100px var(--page-padding) 0;
   display: grid;
   grid-template-columns: 1.25fr 1fr;
   gap: 72px;
@@ -10,14 +10,10 @@
 .season-now__label {
   margin: 0 0 12px;
   color: var(--color-coral);
-  font-size: 15px;
 }
 
-.season-now__title {
-  margin: 0 0 24px;
-  color: var(--color-cream);
-  font-size: 34px;
-  line-height: 1.15;
+.season-now h2 {
+  margin-bottom: 24px;
 }
 
 .season-now__link {
@@ -26,7 +22,10 @@
   align-items: center;
   gap: 8px;
   color: var(--color-text-muted);
-  font-size: 15px;
+}
+
+.season-now__link svg {
+  flex-shrink: 0;
 }
 
 .season-now__link:hover {
@@ -42,6 +41,6 @@
 
 @media (max-width: 650px) {
   .season-now {
-    padding: 72px 22px 0;
+    padding-top: 72px;
   }
 }

@@ -17,5 +17,8 @@ class CareerRead(SchemaBase):
     races: int
     wins: int
     podiums: int
+    poles: int  # started from the first place on the grid
+    fastest_laps: int  # the source has them since 2004
+    points: float  # the sum of the official standings
     championship_years: list[int]
     seasons: list[CareerSeasonRead]

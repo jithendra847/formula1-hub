@@ -15,7 +15,7 @@ older ones that forward the request to a provider. The goal is that pages read
 from PostgreSQL, and only an import job calls the providers.
 
 Online, Vercel serves the website and forwards `/api` to FastAPI on Render, which reads
-from PostgreSQL on Neon. See [Deployment](DEPLOYMENT.md).
+from PostgreSQL on Neon. GitHub runs the importer every Monday. See [Deployment](DEPLOYMENT.md).
 
 ## Backend (`backend/`)
 
@@ -99,33 +99,46 @@ flowchart LR
 |---|---|
 | `main.tsx`, `App.tsx` | Start the app |
 | `app/router.tsx` | Maps URLs to pages |
-| `services/api.ts` | `useData()` loads data and `usePage()` one page of a long list. Only this file calls FastAPI |
-| `types/f1.ts`, `types/openf1.ts` | The shapes of the data FastAPI returns |
+| `services/api.ts` | `useData()` loads data and `usePage()` one page of a long list. `useCircuitMap()` loads the drawing of a circuit |
+| `services/wikipedia.ts` | `useIntroduction()` and `usePhoto()` load a text or a photo directly from Wikipedia. Everything else comes from our own API |
+| `types/f1.ts`, `types/openf1.ts` | The shapes of the data that is loaded |
 | `services/filterQueries.ts` | The nationalities and countries for the filters of the lists |
 | `utils/format.ts` | Turns names, dates and positions into text |
 | `utils/useChangeAddress.ts` | Changes the search, filter or order in the address of a list |
 | `utils/usePageTitle.ts` | Sets the name of the page in the browser tab |
 | `utils/isSameWeekend.ts` | Connects a race with its OpenF1 sessions |
-| `components/` | Parts shared by pages: header, facts, tabs, search, filters, name list, table style, messages, layout. `ProblemPage` is for unknown and broken pages |
-| `features/home/` | Homepage: championship panel, latest race and standings |
-| `features/seasons/` | Season page: header, calendar and standings |
+| `components/` | Parts shared by pages: header, facts, tabs, search, filters, name list, table style, messages, layout. `About` is the text from Wikipedia, `Explained` a short explanation for beginners. `ProblemPage` is for unknown and broken pages |
+| `features/home/` | Homepage: championship panel, latest race and standings, and what Formula 1 is |
+| `features/seasons/` | Season page: header, calendar and standings. `seasonText.ts` tells how the season was won |
 | `features/races/` | Race page: results, qualifying, sprint and pit stops |
-| `features/drivers/` | Driver list with search, and a profile for each driver |
-| `features/teams/` | The same for constructors, which the website calls teams |
-| `features/circuits/` | Circuit list with search, and the races and winners at each circuit |
-| `features/history/` | All champions, and the driver and team records |
+| `features/drivers/` | Driver list with search, and a profile with a photo for each driver |
+| `features/teams/` | The same for constructors, which the website calls teams, with their drivers |
+| `features/circuits/` | Circuit list with search, and the map, races and winners of each circuit. `CircuitShape` is the small drawing for lists, `CircuitMap` the large one, and `findLayout.ts` chooses the layout of a year |
+| `features/history/` | The story of Formula 1, all champions, the driver and team records, and the trends since 1950 |
+| `features/compare/` | Two drivers or two teams next to each other. `Choice.tsx` chooses them, `Comparison.tsx` shows them |
 | `features/analytics/` | Season charts. `charts.ts` turns the numbers into chart settings |
 | `features/sessions/` | Choosing a session since 2023. Shared by the next two |
 | `features/race-control/` | Result and race control messages of a session |
 | `features/telemetry/` | Lap times of two drivers, fastest laps and tyres of a session |
 | `features/search/` | Results of the search box in the menu (`components/layout/MenuSearch.tsx`) |
-| `features/profile/` | Totals and season table, shared by both profiles |
+| `features/profile/` | Totals and season table, shared by both profiles. The comparison uses the totals too |
 | `test/renderPage.tsx` | Opens an address of the website with a fake API, for tests |
 | `index.css` | Colours, fonts and shared styles |
 
 Each section has its own folder in `features/`, with its pages and one `...Queries.ts`
 file. TanStack Query remembers answers for five minutes under their address, so two parts
 of a page can ask for the same data and only one request is sent.
+
+### How a circuit map is made
+
+1. `tools/build_circuit_maps.py` runs once, on our own computer. It writes
+   `public/circuit-maps/monza-7.json` and the others: the shape, and when known the start
+   line and the DRS zones. It also writes `features/circuits/layouts.json`, which says in
+   which years each layout was used. It only needs Python, no packages.
+2. `findLayout.ts` finds the layout of a circuit in a year.
+3. `CircuitShape` or `CircuitMap` loads that file and draws it as SVG.
+
+A new circuit or a new year needs one more run of the script. See decision 59.
 
 ### How a chart is made
 
@@ -134,10 +147,11 @@ of a page can ask for the same data and only one request is sent.
    bars, which is easy to test. `components/chartStyle.ts` has the shared colours.
 3. `components/Chart.tsx` gives that object to ECharts, which draws it.
 
-The Telemetry page works the same way, with `laps.ts`.
+The Telemetry page works the same way, with `laps.ts`. The comparison and the trends of the
+History page both show lines over the years, so they share `components/yearChart.ts`.
 
-The router loads ECharts only when someone opens one of these two pages,
-because the chart library is larger than the rest of the website.
+ECharts is only loaded when someone opens a page or tab with charts, because the chart
+library is larger than the rest of the website.
 
 ## How F1 data enters the database
 

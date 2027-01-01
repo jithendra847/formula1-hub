@@ -1,0 +1,45 @@
+/* The name and the text of the driver are next to the photo and go on below it. */
+.driver-photo {
+  width: 200px;
+  margin: 0 32px 24px 0;
+  float: left;
+}
+
+.driver-photo img,
+.driver-photo--loading {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+/* Most faces are in the upper half of a photo. */
+.driver-photo img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: top;
+}
+
+.driver-photo figcaption {
+  margin-top: 10px;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.driver-photo a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.driver-photo a:hover {
+  color: var(--color-coral);
+}
+
+@media (max-width: 650px) {
+  .driver-photo {
+    width: 130px;
+    margin-right: 20px;
+  }
+}

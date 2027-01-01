@@ -3,13 +3,21 @@
 A Formula 1 platform for exploring seasons, races, drivers, constructors and
 circuits, with analytics built on real data.
 
-**Status: in development.** The backend serves results and standings for every
-season from 1950 to 2026. The homepage and the Seasons, race, Drivers, Teams and
-Circuits pages show this data. The Race Control page shows every finished session
-since 2023, the Analytics page has charts of every championship, and the History page
-lists all champions and records. The Telemetry page compares lap times and tyres, and a
-search box in the menu finds drivers, teams, circuits and seasons. See
-[docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+**Website: https://formula1-hub.vercel.app** (the first visit can take a minute, because the
+free server sleeps when nobody uses it)
+
+## What you can do
+
+- See every season, race, driver, team and circuit from 1950 to 2026
+- See the map of all 78 circuits, as they were in the year of each race
+- Follow the current season, with a countdown to the next race
+- Compare two drivers or two teams of any era
+- Explore charts of every championship, all champions and records, and how racing changed
+- Compare lap times and tyres, and read the race control messages, since 2023
+- Search and filter everything, on a phone or a computer
+
+The project is finished, except for the limits in the
+[acceptance report](docs/ACCEPTANCE.md).
 
 ## Technology
 
@@ -18,7 +26,7 @@ search box in the menu finds drivers, teams, circuits and seasons. See
 | Frontend | React, TypeScript, Vite, Tailwind CSS, React Router, TanStack Query, Apache ECharts |
 | Backend | Python 3.14, FastAPI, SQLAlchemy, Alembic, Pydantic, psycopg 3 |
 | Database | PostgreSQL 19 |
-| F1 data | [Jolpica F1](https://github.com/jolpica/jolpica-f1), [OpenF1](https://openf1.org) |
+| F1 data | [Jolpica F1](https://github.com/jolpica/jolpica-f1), [OpenF1](https://openf1.org), texts and photos from Wikipedia |
 
 ## Setup (Windows PowerShell)
 
@@ -77,9 +85,13 @@ comes from OpenF1 and takes a few seconds:
 .venv\Scripts\python.exe -m app.importer --only schedule
 ```
 
-### Update automatically (optional)
+### Update automatically
 
-Run this once, from `backend`, to update the newest season every Monday at 9:00.
+GitHub updates the database of the live website every Monday, see
+[Deployment](docs/DEPLOYMENT.md#update-the-data).
+
+Your own computer can do the same for your own database (optional). Run this once, from
+`backend`, to update the newest season every Monday at 9:00.
 PostgreSQL must be running at that time:
 
 ```powershell
@@ -139,8 +151,12 @@ npm run build
 - [API](docs/API.md): endpoints
 - [Deployment](docs/DEPLOYMENT.md): how to put it online
 - [Decisions](docs/DECISIONS.md): why things are built this way
+- [Acceptance report](docs/ACCEPTANCE.md): every requirement and its state
 
 ## Data and licence
 
-Jolpica F1 and OpenF1 data is licensed CC BY-NC-SA 4.0, for non-commercial use.
+Jolpica F1 and OpenF1 data is licensed CC BY-NC-SA 4.0, for non-commercial use. The circuit
+maps are based on [f1-circuits-svg](https://github.com/julesr0y/f1-circuits-svg), licensed
+CC BY 4.0. Introductions and driver photos are loaded from Wikipedia, with the credit next
+to each one.
 F1 Hub is an independent fan project and is not affiliated with Formula 1.
