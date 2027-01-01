@@ -17,7 +17,8 @@ free server sleeps when nobody uses it)
 - Search and filter everything, on a phone or a computer
 
 The project is finished, except for the limits in the
-[acceptance report](docs/ACCEPTANCE.md).
+[acceptance report](docs/ACCEPTANCE.md). Ideas for later are in
+[Future improvements](docs/ROADMAP.md#future-improvements).
 
 ## Technology
 

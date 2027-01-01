@@ -17,8 +17,10 @@ A stage is done only when its acceptance criteria have been checked.
 | 10. Quality, security, performance | Done |
 | 11. Design review | Done |
 | 12. Deployment | Done |
-| 13. Final acceptance | Done on our own computer. The newest changes still need to go online |
-| 14. Circuit maps and refinements | In progress: the maps are done |
+| 13. Final acceptance | Done |
+| 14. Circuit maps and refinements | Done |
+
+What could come next is in [Future improvements](#future-improvements).
 
 ## Stage 1: database and backend foundation (done)
 
@@ -152,7 +154,7 @@ Online at https://formula1-hub.vercel.app, see [Deployment](DEPLOYMENT.md):
 **Accepted when** the deployed site, API and database work together and the
 steps are documented.
 
-## Stage 13: final acceptance
+## Stage 13: final acceptance (done)
 
 The report is in [Acceptance](ACCEPTANCE.md).
 
@@ -163,7 +165,7 @@ The report is in [Acceptance](ACCEPTANCE.md).
 
 **Accepted when** every criterion above is met and recorded in a final report.
 
-## Stage 14: circuit maps and refinements
+## Stage 14: circuit maps and refinements (done)
 
 The design stays as it is. Only details get better.
 
@@ -181,3 +183,41 @@ The design stays as it is. Only details get better.
 
 **Accepted when** every page looks like a more polished version of the same website, and
 all tests pass.
+
+## Future improvements
+
+The project is complete without these. They are ideas, and nothing here is started. The best
+ones to begin with are at the top of each table.
+
+### Quality
+
+| Idea | Why | Size |
+|---|---|---|
+| Run all tests on GitHub after every push | A mistake is found before visitors see it | Small |
+| Import every day during the season | Corrected results and changed start times arrive sooner than on Monday | Small |
+| A picture and a text when somebody shares a link | A link in a chat or on LinkedIn looks like a real website | Small |
+| Screenshots in the README | Visitors on GitHub see the website without opening it | Small |
+| A licence file | Others know what they may do with the code | Small |
+| Read pit stops again after an import | A correction by the source also reaches old races | Small |
+| Tests that click through the website in a real browser | Today this is checked by hand | Medium |
+| A list of all pages for search engines | Drivers and races can be found on Google | Medium |
+
+### New features
+
+| Idea | Why | Size |
+|---|---|---|
+| Favourite drivers and teams, saved in the browser | Personal, but without accounts and passwords | Small |
+| "What if" championships | Shows who would have won with the points system of another year. All data is already there | Medium |
+| Who can still become champion | Shows after each race how many points are left. All data is already there | Medium |
+| Speed, throttle and brake of one lap | Compares two drivers corner by corner. One lap at a time keeps the data small, see decision 38 | Large |
+| The website in other languages | More visitors can read it | Large |
+
+### Waiting for something outside the project
+
+| Idea | What is needed |
+|---|---|
+| No wait for the first visitor | A paid server, because the free one sleeps after 15 quiet minutes |
+| Live timing during a race | Paid access to OpenF1's live data, see decision 26 |
+| Turn numbers on the circuit maps | Permission from the source, see decision 59 |
+| Photos of more drivers | Photos with a free licence, see decision 61 |
+| User accounts | A feature that really needs them, see decision 42 |

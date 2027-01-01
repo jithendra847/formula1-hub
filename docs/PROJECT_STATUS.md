@@ -6,7 +6,8 @@ Last updated: 1 January 2027
 
 - **Online:** https://formula1-hub.vercel.app since 31 December 2026
 - **Finished:** Stages 0 to 8 and 10 to 14. Stage 9 (user accounts) is skipped
-- **Next:** nothing is planned. New results arrive every Monday by themselves
+- **Next:** nothing is planned. New results arrive every Monday by themselves. Ideas are in
+  [Future improvements](ROADMAP.md#future-improvements)
 - **Blocked by:** nothing
 
 Every page shows real data.
@@ -112,7 +113,7 @@ the import again.
 - Speed, throttle and brake data is in the API but not on a page
 - The schedule is only as new as the last import, so a changed start time appears
   after the next one
-- No continuous integration
+- The tests do not run on GitHub yet, only on our own computer
 
 ### Problems to fix
 
