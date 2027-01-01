@@ -6,7 +6,7 @@ Last updated: 1 January 2027
 
 - **Online:** https://formula1-hub.vercel.app since 31 December 2026
 - **Finished:** Stages 0 to 8 and 10 to 14. Stage 9 (user accounts) is skipped
-- **Next:** push the last changes of Stage 14 and check them on the live website
+- **Next:** nothing is planned. New results arrive every Monday by themselves
 - **Blocked by:** nothing
 
 Every page shows real data.
@@ -49,6 +49,7 @@ the import again.
 | All 1,172 races and 78 circuits have a layout | Yes |
 | The Wikipedia articles of 878 drivers, 214 teams, 78 circuits, 77 seasons and 1,172 races | None is about somebody else. 26 drivers, 11 teams and one race have no text there, so they only have the link |
 | The main pictures of the 878 driver articles | 433 are used. 44 unclear ones were looked at, and all show people |
+| The live website after Stage 14: 18 pages, phone and desktop size | All show data. Nothing is blocked or runs off the side. "Try again" and the pages for unknown addresses work |
 | 22 pages at 375, 768 and 1440 pixels | Nothing runs off the side or stays on "Loading" |
 | The grey bars, with an API that was slowed down, on phone and desktop size | They fit the screen. On the homepage the page moves less than 30 pixels when the data arrives |
 | 12 pages with an API that only sent errors | All show "Try again". On two of them it was clicked after the API worked again, and the data came |
