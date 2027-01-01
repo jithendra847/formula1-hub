@@ -1,6 +1,8 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { LoadError, Message } from '../../components/Message'
+import LoadErrorPage from '../../components/LoadErrorPage'
+import { LoadingPage } from '../../components/Loading'
 import Page from '../../components/Page'
+import ProblemPage from '../../components/ProblemPage'
 import Tabs from '../../components/Tabs'
 import SeasonHeader from '../seasons/SeasonHeader'
 import { useSeasons } from '../seasons/seasonQueries'
@@ -16,8 +18,8 @@ function AnalyticsPage() {
   const [searchParams] = useSearchParams()
   const seasons = useSeasons()
 
-  if (seasons.isPending) return <Message title="Loading seasons…" />
-  if (seasons.isError) return <LoadError />
+  if (seasons.isPending) return <LoadingPage text="Loading seasons…" />
+  if (seasons.isError) return <LoadErrorPage error={seasons.error} />
 
   // The API lists the newest season first. /analytics shows that one.
   const years = seasons.data.map((season) => season.year)
@@ -25,9 +27,9 @@ function AnalyticsPage() {
 
   if (!years.includes(year)) {
     return (
-      <Message title="This season does not exist.">
+      <ProblemPage title="This season does not exist">
         <Link to="/analytics">Go to the newest season</Link>
-      </Message>
+      </ProblemPage>
     )
   }
 

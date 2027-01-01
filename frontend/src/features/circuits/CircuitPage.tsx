@@ -3,10 +3,11 @@ import About from '../../components/About'
 import BackLink from '../../components/BackLink'
 import '../../components/DataTable.css'
 import type { Fact } from '../../components/FactList'
+import LoadErrorPage from '../../components/LoadErrorPage'
+import { LoadingPage } from '../../components/Loading'
 import { Message } from '../../components/Message'
 import Page from '../../components/Page'
 import PageHeader from '../../components/PageHeader'
-import ProblemPage from '../../components/ProblemPage'
 import { fullName } from '../../utils/format'
 import DriverAndTeam from '../races/DriverAndTeam'
 import CircuitMap from './CircuitMap'
@@ -20,9 +21,11 @@ function CircuitPage() {
   const winners = useCircuitWinners(circuitRef)
 
   if (circuit.isPending || winners.isPending) {
-    return <Message title="Loading the circuit…" />
+    return <LoadingPage text="Loading the circuit…" />
   }
-  if (circuit.isError || winners.isError) return <ProblemPage />
+  if (circuit.isError || winners.isError) {
+    return <LoadErrorPage error={circuit.error ?? winners.error} />
+  }
 
   const { name, location, country, circuit_url } = circuit.data
   // In the 1950s two drivers could share the winning car, which gives one race

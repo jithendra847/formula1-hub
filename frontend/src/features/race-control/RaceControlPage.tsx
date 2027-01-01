@@ -1,9 +1,10 @@
-import { useParams, useSearchParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import Explained from '../../components/Explained'
-import { Message } from '../../components/Message'
+import LoadErrorPage from '../../components/LoadErrorPage'
+import { LoadingPage } from '../../components/Loading'
 import Page from '../../components/Page'
+import ProblemPage from '../../components/ProblemPage'
 import Tabs from '../../components/Tabs'
-import OpenF1Error from '../sessions/OpenF1Error'
 import SessionHeader from '../sessions/SessionHeader'
 import { useSession } from '../sessions/sessionQueries'
 import MessageList from './MessageList'
@@ -17,11 +18,17 @@ const tabs = [
 function RaceControlPage() {
   const { year = '', sessionKey = '' } = useParams()
   const [searchParams] = useSearchParams()
-  const { isPending, isError, session, meeting } = useSession(year, sessionKey)
+  const { isPending, error, session, meeting } = useSession(year, sessionKey)
 
-  if (isPending) return <Message title="Loading the session…" />
-  if (isError) return <OpenF1Error />
-  if (!session || !meeting) return <Message title="This session does not exist." />
+  if (isPending) return <LoadingPage text="Loading the session…" />
+  if (error) return <LoadErrorPage error={error} />
+  if (!session || !meeting) {
+    return (
+      <ProblemPage title="This session does not exist">
+        <Link to="/race-control">Choose another session</Link>
+      </ProblemPage>
+    )
+  }
 
   const view = searchParams.get('view') === 'messages' ? 'messages' : 'result'
 

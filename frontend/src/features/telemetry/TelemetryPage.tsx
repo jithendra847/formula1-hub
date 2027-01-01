@@ -1,9 +1,10 @@
-import { useParams, useSearchParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import Explained from '../../components/Explained'
-import { Message } from '../../components/Message'
+import LoadErrorPage from '../../components/LoadErrorPage'
+import { LoadingPage } from '../../components/Loading'
 import Page from '../../components/Page'
+import ProblemPage from '../../components/ProblemPage'
 import Tabs from '../../components/Tabs'
-import OpenF1Error from '../sessions/OpenF1Error'
 import SessionHeader from '../sessions/SessionHeader'
 import {
   useSession,
@@ -21,15 +22,23 @@ const tabs = [
 function TelemetryPage() {
   const { year = '', sessionKey = '' } = useParams()
   const [searchParams] = useSearchParams()
-  const { isPending, isError, session, meeting } = useSession(year, sessionKey)
+  const { isPending, error, session, meeting } = useSession(year, sessionKey)
   const drivers = useSessionDrivers(sessionKey)
   const results = useSessionResults(sessionKey)
 
   if (isPending || drivers.isPending || results.isPending) {
-    return <Message title="Loading the session…" />
+    return <LoadingPage text="Loading the session…" />
   }
-  if (isError || drivers.isError || results.isError) return <OpenF1Error />
-  if (!session || !meeting) return <Message title="This session does not exist." />
+  if (error || drivers.isError || results.isError) {
+    return <LoadErrorPage error={error ?? drivers.error ?? results.error} />
+  }
+  if (!session || !meeting) {
+    return (
+      <ProblemPage title="This session does not exist">
+        <Link to="/telemetry">Choose another session</Link>
+      </ProblemPage>
+    )
+  }
 
   // Show the drivers in the order in which they finished.
   const order = results.data.map((result) => result.driver_number)

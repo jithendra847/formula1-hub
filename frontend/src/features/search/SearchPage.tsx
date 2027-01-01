@@ -1,5 +1,7 @@
 import { useSearchParams } from 'react-router-dom'
-import { LoadError, Message } from '../../components/Message'
+import LoadErrorPage from '../../components/LoadErrorPage'
+import { LoadingPage } from '../../components/Loading'
+import { Message } from '../../components/Message'
 import NameList from '../../components/NameList'
 import Page from '../../components/Page'
 import PageIntro from '../../components/PageIntro'
@@ -19,10 +21,11 @@ function SearchResults({ text }: { text: string }) {
   const seasons = useSeasons()
 
   if (drivers.isPending || teams.isPending || circuits.isPending || seasons.isPending) {
-    return <Message title="Searching…" />
+    return <LoadingPage text="Searching…" />
   }
   if (drivers.isError || teams.isError || circuits.isError || seasons.isError) {
-    return <LoadError />
+    const error = drivers.error ?? teams.error ?? circuits.error ?? seasons.error
+    return <LoadErrorPage error={error} />
   }
 
   // Finds the season in "1976", but also in "1976 season".

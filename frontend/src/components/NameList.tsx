@@ -27,7 +27,7 @@ function NameList({ title, count, items }: NameListProps) {
 
       {items.length === 0 && (
         <Message title="Nothing found.">
-          Check the spelling, or <Link to="?">see the full list</Link>.
+          Try another word or filter, or <Link to="?">see the full list</Link>.
         </Message>
       )}
 

@@ -16,6 +16,10 @@
   font-size: var(--text-small);
 }
 
+.message .button {
+  margin-top: 24px;
+}
+
 .message a {
   color: var(--color-coral);
 }

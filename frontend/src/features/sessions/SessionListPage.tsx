@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Message } from '../../components/Message'
+import { LoadingPage } from '../../components/Loading'
 import Page from '../../components/Page'
 import PageIntro from '../../components/PageIntro'
 import Tabs, { type Tab } from '../../components/Tabs'
+import { findView } from '../../utils/findView'
 import { useLatestPodium } from '../races/raceQueries'
 import SessionList from './SessionList'
 import './SessionListPage.css'
@@ -22,7 +23,7 @@ function SessionListPage({ path, title, text }: SessionListPageProps) {
   const [thisYear] = useState(() => new Date().getFullYear())
   const podium = useLatestPodium()
 
-  if (podium.isPending) return <Message title="Loading sessions…" />
+  if (podium.isPending) return <LoadingPage text="Loading sessions…" />
 
   const tabs: Tab[] = []
   for (let year = thisYear; year >= FIRST_SESSION_YEAR; year--) {
@@ -31,7 +32,7 @@ function SessionListPage({ path, title, text }: SessionListPageProps) {
 
   // Start with the season of the latest race. A new year has no sessions yet.
   const latestYear = podium.data?.[0]?.race.year ?? thisYear
-  const view = searchParams.get('view') ?? String(latestYear)
+  const view = findView(tabs, searchParams.get('view') ?? String(latestYear))
 
   return (
     <Page>

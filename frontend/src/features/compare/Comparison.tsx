@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 import BackLink from '../../components/BackLink'
 import Chart from '../../components/Chart'
-import { Message } from '../../components/Message'
+import LoadErrorPage from '../../components/LoadErrorPage'
+import { Loading } from '../../components/Loading'
 import PageIntro from '../../components/PageIntro'
-import ProblemPage from '../../components/ProblemPage'
 import RelatedLinks from '../../components/RelatedLinks'
 import '../../components/Section.css'
 import type { Championship } from '../../types/f1'
@@ -21,12 +21,13 @@ function Comparison({ championship, first, second }: ComparisonProps) {
   const details = [useDetails(championship, first), useDetails(championship, second)]
   const careers = [useCareer(championship, first), useCareer(championship, second)]
 
-  if ([...details, ...careers].some((answer) => answer.isError)) return <ProblemPage />
+  const failed = [...details, ...careers].find((answer) => answer.isError)
+  if (failed) return <LoadErrorPage error={failed.error} />
 
   const [firstDetails, secondDetails] = details.map((answer) => answer.data)
   const [firstCareer, secondCareer] = careers.map((answer) => answer.data)
   if (!firstDetails || !secondDetails || !firstCareer || !secondCareer) {
-    return <Message title="Loading the comparison…" />
+    return <Loading text="Loading the comparison…" />
   }
 
   const one = { name: nameOf(firstDetails), career: firstCareer }

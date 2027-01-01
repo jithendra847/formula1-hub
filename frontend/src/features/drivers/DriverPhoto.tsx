@@ -1,3 +1,4 @@
+import '../../components/Loading.css'
 import { usePhoto } from '../../services/wikipedia'
 import './DriverPhoto.css'
 
@@ -11,7 +12,7 @@ type DriverPhotoProps = {
 function DriverPhoto({ name, address }: DriverPhotoProps) {
   const photo = usePhoto(address)
 
-  if (photo.isPending) return <div className="driver-photo driver-photo--loading" />
+  if (photo.isPending) return <div className="placeholder driver-photo driver-photo--loading" />
   if (!photo.data) return null
 
   const { image, page, author, license } = photo.data

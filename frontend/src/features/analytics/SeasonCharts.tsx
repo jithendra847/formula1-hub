@@ -1,7 +1,9 @@
 import Chart from '../../components/Chart'
-import { LoadError, Message } from '../../components/Message'
+import { Loading } from '../../components/Loading'
+import { LoadError } from '../../components/Message'
 import '../../components/Section.css'
 import type { Championship } from '../../types/f1'
+import NoStandings from '../seasons/NoStandings'
 import SeasonNumbers from './SeasonNumbers'
 import { useSeasonAnalytics } from './analyticsQueries'
 import {
@@ -23,17 +25,11 @@ const BAR_HEIGHT = 32
 function SeasonCharts({ year, championship }: SeasonChartsProps) {
   const analytics = useSeasonAnalytics(year, championship)
 
-  if (analytics.isPending) return <Message title="Loading the charts…" />
+  if (analytics.isPending) return <Loading text="Loading the charts…" />
   if (analytics.isError) return <LoadError />
 
   const { races, entries } = analytics.data
-  if (entries.length === 0) {
-    return (
-      <Message title={`There is no constructors’ championship for ${year}.`}>
-        It was first held in 1958.
-      </Message>
-    )
-  }
+  if (entries.length === 0) return <NoStandings year={year} />
 
   const who = championship === 'drivers' ? 'drivers' : 'teams'
   const hasSprints = year >= 2021

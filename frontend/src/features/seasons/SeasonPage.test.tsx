@@ -92,12 +92,29 @@ test('/seasons opens the newest season, and another year can be chosen', async (
   expect(await screen.findByRole('heading', { name: '1951' })).toBeTruthy()
 })
 
+test('a new season without results says so', async () => {
+  renderPage('/seasons/2027?view=constructors', {
+    '/seasons?page_size=100': [{ year: 2027 }, { year: 2026 }],
+    '/standings/2027/constructors': [],
+  })
+  expect(await screen.findByText('There are no results of 2027 yet.')).toBeTruthy()
+  expect(screen.queryByText(/1958/)).toBeNull()
+})
+
+test('an unknown tab opens the calendar', async () => {
+  renderPage('/seasons/1951?view=something', answers)
+  const tab = await screen.findByRole('link', { name: 'Calendar' })
+  expect(tab.getAttribute('aria-current')).toBe('page')
+})
+
 test.each(['/seasons/1949', '/seasons/abc'])('%s does not exist', async (address) => {
   renderPage(address, answers)
-  expect(await screen.findByText('This season does not exist.')).toBeTruthy()
+  expect(await screen.findByText('This season does not exist')).toBeTruthy()
 })
 
 test('a failed request shows an error instead of an empty page', async () => {
-  renderPage('/seasons', {})
-  expect(await screen.findByText('This data could not be loaded.')).toBeTruthy()
+  renderPage('/seasons', {
+    '/seasons?page_size=100': new Response('', { status: 503 }),
+  })
+  expect(await screen.findByText('This page could not be loaded')).toBeTruthy()
 })

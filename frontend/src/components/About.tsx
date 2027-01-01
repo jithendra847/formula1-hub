@@ -1,5 +1,6 @@
 import { useIntroduction } from '../services/wikipedia'
 import './About.css'
+import './Loading.css'
 
 // The start of a Wikipedia article. Without an answer from Wikipedia, only the link
 // to the article is left, and the rest of the page works as usual.
@@ -12,7 +13,8 @@ function About({ address }: { address: string }) {
   if (first && second && first.length < 500) paragraphs.push(second)
 
   return (
-    <div className={introduction.isPending ? 'about about--loading' : 'about'}>
+    <div className="about">
+      {introduction.isPending && <div className="placeholder about__placeholder" />}
       {paragraphs.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
       ))}

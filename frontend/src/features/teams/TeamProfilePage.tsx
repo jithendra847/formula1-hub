@@ -1,10 +1,11 @@
 import { Link, useParams } from 'react-router-dom'
 import About from '../../components/About'
 import BackLink from '../../components/BackLink'
+import LoadErrorPage from '../../components/LoadErrorPage'
+import { LoadingPage } from '../../components/Loading'
 import { Message } from '../../components/Message'
 import Page from '../../components/Page'
 import PageHeader from '../../components/PageHeader'
-import ProblemPage from '../../components/ProblemPage'
 import RelatedLinks from '../../components/RelatedLinks'
 import '../../components/Section.css'
 import SeasonHistory from '../profile/SeasonHistory'
@@ -18,8 +19,10 @@ function TeamProfilePage() {
   const team = useTeam(teamRef)
   const career = useTeamCareer(teamRef)
 
-  if (team.isPending || career.isPending) return <Message title="Loading the team…" />
-  if (team.isError || career.isError) return <ProblemPage />
+  if (team.isPending || career.isPending) return <LoadingPage text="Loading the team…" />
+  if (team.isError || career.isError) {
+    return <LoadErrorPage error={team.error ?? career.error} />
+  }
 
   const { seasons } = career.data // newest first
 

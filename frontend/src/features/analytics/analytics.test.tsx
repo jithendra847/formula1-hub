@@ -95,5 +95,5 @@ test('explains a season without a constructors’ championship', async () => {
 
 test('explains an unknown season', async () => {
   renderPage('/analytics/1949', answers)
-  expect(await screen.findByText('This season does not exist.')).toBeTruthy()
+  expect(await screen.findByText('This season does not exist')).toBeTruthy()
 })

@@ -1,4 +1,5 @@
-import { LoadError, Message } from '../../components/Message'
+import { Loading } from '../../components/Loading'
+import { LoadError } from '../../components/Message'
 import type { Championship } from '../../types/f1'
 import RecordList from './RecordList'
 import './RecordLists.css'
@@ -11,7 +12,7 @@ type RecordListsProps = {
 function RecordLists({ championship }: RecordListsProps) {
   const records = useRecords(championship)
 
-  if (records.isPending) return <Message title="Loading the records…" />
+  if (records.isPending) return <Loading text="Loading the records…" />
   if (records.isError) return <LoadError />
 
   return (

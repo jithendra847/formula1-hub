@@ -1,6 +1,7 @@
 import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { LoadError, Message } from '../../components/Message'
+import { Loading } from '../../components/Loading'
+import { LoadError } from '../../components/Message'
 import { formatShortDate, fullName } from '../../utils/format'
 import CircuitShape from '../circuits/CircuitShape'
 import { layoutOfRace } from '../circuits/findLayout'
@@ -11,7 +12,7 @@ function SeasonCalendar({ year }: { year: number }) {
   const winners = useSeasonWinners(year)
 
   if (races.isPending || winners.isPending) {
-    return <Message title="Loading the calendar…" />
+    return <Loading text="Loading the calendar…" />
   }
   if (races.isError || winners.isError) return <LoadError />
 

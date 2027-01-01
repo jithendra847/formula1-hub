@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router-dom'
 import Chart from '../../components/Chart'
+import { Loading } from '../../components/Loading'
 import { Message } from '../../components/Message'
 import '../../components/Section.css'
 import Select from '../../components/Select'
@@ -21,7 +22,7 @@ function LapTimes({ sessionKey, drivers }: LapTimesProps) {
   const [searchParams, setSearchParams] = useSearchParams()
   const laps = useLaps(sessionKey)
 
-  if (laps.isPending) return <Message title="Loading the lap times…" />
+  if (laps.isPending) return <Loading text="Loading the lap times…" />
   if (laps.isError) return <OpenF1Error />
   if (laps.data.length === 0 || drivers.length < 2) {
     return <Message title="OpenF1 has no lap times for this session." />

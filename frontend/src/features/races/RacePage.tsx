@@ -1,11 +1,11 @@
 import { Link, useParams } from 'react-router-dom'
 import About from '../../components/About'
 import BackLink from '../../components/BackLink'
-import { Message } from '../../components/Message'
+import LoadErrorPage from '../../components/LoadErrorPage'
+import { LoadingPage } from '../../components/Loading'
 import Page from '../../components/Page'
 import type { Fact } from '../../components/FactList'
 import PageHeader from '../../components/PageHeader'
-import ProblemPage from '../../components/ProblemPage'
 import RelatedLinks from '../../components/RelatedLinks'
 import { formatDate, fullName } from '../../utils/format'
 import CircuitMap from '../circuits/CircuitMap'
@@ -20,8 +20,10 @@ function RacePage() {
   const race = useRace(raceId)
   const results = useRaceResults(raceId)
 
-  if (race.isPending || results.isPending) return <Message title="Loading the race…" />
-  if (race.isError || results.isError) return <ProblemPage />
+  if (race.isPending || results.isPending) return <LoadingPage text="Loading the race…" />
+  if (race.isError || results.isError) {
+    return <LoadErrorPage error={race.error ?? results.error} />
+  }
 
   const { name, year, round, race_date, race_url, circuit } = race.data
   // In the 1950s two drivers could share the winning car.

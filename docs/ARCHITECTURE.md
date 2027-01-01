@@ -107,7 +107,7 @@ flowchart LR
 | `utils/useChangeAddress.ts` | Changes the search, filter or order in the address of a list |
 | `utils/usePageTitle.ts` | Sets the name of the page in the browser tab |
 | `utils/isSameWeekend.ts` | Connects a race with its OpenF1 sessions |
-| `components/` | Parts shared by pages: header, facts, tabs, search, filters, name list, table style, messages, layout. `About` is the text from Wikipedia, `Explained` a short explanation for beginners. `ProblemPage` is for unknown and broken pages |
+| `components/` | Parts shared by pages: header, facts, tabs, search, filters, name list, table style, messages, layout. `About` is the text from Wikipedia, `Explained` a short explanation for beginners. `Loading` shows grey bars, `LoadError` and `LoadErrorPage` have the "Try again" button, and `ProblemPage` is for unknown and broken pages |
 | `features/home/` | Homepage: championship panel, latest race and standings, and what Formula 1 is |
 | `features/seasons/` | Season page: header, calendar and standings. `seasonText.ts` tells how the season was won |
 | `features/races/` | Race page: results, qualifying, sprint and pit stops |

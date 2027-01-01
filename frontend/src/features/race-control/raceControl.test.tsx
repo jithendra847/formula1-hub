@@ -104,7 +104,9 @@ test('qualifying shows the time that decided the position', async () => {
 
 test('explains when OpenF1 does not answer, and when a session is unknown', async () => {
   renderPage('/race-control/2024/999', answers)
-  expect(await screen.findByText('This session does not exist.')).toBeTruthy()
+  expect(await screen.findByText('This session does not exist')).toBeTruthy()
+  const link = screen.getByRole('link', { name: 'Choose another session' })
+  expect(link.getAttribute('href')).toBe('/race-control')
 
   renderPage('/race-control?view=2023', answers)
   expect(await screen.findByText(/OpenF1 may be busy/)).toBeTruthy()

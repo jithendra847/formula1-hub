@@ -159,7 +159,7 @@ The report is in [Acceptance](ACCEPTANCE.md).
 - [x] Every original requirement compared with the project
 - [x] Missing parts added: comparison, trends, career numbers, team drivers and backup
 - [x] The live website checked on phone and desktop size
-- [ ] The newest changes pushed, and checked on the live website
+- [x] The newest changes pushed, and checked on the live website
 
 **Accepted when** every criterion above is met and recorded in a final report.
 
@@ -175,9 +175,9 @@ The design stays as it is. Only details get better.
       circuits, seasons and races
 - [x] Photos of drivers, with the photographer and the licence
 - [x] An import of new results every Monday, on GitHub
-- [ ] Its first run on GitHub
-- [ ] Placeholders while loading, "Try again" after an error, and empty pages
-- [ ] Every page checked in three sizes
+- [x] Its first run on GitHub
+- [x] Placeholders while loading, "Try again" after an error, and empty pages
+- [x] Every page checked in three sizes
 
 **Accepted when** every page looks like a more polished version of the same website, and
 all tests pass.

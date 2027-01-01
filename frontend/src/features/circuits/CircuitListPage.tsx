@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router-dom'
 import ListFilters from '../../components/ListFilters'
-import { LoadError, Message } from '../../components/Message'
+import LoadErrorPage from '../../components/LoadErrorPage'
+import { LoadingPage } from '../../components/Loading'
 import NameList from '../../components/NameList'
 import Page from '../../components/Page'
 import PageLinks from '../../components/PageLinks'
@@ -25,8 +26,8 @@ function CircuitListPage() {
   const circuits = useCircuits(options)
   const filters = useFilters()
 
-  if (circuits.isPending) return <Message title="Loading circuits…" />
-  if (circuits.isError) return <LoadError />
+  if (circuits.isPending) return <LoadingPage text="Loading circuits…" />
+  if (circuits.isError) return <LoadErrorPage error={circuits.error} />
 
   const { total_items, total_pages } = circuits.data.pagination
 

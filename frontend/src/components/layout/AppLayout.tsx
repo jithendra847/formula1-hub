@@ -1,4 +1,5 @@
-﻿import { type Location, Outlet, ScrollRestoration } from 'react-router-dom'
+﻿import { type Location, Outlet, ScrollRestoration, useNavigation } from 'react-router-dom'
+import { LoadingPage } from '../Loading'
 import Navigation from './Navigation'
 import './AppLayout.css'
 
@@ -9,6 +10,9 @@ function scrollKey(location: Location) {
 }
 
 function AppLayout() {
+  // The pages with charts first load their own file, which can take a moment.
+  const isLoading = useNavigation().state === 'loading'
+
   return (
     <div className="application-layout">
       {/* The first stop for the Tab key: jumps over the menu. */}
@@ -18,7 +22,7 @@ function AppLayout() {
       <Navigation />
 
       <main id="content" className="application-layout__content">
-        <Outlet />
+        {isLoading ? <LoadingPage text="Loading the page…" /> : <Outlet />}
       </main>
 
       {/* New pages open at the top. The back button returns to the old place. */}

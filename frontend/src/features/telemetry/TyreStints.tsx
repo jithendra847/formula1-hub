@@ -1,3 +1,4 @@
+import { Loading } from '../../components/Loading'
 import { Message } from '../../components/Message'
 import '../../components/Section.css'
 import type { SessionDriver, Stint } from '../../types/openf1'
@@ -32,7 +33,7 @@ type TyreStintsProps = {
 function TyreStints({ sessionKey, drivers }: TyreStintsProps) {
   const stints = useStints(sessionKey)
 
-  if (stints.isPending) return <Message title="Loading the tyres…" />
+  if (stints.isPending) return <Loading text="Loading the tyres…" />
   if (stints.isError) return <OpenF1Error />
   if (stints.data.length === 0) {
     return <Message title="OpenF1 has no tyre data for this session." />

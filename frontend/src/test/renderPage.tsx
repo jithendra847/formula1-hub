@@ -11,12 +11,14 @@ configure({ asyncUtilTimeout: 4000 })
 
 // Opens a page of the website with a fake API. `answers` holds the data for each
 // API path. Any other path answers with 404, as the real API does.
+// A Response is sent as it is, for example to play a server that is busy.
 // Lists with several pages are written as { data, pagination }.
 // Circuit maps are files of the website, so they have no "data" around them.
 export function renderPage(address: string, answers: Record<string, unknown>) {
   vi.stubGlobal('fetch', async (url: string) => {
     const data = answers[url.replace('/api/v1', '')]
     if (data === undefined) return new Response('', { status: 404 })
+    if (data instanceof Response) return data
     const isListPage = typeof data === 'object' && data !== null && 'pagination' in data
     const isWhole = isListPage || url.startsWith('/circuit-maps/')
     return Response.json(isWhole ? data : { data })

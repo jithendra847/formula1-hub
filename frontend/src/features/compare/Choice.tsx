@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router-dom'
-import { LoadError, Message } from '../../components/Message'
+import { Loading } from '../../components/Loading'
+import { LoadError } from '../../components/Message'
 import NameList from '../../components/NameList'
 import PageLinks from '../../components/PageLinks'
 import SearchHeader from '../../components/SearchHeader'
@@ -28,7 +29,7 @@ function Choice({ championship, first }: ChoiceProps) {
   options.delete('first')
   const names = useNames(championship, options.toString())
 
-  if (names.isPending) return <Message title="Loading the names…" />
+  if (names.isPending) return <Loading text="Loading the names…" />
   if (names.isError) return <LoadError />
 
   const { total_items, total_pages } = names.data.pagination

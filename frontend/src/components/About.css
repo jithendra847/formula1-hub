@@ -3,9 +3,10 @@
   margin-top: 24px;
 }
 
-/* Keeps some room, so the page moves less when the text arrives. */
-.about--loading {
-  min-height: 220px;
+/* About as high as most texts, so the page moves less when the text arrives. */
+.about__placeholder {
+  height: 180px;
+  margin-bottom: 16px;
 }
 
 .about p {

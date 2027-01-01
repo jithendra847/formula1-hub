@@ -99,9 +99,9 @@ test('teams can be compared too', async () => {
   expect(link.getAttribute('href')).toBe('/compare?view=constructors&first=lotus')
 })
 
-test('an unknown name says that the page cannot be loaded', async () => {
+test('an unknown name says that the page does not exist', async () => {
   renderPage('/compare?first=senna&second=nobody', answers)
-  expect(await screen.findByText('This page could not be loaded')).toBeTruthy()
+  expect(await screen.findByText('This page does not exist')).toBeTruthy()
 })
 
 test('the lines have a gap in a year without a place', () => {

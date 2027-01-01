@@ -1,4 +1,5 @@
 import '../../components/DataTable.css'
+import { Loading } from '../../components/Loading'
 import { Message } from '../../components/Message'
 import type { SessionResult } from '../../types/openf1'
 import { formatTime } from '../../utils/format'
@@ -35,7 +36,7 @@ function SessionResultTable({ sessionKey }: { sessionKey: string }) {
   const drivers = useSessionDrivers(sessionKey)
 
   if (results.isPending || drivers.isPending) {
-    return <Message title="Loading the result…" />
+    return <Loading text="Loading the result…" />
   }
   if (results.isError || drivers.isError) return <OpenF1Error />
   if (results.data.length === 0) {

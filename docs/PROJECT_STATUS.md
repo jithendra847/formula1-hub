@@ -5,13 +5,11 @@ Last updated: 1 January 2027
 ## Where we are
 
 - **Online:** https://formula1-hub.vercel.app since 31 December 2026
-- **Finished:** Stages 0 to 8 and 10 to 13. Stage 9 (user accounts) is skipped
-- **In progress:** Stage 14. The circuit maps, the refinements of the design, the texts and the
-  driver photos are done. Placeholders while loading are next
-- **Next:** push the changes and check them on the live website
+- **Finished:** Stages 0 to 8 and 10 to 14. Stage 9 (user accounts) is skipped
+- **Next:** push the last changes of Stage 14 and check them on the live website
 - **Blocked by:** nothing
 
-Every page shows real data. There are no placeholders left.
+Every page shows real data.
 
 ## Imported data
 
@@ -42,7 +40,7 @@ the import again.
 | Check | Result |
 |---|---|
 | Backend tests | 204 passed |
-| Frontend tests | 80 passed |
+| Frontend tests | 85 passed |
 | Frontend lint, type check and build | Passed |
 | Home, season, race, driver, team, circuit, race control, analytics, history, telemetry and search pages in a browser, desktop and phone size | Correct |
 | Before and after the simplification: 73 API answers, and 32 pages in two widths | Equal, except the order of records with the same number |
@@ -51,8 +49,14 @@ the import again.
 | All 1,172 races and 78 circuits have a layout | Yes |
 | The Wikipedia articles of 878 drivers, 214 teams, 78 circuits, 77 seasons and 1,172 races | None is about somebody else. 26 drivers, 11 teams and one race have no text there, so they only have the link |
 | The main pictures of the 878 driver articles | 433 are used. 44 unclear ones were looked at, and all show people |
+| 22 pages at 375, 768 and 1440 pixels | Nothing runs off the side or stays on "Loading" |
+| The grey bars, with an API that was slowed down, on phone and desktop size | They fit the screen. On the homepage the page moves less than 30 pixels when the data arrives |
+| 12 pages with an API that only sent errors | All show "Try again". On two of them it was clicked after the API worked again, and the data came |
+| The built website without the file of the analytics page, as after a new version | "Something went wrong" with a button, and the button opens the page |
 | The weekly import on a copy of the database without the last race of 2026 | The race came back in 69 seconds, and every race table equals the original |
 | The same import with a 2027 calendar but no results yet | Works twice in a row, and the results of 2026 stay |
+| The first weekly import on GitHub, 1 January 2027 | Finished in 92 seconds. Every race table on Neon equals our own |
+| The live website after the newest changes: 18 pages, phone and desktop size | All show data, texts and photos. Nothing is blocked or runs off the side |
 | 24 pages with the new texts and photos at 375, 768, 1280 and 1440 pixels | Nothing runs off the side |
 | 24 pages with maps and lists of the built website, at 375, 768, 1280 and 1440 pixels | Nothing runs off the side, nothing is blocked |
 | The live website: 16 pages and 15 API addresses, phone and desktop size | All show data, and nothing is blocked. One slow moment, see [Acceptance](ACCEPTANCE.md#good-to-know) |
@@ -107,8 +111,6 @@ the import again.
 - Speed, throttle and brake data is in the API but not on a page
 - The schedule is only as new as the last import, so a changed start time appears
   after the next one
-- The weekly update on GitHub starts after the file is pushed and the secret is added, see
-  [Deployment](DEPLOYMENT.md#switch-it-on-once)
 - No continuous integration
 
 ### Problems to fix
@@ -137,6 +139,8 @@ client will need `httpx2` instead of `httpx` in a future version.
   sentences about each season and career, and introductions from Wikipedia. See decision 60
 - Added photos of drivers with their photographer. See decision 61
 - Added a weekly import on GitHub, which writes to the online database. See decision 62
+- Added grey bars while something loads, a "Try again" button after an error, and clearer
+  pages for unknown addresses and seasons without results. See decision 63
 - Added an icon for the browser tab (`favicon.svg`) and one for the home screen of iPhones
 
 ## Changes in Stage 13

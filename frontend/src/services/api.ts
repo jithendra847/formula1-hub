@@ -4,8 +4,14 @@ import type { CircuitMapData, ListPage } from '../types/f1'
 // During development, Vite forwards /api to FastAPI. See vite.config.ts.
 const API_URL = '/api/v1'
 
+// The address has a mistake, or nobody has this name.
+export class NotFoundError extends Error {}
+
 export async function getJson(address: string) {
   const response = await fetch(address)
+  if (response.status === 404 || response.status === 422) {
+    throw new NotFoundError(`${address} does not exist`)
+  }
   if (!response.ok) {
     throw new Error(`${address} failed with status ${response.status}`)
   }
@@ -50,9 +56,10 @@ export function useCircuitMap(layoutId?: string) {
   })
 }
 
-// TanStack Query keeps answers for five minutes, so going back is instant.
+// TanStack Query keeps the answers of a page for five minutes after leaving it, so going
+// back is instant. The data changes once a week, so an open page never asks again.
 export const queryClient = new QueryClient({
   defaultOptions: {
-    queries: { staleTime: 5 * 60 * 1000, retry: 1 },
+    queries: { staleTime: Infinity, retry: 1 },
   },
 })

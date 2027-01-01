@@ -1,8 +1,10 @@
 import { useSearchParams } from 'react-router-dom'
 import Explained from '../../components/Explained'
+import { Loading } from '../../components/Loading'
 import { LoadError, Message } from '../../components/Message'
 import Tabs, { type Tab } from '../../components/Tabs'
 import type { RaceResult } from '../../types/f1'
+import { findView } from '../../utils/findView'
 import PitStopTable from './PitStopTable'
 import QualifyingTable from './QualifyingTable'
 import RaceResultsTable from './RaceResultsTable'
@@ -21,7 +23,7 @@ function RaceDetails({ raceId, results }: RaceDetailsProps) {
   const pitStops = usePitStops(raceId)
 
   if (qualifying.isPending || sprint.isPending || pitStops.isPending) {
-    return <Message title="Loading the results…" />
+    return <Loading text="Loading the results…" />
   }
   if (qualifying.isError || sprint.isError || pitStops.isError) return <LoadError />
 
@@ -30,9 +32,7 @@ function RaceDetails({ raceId, results }: RaceDetailsProps) {
   if (sprint.data.length > 0) tabs.push({ view: 'sprint', label: 'Sprint' })
   if (pitStops.data.length > 0) tabs.push({ view: 'pit-stops', label: 'Pit stops' })
 
-  // An address can ask for a part that this race does not have.
-  const openTab = tabs.find((tab) => tab.view === searchParams.get('view'))
-  const view = openTab?.view ?? 'race'
+  const view = findView(tabs, searchParams.get('view'))
 
   return (
     <>
@@ -40,7 +40,9 @@ function RaceDetails({ raceId, results }: RaceDetailsProps) {
 
       {view === 'race' && results.length > 0 && <RaceResultsTable results={results} />}
       {view === 'race' && results.length === 0 && (
-        <Message title="There are no results for this race yet." />
+        <Message title="There are no results for this race yet.">
+          New results are added every Monday after a race.
+        </Message>
       )}
       {view === 'qualifying' && (
         <>

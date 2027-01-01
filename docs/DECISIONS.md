@@ -445,3 +445,15 @@ corrected later is also corrected on the website. Only pit stops are not read ag
 
 Monday is late enough for a race on Sunday evening in America. Neon now gets new results
 before our own database does, so an old copy must not be written over it.
+
+## 63. One placeholder, and two kinds of errors
+
+Every part that loads shows the same four grey bars with a short text. Bars in the exact
+shape of every page would be more code for a moment that is usually short.
+
+A page tells two problems apart. When the API answers 404 or 422, the address is wrong, so the
+page says that it does not exist. Any other problem can pass, so there is a "Try again" button.
+It only asks again for the parts that failed, which saves requests to OpenF1.
+
+An open page never asks for its data again by itself. The data changes once a week, and a
+failed request in the background would replace a page that somebody is reading with an error.

@@ -1,10 +1,11 @@
 import { Link, useParams } from 'react-router-dom'
 import About from '../../components/About'
 import BackLink from '../../components/BackLink'
+import LoadErrorPage from '../../components/LoadErrorPage'
+import { LoadingPage } from '../../components/Loading'
 import { Message } from '../../components/Message'
 import Page from '../../components/Page'
 import PageHeader from '../../components/PageHeader'
-import ProblemPage from '../../components/ProblemPage'
 import RelatedLinks from '../../components/RelatedLinks'
 import { formatDate, fullName } from '../../utils/format'
 import SeasonHistory from '../profile/SeasonHistory'
@@ -18,8 +19,10 @@ function DriverProfilePage() {
   const driver = useDriver(driverRef)
   const career = useDriverCareer(driverRef)
 
-  if (driver.isPending || career.isPending) return <Message title="Loading the driver…" />
-  if (driver.isError || career.isError) return <ProblemPage />
+  if (driver.isPending || career.isPending) return <LoadingPage text="Loading the driver…" />
+  if (driver.isError || career.isError) {
+    return <LoadErrorPage error={driver.error ?? career.error} />
+  }
 
   const name = fullName(driver.data)
   const { nationality, date_of_birth, permanent_number, profile_url } = driver.data

@@ -1,4 +1,5 @@
 import '../../components/DataTable.css'
+import { Loading } from '../../components/Loading'
 import { Message } from '../../components/Message'
 import { formatClock } from '../../utils/format'
 import OpenF1Error from '../sessions/OpenF1Error'
@@ -9,7 +10,7 @@ import { useRaceControlMessages } from '../sessions/sessionQueries'
 function MessageList({ sessionKey }: { sessionKey: string }) {
   const messages = useRaceControlMessages(sessionKey)
 
-  if (messages.isPending) return <Message title="Loading the messages…" />
+  if (messages.isPending) return <Loading text="Loading the messages…" />
   if (messages.isError) return <OpenF1Error />
   if (messages.data.length === 0) {
     return <Message title="OpenF1 has no messages for this session." />

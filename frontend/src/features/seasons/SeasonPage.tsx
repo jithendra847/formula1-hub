@@ -1,9 +1,12 @@
 import { useParams, useSearchParams, Link } from 'react-router-dom'
 import About from '../../components/About'
 import Explained from '../../components/Explained'
-import { LoadError, Message } from '../../components/Message'
+import LoadErrorPage from '../../components/LoadErrorPage'
+import { LoadingPage } from '../../components/Loading'
 import Page from '../../components/Page'
+import ProblemPage from '../../components/ProblemPage'
 import Tabs from '../../components/Tabs'
+import { findView } from '../../utils/findView'
 import SeasonCalendar from './SeasonCalendar'
 import SeasonHeader from './SeasonHeader'
 import SeasonStory from './SeasonStory'
@@ -22,8 +25,8 @@ function SeasonPage() {
   const [searchParams] = useSearchParams()
   const seasons = useSeasons()
 
-  if (seasons.isPending) return <Message title="Loading seasons…" />
-  if (seasons.isError) return <LoadError />
+  if (seasons.isPending) return <LoadingPage text="Loading seasons…" />
+  if (seasons.isError) return <LoadErrorPage error={seasons.error} />
 
   // The API lists the newest season first. /seasons shows that one.
   const years = seasons.data.map((season) => season.year)
@@ -31,13 +34,13 @@ function SeasonPage() {
 
   if (!years.includes(year)) {
     return (
-      <Message title="This season does not exist.">
+      <ProblemPage title="This season does not exist">
         <Link to="/seasons">Go to the newest season</Link>
-      </Message>
+      </ProblemPage>
     )
   }
 
-  const view = searchParams.get('view') ?? 'calendar'
+  const view = findView(tabs, searchParams.get('view'))
   const article = seasons.data.find((season) => season.year === year)?.season_url
 
   return (

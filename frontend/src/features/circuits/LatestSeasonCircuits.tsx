@@ -1,11 +1,13 @@
+import { Loading } from '../../components/Loading'
 import NameList from '../../components/NameList'
-import { useLatestYear } from '../races/raceQueries'
+import { useLatestPodium } from '../races/raceQueries'
 import { useSeasonRaces } from '../seasons/seasonQueries'
 import CircuitShape from './CircuitShape'
 import { layoutOfRace } from './findLayout'
 
 function SeasonCircuits({ year }: { year: number }) {
   const races = useSeasonRaces(year)
+  if (races.isPending) return <Loading text="Loading the season…" />
   if (!races.data) return null
 
   return (
@@ -28,8 +30,10 @@ function SeasonCircuits({ year }: { year: number }) {
 
 // The circuits of the season that the latest race belongs to, in race order.
 function LatestSeasonCircuits() {
-  const year = useLatestYear()
+  const podium = useLatestPodium()
+  if (podium.isPending) return <Loading text="Loading the season…" />
 
+  const year = podium.data?.[0]?.race.year
   return year ? <SeasonCircuits year={year} /> : null
 }
 

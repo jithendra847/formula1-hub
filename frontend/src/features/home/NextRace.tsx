@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Loading } from '../../components/Loading'
 import { formatDate, formatSessionTime } from '../../utils/format'
 import CircuitShape from '../circuits/CircuitShape'
 import { newestLayout } from '../circuits/findLayout'
@@ -23,8 +24,17 @@ function useNow() {
 
 // The next race weekend: a countdown and the start of every session.
 function NextRace() {
-  const { data: sessions = [] } = useNextRace()
+  const { data: sessions = [], isPending } = useNextRace()
   const now = useNow()
+
+  if (isPending) {
+    return (
+      <section className="season-now">
+        <Loading text="Loading the next race…" />
+        <Loading text="Loading its sessions…" />
+      </section>
+    )
+  }
 
   // Without a schedule the homepage leaves this part out.
   const race = sessions.find((session) => session.name === 'Race')

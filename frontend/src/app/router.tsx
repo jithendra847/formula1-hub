@@ -1,6 +1,7 @@
 ﻿import { createBrowserRouter, type RouteObject } from 'react-router-dom'
+import '../components/Button.css'
 import AppLayout from '../components/layout/AppLayout'
-import { Message } from '../components/Message'
+import { LoadingPage } from '../components/Loading'
 import ProblemPage from '../components/ProblemPage'
 import CircuitListPage from '../features/circuits/CircuitListPage'
 import CircuitPage from '../features/circuits/CircuitPage'
@@ -20,10 +21,15 @@ import TeamProfilePage from '../features/teams/TeamProfilePage'
 export const routes: RouteObject[] = [
   {
     element: <AppLayout />,
-    // Shown when a page breaks because of a mistake in our code.
+    // Shown when a page breaks because of a mistake in our code, or when its file is
+    // gone because a newer version of the website is online. Reloading gets that one.
     errorElement: (
       <main>
-        <ProblemPage title="Something went wrong" />
+        <ProblemPage title="Something went wrong">
+          <button type="button" className="button" onClick={() => location.reload()}>
+            Reload the page
+          </button>
+        </ProblemPage>
       </main>
     ),
     children: [
@@ -43,7 +49,7 @@ export const routes: RouteObject[] = [
           const file = await import('../features/analytics/AnalyticsPage')
           return { Component: file.default }
         },
-        hydrateFallbackElement: <Message title="Loading the charts…" />,
+        hydrateFallbackElement: <LoadingPage text="Loading the page…" />,
       },
       {
         path: '/compare',
@@ -51,7 +57,7 @@ export const routes: RouteObject[] = [
           const file = await import('../features/compare/ComparePage')
           return { Component: file.default }
         },
-        hydrateFallbackElement: <Message title="Loading the charts…" />,
+        hydrateFallbackElement: <LoadingPage text="Loading the page…" />,
       },
       {
         path: '/telemetry',
@@ -69,7 +75,7 @@ export const routes: RouteObject[] = [
           const file = await import('../features/telemetry/TelemetryPage')
           return { Component: file.default }
         },
-        hydrateFallbackElement: <Message title="Loading the charts…" />,
+        hydrateFallbackElement: <LoadingPage text="Loading the page…" />,
       },
       {
         path: '/race-control',

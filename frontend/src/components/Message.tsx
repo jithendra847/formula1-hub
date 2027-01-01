@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import TryAgain from './TryAgain'
 import './Message.css'
 
 type MessageProps = {
@@ -6,7 +7,7 @@ type MessageProps = {
   children?: ReactNode
 }
 
-// Shown in place of content that is loading, missing or failed.
+// Shown in place of content that is missing.
 export function Message({ title, children }: MessageProps) {
   return (
     <div className="message" role="status">
@@ -16,11 +17,13 @@ export function Message({ title, children }: MessageProps) {
   )
 }
 
-export function LoadError() {
+// Shown in place of content that did not arrive.
+export function LoadError({ reason = 'The F1 Hub server may be busy or not running.' }) {
   return (
-    <Message title="This data could not be loaded.">
-      It may not exist, or the F1 Hub server may be busy or not running. Please try
-      again in a minute.
-    </Message>
+    <div className="message" role="alert">
+      <p className="message__title">This data could not be loaded.</p>
+      <p className="message__text">{reason}</p>
+      <TryAgain />
+    </div>
   )
 }

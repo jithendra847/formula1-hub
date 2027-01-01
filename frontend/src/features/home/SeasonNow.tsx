@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { Loading } from '../../components/Loading'
 import { LoadError, Message } from '../../components/Message'
 import { formatDate } from '../../utils/format'
 import RaceResultsTable from '../races/RaceResultsTable'
@@ -11,7 +12,14 @@ import './SeasonNow.css'
 function SeasonNow() {
   const podium = useLatestPodium()
 
-  if (podium.isPending) return <Message title="Loading the latest race…" />
+  if (podium.isPending) {
+    return (
+      <section className="season-now">
+        <Loading text="Loading the latest race…" />
+        <Loading text="Loading the standings…" />
+      </section>
+    )
+  }
   if (podium.isError) return <LoadError />
   if (podium.data.length === 0) return <Message title="There are no races yet." />
 

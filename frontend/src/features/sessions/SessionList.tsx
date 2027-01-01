@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import '../../components/Button.css'
+import { Loading } from '../../components/Loading'
 import { Message } from '../../components/Message'
 import { formatShortDate } from '../../utils/format'
 import OpenF1Error from './OpenF1Error'
@@ -19,7 +20,7 @@ function SessionList({ path, year }: SessionListProps) {
   const sessions = useSessions(year)
 
   if (meetings.isPending || sessions.isPending) {
-    return <Message title="Loading sessions…" />
+    return <Loading text="Loading sessions…" />
   }
   if (meetings.isError || sessions.isError) return <OpenF1Error />
 
@@ -27,7 +28,11 @@ function SessionList({ path, year }: SessionListProps) {
     (session) => !session.is_cancelled && Date.parse(session.date_end) < now,
   )
   if (finished.length === 0) {
-    return <Message title={`No session of ${year} has finished yet.`} />
+    return (
+      <Message title={`No session of ${year} has finished yet.`}>
+        Choose an earlier year to see its sessions.
+      </Message>
+    )
   }
 
   return (

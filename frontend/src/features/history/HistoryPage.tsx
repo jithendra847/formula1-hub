@@ -1,9 +1,10 @@
 import { lazy, Suspense } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Message } from '../../components/Message'
+import { Loading } from '../../components/Loading'
 import Page from '../../components/Page'
 import PageIntro from '../../components/PageIntro'
 import Tabs from '../../components/Tabs'
+import { findView } from '../../utils/findView'
 import ChampionsTable from './ChampionsTable'
 import RecordLists from './RecordLists'
 import Story from './Story'
@@ -21,7 +22,7 @@ const tabs = [
 
 function HistoryPage() {
   const [searchParams] = useSearchParams()
-  const view = searchParams.get('view') ?? 'story'
+  const view = findView(tabs, searchParams.get('view'))
 
   return (
     <Page>
@@ -36,7 +37,7 @@ function HistoryPage() {
       {view === 'drivers' && <RecordLists championship="drivers" />}
       {view === 'constructors' && <RecordLists championship="constructors" />}
       {view === 'trends' && (
-        <Suspense fallback={<Message title="Loading the charts…" />}>
+        <Suspense fallback={<Loading text="Loading the charts…" />}>
           <Trends />
         </Suspense>
       )}

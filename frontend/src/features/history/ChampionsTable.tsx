@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import '../../components/DataTable.css'
+import { Loading } from '../../components/Loading'
 import { LoadError, Message } from '../../components/Message'
 import DriverAndTeam from '../races/DriverAndTeam'
 import { useChampions } from './historyQueries'
@@ -8,7 +9,7 @@ import { useChampions } from './historyQueries'
 function ChampionsTable() {
   const champions = useChampions()
 
-  if (champions.isPending) return <Message title="Loading the champions…" />
+  if (champions.isPending) return <Loading text="Loading the champions…" />
   if (champions.isError) return <LoadError />
   if (champions.data.length === 0) return <Message title="There are no champions yet." />
 

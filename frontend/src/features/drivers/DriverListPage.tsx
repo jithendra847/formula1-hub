@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router-dom'
 import ListFilters from '../../components/ListFilters'
-import { LoadError, Message } from '../../components/Message'
+import LoadErrorPage from '../../components/LoadErrorPage'
+import { LoadingPage } from '../../components/Loading'
 import NameList from '../../components/NameList'
 import Page from '../../components/Page'
 import PageLinks from '../../components/PageLinks'
@@ -27,8 +28,8 @@ function DriverListPage() {
   const drivers = useDrivers(options)
   const filters = useFilters()
 
-  if (drivers.isPending) return <Message title="Loading drivers…" />
-  if (drivers.isError) return <LoadError />
+  if (drivers.isPending) return <LoadingPage text="Loading drivers…" />
+  if (drivers.isError) return <LoadErrorPage error={drivers.error} />
 
   const { total_items, total_pages } = drivers.data.pagination
 

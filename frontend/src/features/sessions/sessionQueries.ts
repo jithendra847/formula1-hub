@@ -28,7 +28,7 @@ export function useSession(year: string, sessionKey: string) {
 
   return {
     isPending: meetings.isPending || sessions.isPending,
-    isError: meetings.isError || sessions.isError,
+    error: meetings.error ?? sessions.error,
     session,
     meeting,
   }

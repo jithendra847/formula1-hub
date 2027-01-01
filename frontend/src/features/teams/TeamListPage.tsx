@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router-dom'
 import ListFilters from '../../components/ListFilters'
-import { LoadError, Message } from '../../components/Message'
+import LoadErrorPage from '../../components/LoadErrorPage'
+import { LoadingPage } from '../../components/Loading'
 import NameList from '../../components/NameList'
 import Page from '../../components/Page'
 import PageLinks from '../../components/PageLinks'
@@ -23,8 +24,8 @@ function TeamListPage() {
   const teams = useTeams(options)
   const filters = useFilters()
 
-  if (teams.isPending) return <Message title="Loading teams…" />
-  if (teams.isError) return <LoadError />
+  if (teams.isPending) return <LoadingPage text="Loading teams…" />
+  if (teams.isError) return <LoadErrorPage error={teams.error} />
 
   const { total_items, total_pages } = teams.data.pagination
 

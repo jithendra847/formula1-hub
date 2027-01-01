@@ -1,5 +1,6 @@
 import Chart from '../../components/Chart'
-import { LoadError, Message } from '../../components/Message'
+import { Loading } from '../../components/Loading'
+import { LoadError } from '../../components/Message'
 import '../../components/Section.css'
 import { useTrends } from './historyQueries'
 import { finishersChart, winnersChart } from './trendCharts'
@@ -8,7 +9,7 @@ import { finishersChart, winnersChart } from './trendCharts'
 function Trends() {
   const trends = useTrends()
 
-  if (trends.isPending) return <Message title="Loading the trends…" />
+  if (trends.isPending) return <Loading text="Loading the trends…" />
   if (trends.isError) return <LoadError />
 
   return (

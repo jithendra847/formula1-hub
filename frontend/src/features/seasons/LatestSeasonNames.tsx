@@ -1,7 +1,8 @@
+import { Loading } from '../../components/Loading'
 import NameList, { type NameListItem } from '../../components/NameList'
 import type { Championship } from '../../types/f1'
 import { fullName } from '../../utils/format'
-import { useLatestYear } from '../races/raceQueries'
+import { useLatestPodium } from '../races/raceQueries'
 import { useStandings } from './seasonQueries'
 
 type LatestSeasonNamesProps = {
@@ -16,6 +17,7 @@ function SeasonNames({
   path,
 }: LatestSeasonNamesProps & { year: number }) {
   const standings = useStandings(year, championship)
+  if (standings.isPending) return <Loading text="Loading the season…" />
   if (!standings.data) return null
 
   const items: NameListItem[] = standings.data.map(
@@ -38,8 +40,10 @@ function SeasonNames({
 
 // Everyone in the season that the latest race belongs to, best first.
 function LatestSeasonNames({ championship, path }: LatestSeasonNamesProps) {
-  const year = useLatestYear()
+  const podium = useLatestPodium()
+  if (podium.isPending) return <Loading text="Loading the season…" />
 
+  const year = podium.data?.[0]?.race.year
   return year ? (
     <SeasonNames year={year} championship={championship} path={path} />
   ) : null

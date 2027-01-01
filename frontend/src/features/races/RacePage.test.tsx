@@ -121,9 +121,9 @@ test('a race without results says so', async () => {
   expect(screen.queryByText('Winner')).toBeNull()
 })
 
-test('an unknown race shows an error', async () => {
+test('an unknown race says that it does not exist', async () => {
   renderPage('/races/99', {})
-  const title = 'This page could not be loaded'
+  const title = 'This page does not exist'
   expect(await screen.findByRole('heading', { name: title })).toBeTruthy()
   expect(document.title).toBe(`${title} | F1 Hub`)
 })

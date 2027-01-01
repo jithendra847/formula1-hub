@@ -24,6 +24,7 @@ const answers = {
   '/drivers?search=xyz&page_size=24': list([]),
   '/constructors?search=xyz&page_size=24': list([]),
   '/circuits?search=xyz&page_size=24': list([]),
+  '/drivers?search=busy&page_size=24': new Response('', { status: 503 }),
 }
 
 function address(name: string) {
@@ -61,6 +62,6 @@ test('says when nothing was found, typed or loaded', async () => {
   renderPage('/search', answers)
   expect(await screen.findByText('Type a name or a year in the search box.')).toBeTruthy()
 
-  renderPage('/search?q=other', answers)
-  expect(await screen.findByText('This data could not be loaded.')).toBeTruthy()
+  renderPage('/search?q=busy', answers)
+  expect(await screen.findByText('This page could not be loaded')).toBeTruthy()
 })

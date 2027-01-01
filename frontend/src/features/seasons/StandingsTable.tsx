@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom'
 import '../../components/DataTable.css'
-import { LoadError, Message } from '../../components/Message'
+import { Loading } from '../../components/Loading'
+import { LoadError } from '../../components/Message'
 import type { Championship } from '../../types/f1'
 import { formatPosition } from '../../utils/format'
 import DriverAndTeam from '../races/DriverAndTeam'
+import NoStandings from './NoStandings'
 import { useStandings } from './seasonQueries'
 
 type StandingsTableProps = {
@@ -16,17 +18,10 @@ type StandingsTableProps = {
 function StandingsTable({ year, championship, limit }: StandingsTableProps) {
   const standings = useStandings(year, championship)
 
-  if (standings.isPending) return <Message title="Loading the standings…" />
+  if (standings.isPending) return <Loading text="Loading the standings…" />
   if (standings.isError) return <LoadError />
 
-  if (standings.data.length === 0) {
-    return (
-      <Message title={`There are no ${championship}’ standings for ${year}.`}>
-        {championship === 'constructors' &&
-          'The constructors’ championship was first held in 1958.'}
-      </Message>
-    )
-  }
+  if (standings.data.length === 0) return <NoStandings year={year} />
 
   return (
     <table className="data-table">

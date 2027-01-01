@@ -27,11 +27,11 @@ work on our own computer and go online with the next push.
 | Requirement | State |
 |---|---|
 | Backend | 42 endpoints, 204 tests pass |
-| Frontend | 80 tests, style check, type check and build pass |
+| Frontend | 85 tests, style check, type check and build pass |
 | Database | 13 tables with real data since 1950, the models match the migrations |
 | Correct numbers | Poles, fastest laps and trends equal a separate count for all 820 drivers, 205 teams and 77 seasons. Earlier checks are in [Project status](PROJECT_STATUS.md#latest-checks) |
 | Security | Read-only database user online, limit per visitor, strict security headers, no passwords in Git, no known weak packages |
-| Online | 16 pages and 15 API addresses of https://formula1-hub.vercel.app checked |
+| Online | 18 pages of https://formula1-hub.vercel.app checked in two sizes. New results are imported every Monday |
 | Backup | A backup file was loaded into a new database, with all rows. New: the steps in [Deployment](DEPLOYMENT.md#backup) |
 | Only allowed technology | No MongoDB, SQLite, Redis or Docker |
 | Documents | All seven that were asked for, and Deployment and this report |
